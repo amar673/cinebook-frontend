@@ -1,0 +1,109 @@
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-label">WELCOME TO CINEBOOK</span>
+
+    <h1>
+      Your next movie<br />
+      <span>experience starts here.</span>
+    </h1>
+
+    <p>
+      Discover movies, explore theatres and book your
+      favourite seats in just a few clicks.
+    </p>
+
+    <a href="#movies" class="hero-button">
+      Explore Movies →
+    </a>
+  </div>
+
+  <div class="hero-decoration">
+    <span>🎬</span>
+  </div>
+</section>
+
+<section class="movies-section" id="movies">
+<!--  <p style="color: red; font-size: 20px;">-->
+<!--    Movies loaded: {{ movies.length }}-->
+<!--  </p>-->
+  <div class="section-heading">
+    <div>
+      <span class="section-label">WHAT'S PLAYING</span>
+      <h2>Trending Movies</h2>
+    </div>
+
+    <span class="movie-count">
+      {{ filteredMovies.length }} Movies
+    </span>
+  </div>
+
+  <div class="movie-search">
+    <span>⌕</span>
+    <input
+      type="text"
+      placeholder="Search your favourite movie..."
+      [value]="searchText"
+      (input)="updateSearch($event)"
+    />
+  </div>
+
+  @if (loading) {
+  <div class="empty-state">
+    <h3>Loading movies...</h3>
+  </div>
+  } @else if (errorMessage) {
+  <div class="empty-state">
+    <h3>{{ errorMessage }}</h3>
+    <button (click)="loadMovies()">Try Again</button>
+  </div>
+  } @else {
+  <div class="movie-grid">
+
+    @for (movie of filteredMovies; track movie.id) {
+
+    <article class="movie-card">
+
+      <div class="movie-poster">
+        <span class="poster-symbol">🎬</span>
+
+        <span class="certificate">
+              {{ movie.certification }}
+            </span>
+      </div>
+
+      <div class="movie-info">
+
+        <div class="movie-title-row">
+          <h3>{{ movie.title }}</h3>
+        </div>
+
+        <p>{{ movie.genre }} · {{ movie.language }}</p>
+
+        <p>{{ movie.durationMinutes }} minutes</p>
+
+        <div class="movie-footer">
+          <span>{{ movie.certification }}</span>
+
+          <button (click)="bookTicket(movie)">
+            Book Tickets
+          </button>
+        </div>
+
+      </div>
+    </article>
+
+    } @empty {
+
+    <div class="empty-state">
+      <span>🎬</span>
+      <h3>No movies found</h3>
+      <p>Try searching for another movie.</p>
+    </div>
+
+    }
+
+  </div>
+  }
+
+</section>

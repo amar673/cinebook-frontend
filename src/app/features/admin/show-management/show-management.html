@@ -1,0 +1,236 @@
+
+<div class="show-management">
+
+  <div class="page-header">
+    <div>
+      <h1>Show Management</h1>
+      <p>Create and manage movie show schedules.</p>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="alert success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Show Form -->
+  <section class="form-card">
+
+    <h2>{{ isEditing ? 'Edit Show' : 'Schedule New Show' }}</h2>
+
+    <form (ngSubmit)="submitShow()" #showFormRef="ngForm">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="movie">Select Movie</label>
+
+          <select
+            id="movie"
+            name="movieId"
+            [(ngModel)]="showForm.movieId"
+            required>
+
+            <option [ngValue]="0" disabled>
+              Select a movie
+            </option>
+
+            <option
+              *ngFor="let movie of movies"
+              [ngValue]="movie.id">
+
+              {{ movie.title }}
+
+            </option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="screen">Select Screen</label>
+
+          <select
+            id="screen"
+            name="screenId"
+            [(ngModel)]="showForm.screenId"
+            required>
+
+            <option [ngValue]="0" disabled>
+              Select a screen
+            </option>
+
+            <option
+              *ngFor="let screen of screens"
+              [ngValue]="screen.id">
+
+              {{ screen.theatreName }} - {{ screen.name }}
+
+            </option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="showDate">Show Date</label>
+
+          <input
+            id="showDate"
+            type="date"
+            name="showDate"
+            [(ngModel)]="showForm.showDate"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="startTime">Start Time</label>
+
+          <input
+            id="startTime"
+            type="time"
+            name="startTime"
+            [(ngModel)]="showForm.startTime"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="endTime">End Time</label>
+
+          <input
+            id="endTime"
+            type="time"
+            name="endTime"
+            [(ngModel)]="showForm.endTime"
+            required>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="isSaving">
+
+          {{
+          isSaving
+          ? 'Saving...'
+          : (isEditing ? 'Update Show' : 'Create Show')
+          }}
+
+        </button>
+
+        <button
+          *ngIf="isEditing"
+          type="button"
+          class="btn-secondary"
+          (click)="cancelEdit()">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <!-- Shows Table -->
+  <section class="table-card">
+
+    <div class="table-header">
+      <h2>All Scheduled Shows</h2>
+      <span class="count">{{ shows.length }} Shows</span>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">
+      Loading shows...
+    </div>
+
+    <div class="table-wrapper" *ngIf="!isLoading">
+
+      <table *ngIf="shows.length > 0; else noShows">
+
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Movie</th>
+          <th>Screen</th>
+          <th>Date</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr *ngFor="let show of shows">
+
+          <td>#{{ show.id }}</td>
+
+          <td class="movie-name">
+            {{ show.movieTitle }}
+          </td>
+
+          <td>
+            {{ show.screenName }}
+          </td>
+
+          <td>
+            {{ show.showDate | date:'dd MMM yyyy' }}
+          </td>
+
+          <td>
+            {{ show.startTime.substring(0, 5) }}
+          </td>
+
+          <td>
+            {{ show.endTime.substring(0, 5) }}
+          </td>
+
+          <td class="actions">
+
+            <button
+              type="button"
+              class="btn-edit"
+              (click)="editShow(show)">
+
+              Edit
+
+            </button>
+
+            <button
+              type="button"
+              class="btn-delete"
+              (click)="deleteShow(show)">
+
+              Delete
+
+            </button>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+      <ng-template #noShows>
+        <div class="empty-state">
+          <h3>No shows scheduled</h3>
+          <p>Create your first show using the form above.</p>
+        </div>
+      </ng-template>
+
+    </div>
+
+  </section>
+
+</div>

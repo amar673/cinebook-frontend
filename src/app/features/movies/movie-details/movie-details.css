@@ -1,0 +1,117 @@
+
+.details-page {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.movie-details-card {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 45px;
+  align-items: center;
+  padding: 35px;
+  background: #171724;
+  border: 1px solid #29293a;
+  border-radius: 18px;
+}
+
+.movie-poster {
+  height: 450px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle, #542c9b, transparent 65%),
+    linear-gradient(135deg, #251344, #10101b);
+  border-radius: 12px;
+}
+
+.movie-poster span:first-child {
+  font-size: 110px;
+}
+
+.certificate {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  padding: 7px 12px;
+  color: white;
+  background: #0009;
+  border-radius: 5px;
+}
+
+.section-label {
+  color: #b69aff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.movie-content h1 {
+  color: white;
+  font-size: 42px;
+  margin: 18px 0;
+}
+
+.description {
+  color: #c0bdce;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.movie-meta span {
+  padding: 9px 14px;
+  color: #d5c7ff;
+  background: #29213e;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.release-date {
+  color: #aaa5bc;
+  margin-bottom: 25px;
+}
+
+.book-button {
+  padding: 13px 25px;
+  color: white;
+  background: #8247e5;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-button:hover {
+  background: #6d35c5;
+}
+
+.message {
+  text-align: center;
+  padding: 80px 20px;
+  color: white;
+}
+
+@media (max-width: 750px) {
+  .movie-details-card {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 20px;
+  }
+
+  .movie-poster {
+    height: 350px;
+  }
+
+  .movie-content h1 {
+    font-size: 30px;
+  }
+}

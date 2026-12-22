@@ -1,0 +1,72 @@
+
+<section class="show-page">
+
+  <div class="page-heading">
+    <span class="section-label">CINEBOOK SHOWS</span>
+    <h1>Select Date & Time</h1>
+    <p>Choose an available show for your movie.</p>
+  </div>
+
+  @if (loading) {
+
+  <div class="message">
+    <h2>Loading available shows...</h2>
+  </div>
+
+  } @else if (errorMessage) {
+
+  <div class="message error">
+    <h2>{{ errorMessage }}</h2>
+    <button (click)="loadShows()">Try Again</button>
+  </div>
+
+  } @else if (shows.length === 0) {
+
+  <div class="message">
+    <h2>No shows available</h2>
+    <p>Please check again later.</p>
+  </div>
+
+  } @else {
+
+  <div class="show-summary">
+    <span>{{ shows.length }} Shows Available</span>
+    <span>{{ shows[0].movieTitle }}</span>
+  </div>
+
+  <div class="show-list">
+
+    @for (show of shows; track show.id) {
+
+    <article class="show-card">
+
+      <div class="show-date">
+        <span class="date-label">SHOW DATE</span>
+        <h2>{{ show.showDate }}</h2>
+      </div>
+
+      <div class="show-info">
+        <h3>{{ show.screenName }}</h3>
+
+        <p>
+          {{ show.startTime.substring(0, 5) }}
+          -
+          {{ show.endTime.substring(0, 5) }}
+        </p>
+      </div>
+
+      <div class="show-action">
+        <button (click)="selectShow(show)">
+          Select Show
+        </button>
+      </div>
+
+    </article>
+
+    }
+
+  </div>
+
+  }
+
+</section>

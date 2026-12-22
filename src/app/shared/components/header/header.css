@@ -1,0 +1,146 @@
+
+.main-header {
+  width: 100%;
+  background: #10101b;
+  border-bottom: 1px solid #29293b;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1300px;
+  min-height: 76px;
+  margin: auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.logo-highlight {
+  color: #a78bfa;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.city-selector select {
+  background: #1b1b2a;
+  border: 1px solid #303047;
+  border-radius: 7px;
+  padding: 9px 12px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.city-selector option {
+  background: #1b1b2a;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-link {
+  color: #d0d0df;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: #a78bfa;
+}
+
+.user-email {
+  color: #c4b5fd;
+  font-size: 13px;
+}
+
+.login-button {
+  padding: 10px 20px;
+  color: white;
+  background: #7c3aed;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-button:hover {
+  background: #6d28d9;
+}
+
+.logout-button {
+  padding: 9px 17px;
+  color: white;
+  background: #7c3aed;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout-button:hover {
+  background: #6d28d9;
+}
+
+@media (max-width: 850px) {
+  .header-container {
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    gap: 15px;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .user-email {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+}
+

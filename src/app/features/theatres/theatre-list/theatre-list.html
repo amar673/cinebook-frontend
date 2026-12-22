@@ -1,0 +1,82 @@
+
+<section class="theatre-page">
+
+  <div class="page-heading">
+    <span class="section-label">CINEBOOK</span>
+    <h1>Select a Theatre</h1>
+    <p>Choose your preferred cinema to explore available shows.</p>
+  </div>
+
+  @if (loading) {
+  <div class="message">
+    <h2>Loading theatres...</h2>
+  </div>
+  }
+
+  @else if (errorMessage) {
+  <div class="message error">
+    <h2>{{ errorMessage }}</h2>
+    <button (click)="loadTheatres()">Try Again</button>
+  </div>
+  }
+
+  @else if (theatres.length === 0) {
+  <div class="message">
+    <h2>No theatres available</h2>
+    <p>Please check again later.</p>
+  </div>
+  }
+
+  @else {
+  <div class="theatre-summary">
+    <span>{{ theatres.length }} Theatres Available</span>
+    <span>Hyderabad</span>
+  </div>
+
+  <div class="theatre-list">
+
+    @for (theatre of theatres; track theatre.id) {
+
+    <article class="theatre-card">
+
+      <div class="theatre-icon">
+        🎬
+      </div>
+
+      <div class="theatre-info">
+
+        <h2>{{ theatre.name }}</h2>
+
+        <p class="address">
+          📍 {{ theatre.address }}
+        </p>
+
+        <p class="screens">
+          {{ theatre.totalScreens }} Screens
+        </p>
+
+        <div class="facilities">
+          @for (
+          facility of theatre.facilities.split(',');
+          track facility
+          ) {
+          <span>{{ facility.trim() }}</span>
+          }
+        </div>
+
+      </div>
+
+      <div class="theatre-action">
+        <button (click)="selectTheatre(theatre)">
+          Select Theatre
+        </button>
+      </div>
+
+    </article>
+
+    }
+
+  </div>
+  }
+
+</section>

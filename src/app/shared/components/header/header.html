@@ -1,0 +1,66 @@
+
+<header class="main-header">
+
+  <div class="header-container">
+
+    <a routerLink="/" class="logo">
+      Cine<span class="logo-highlight">Book</span>
+    </a>
+
+    <div class="header-actions">
+
+      <div class="city-selector">
+        <select
+          [value]="selectedCity"
+          (change)="changeCity($event)">
+
+          <option *ngFor="let city of cities" [value]="city">
+            {{ city }}
+          </option>
+
+        </select>
+      </div>
+
+      <nav class="nav-links">
+
+        <a routerLink="/" class="nav-link">Home</a>
+
+        <ng-container *ngIf="!isLoggedIn">
+
+          <a routerLink="/login" class="login-button">
+            Login
+          </a>
+
+          <a routerLink="/register" class="nav-link">
+            Sign Up
+          </a>
+
+        </ng-container>
+
+        <ng-container *ngIf="isLoggedIn">
+
+          <a routerLink="/my-bookings" class="nav-link">
+            My Bookings
+          </a>
+
+          <span class="user-email">
+            {{ userEmail }}
+          </span>
+
+          <button
+            type="button"
+            class="logout-button"
+            (click)="logout()">
+            Logout
+          </button>
+
+        </ng-container>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+</header>
+

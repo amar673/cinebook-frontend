@@ -1,0 +1,104 @@
+
+<section class="seat-page">
+
+  <div class="page-heading">
+    <span class="section-label">CINEBOOK SEAT SELECTION</span>
+    <h1>Select Your Seats</h1>
+    <p>Choose your preferred seats for the show.</p>
+  </div>
+
+  @if (loading) {
+  <div class="message">
+    <h2>Loading seats...</h2>
+  </div>
+  } @else if (errorMessage) {
+  <div class="message error">
+    <h2>{{ errorMessage }}</h2>
+    <button (click)="loadSeats()">Try Again</button>
+  </div>
+  } @else if (seats.length === 0) {
+  <div class="message">
+    <h2>No seats available</h2>
+  </div>
+  } @else {
+
+  <div class="screen-container">
+    <div class="screen">SCREEN THIS WAY</div>
+  </div>
+
+  <div class="seat-layout">
+    @for (seat of seats; track seat.id) {
+    <button
+      class="seat"
+      [class.booked]="seat.status !== 'AVAILABLE'"
+      [class.selected]="isSelected(seat)"
+      [class.available]="seat.status === 'AVAILABLE'"
+      [disabled]="seat.status !== 'AVAILABLE' || bookingLoading"
+      (click)="toggleSeat(seat)">
+
+      {{ seat.seatNumber }}
+
+    </button>
+    }
+  </div>
+
+  <div class="seat-legend">
+    <div>
+      <span class="legend-box available-box"></span>
+      Available
+    </div>
+
+    <div>
+      <span class="legend-box selected-box"></span>
+      Selected
+    </div>
+
+    <div>
+      <span class="legend-box booked-box"></span>
+      Booked
+    </div>
+  </div>
+
+  <div class="booking-summary">
+
+    <div class="summary-info">
+      <span>Selected Seats</span>
+
+      <h3>
+        @if (selectedSeats.length === 0) {
+        No seats selected
+        } @else {
+        @for (seat of selectedSeats; track seat.id; let last = $last) {
+        {{ seat.seatNumber }}{{ last ? '' : ', ' }}
+        }
+        }
+      </h3>
+    </div>
+
+    <div class="summary-price">
+      <span>Total Amount</span>
+      <h2>₹{{ totalAmount }}</h2>
+    </div>
+
+    <button
+      class="continue-button"
+      [disabled]="selectedSeats.length === 0 || bookingLoading"
+      (click)="createBooking()">
+
+      @if (bookingLoading) {
+      Creating Booking...
+      } @else {
+      Continue
+      }
+
+    </button>
+
+  </div>
+
+  @if (bookingError) {
+  <p class="booking-error">{{ bookingError }}</p>
+  }
+
+  }
+
+</section>

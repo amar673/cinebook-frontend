@@ -1,0 +1,45 @@
+
+.profile-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 14px;
+  padding: 35px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.profile-card h1 {
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.profile-details {
+  display: grid;
+  gap: 20px;
+}
+
+.detail-item {
+  padding: 15px;
+  background: #f7f7f7;
+  border-radius: 8px;
+}
+
+.detail-item label {
+  color: #777;
+  font-size: 13px;
+}
+
+.detail-item p {
+  margin: 8px 0 0;
+  font-weight: 600;
+  color: #222;
+}

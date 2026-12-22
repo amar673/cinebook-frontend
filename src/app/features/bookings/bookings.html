@@ -1,0 +1,152 @@
+
+<section class="bookings-page">
+
+  <div class="bookings-container">
+
+    <div class="page-header">
+      <div>
+        <span class="brand">CINEBOOK</span>
+        <h1>My Bookings</h1>
+        <p>Manage and view your movie bookings.</p>
+      </div>
+
+      <button class="home-button" (click)="goHome()">
+        Back to Home
+      </button>
+    </div>
+
+    @if (loading) {
+
+    <div class="message-card">
+      Loading your bookings...
+    </div>
+
+    } @else if (errorMessage) {
+
+    <div class="message-card error-message">
+      {{ errorMessage }}
+
+      <button class="retry-button" (click)="loadBookings()">
+        Try Again
+      </button>
+    </div>
+
+    } @else if (bookings.length === 0) {
+
+    <div class="message-card empty-state">
+      <div class="empty-icon">🎬</div>
+
+      <h2>No Bookings Yet</h2>
+
+      <p>Your movie bookings will appear here.</p>
+
+      <button class="primary-button" (click)="goHome()">
+        Explore Movies
+      </button>
+    </div>
+
+    } @else {
+
+    <div class="booking-count">
+      Total Bookings: {{ bookings.length }}
+    </div>
+
+    <div class="booking-list">
+
+      @for (booking of bookings; track booking.bookingId) {
+
+      <article class="booking-card">
+
+        <div class="booking-top">
+
+          <div>
+            <span class="booking-label">BOOKING ID</span>
+            <h2>#{{ booking.bookingId }}</h2>
+          </div>
+
+          <span
+            class="status-badge"
+            [class.confirmed]="booking.status === 'CONFIRMED'"
+            [class.pending]="booking.status === 'PENDING'"
+            [class.failed]="booking.status === 'FAILED'">
+
+                {{ booking.status }}
+
+              </span>
+
+        </div>
+
+        <div class="movie-section">
+
+          <span class="section-label">MOVIE</span>
+
+          <h3>{{ booking.movieTitle }}</h3>
+
+        </div>
+
+        <div class="booking-details">
+
+          <div class="detail">
+            <span>Theatre</span>
+            <strong>{{ booking.theatreName }}</strong>
+          </div>
+
+          <div class="detail">
+            <span>Screen</span>
+            <strong>{{ booking.screenName }}</strong>
+          </div>
+          <div class="booking-actions">
+            @if (booking.status === 'CONFIRMED') {
+            <button
+              class="view-ticket-button"
+              (click)="viewTicket(booking.bookingId)">
+              View Digital Ticket
+            </button>
+            } @else {
+            <span class="ticket-unavailable">
+      Ticket available after payment confirmation
+    </span>
+            }
+          </div>
+          <div class="detail">
+            <span>Show Date</span>
+            <strong>{{ booking.showDate | date:'mediumDate' }}</strong>
+          </div>
+
+          <div class="detail">
+            <span>Show Time</span>
+            <strong>
+              {{ booking.startTime }} - {{ booking.endTime }}
+            </strong>
+          </div>
+
+          <div class="detail">
+            <span>Seats</span>
+            <strong>{{ booking.seatNumbers.join(', ') }}</strong>
+          </div>
+
+          <div class="detail">
+            <span>Total Amount</span>
+            <strong class="amount">
+              ₹{{ booking.totalAmount }}
+            </strong>
+          </div>
+
+          <div class="detail full-width">
+            <span>Booking Date</span>
+            <strong>{{ booking.bookingTime | date:'medium' }}</strong>
+          </div>
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
+    }
+
+  </div>
+
+</section>

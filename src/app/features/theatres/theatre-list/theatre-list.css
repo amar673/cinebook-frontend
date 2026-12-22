@@ -1,0 +1,158 @@
+
+.theatre-page {
+  max-width: 1200px;
+  margin: 45px auto;
+  padding: 20px;
+  color: #ffffff;
+}
+
+.page-heading {
+  margin-bottom: 35px;
+}
+
+.section-label {
+  color: #b69aff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.page-heading h1 {
+  margin: 12px 0;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.page-heading p {
+  color: #aaa7ba;
+  font-size: 15px;
+}
+
+.theatre-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: #bdb8ce;
+  font-size: 14px;
+}
+
+.theatre-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.theatre-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  background: #171724;
+  border: 1px solid #29293a;
+  border-radius: 14px;
+  transition: border-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.theatre-card:hover {
+  border-color: #8247e5;
+  transform: translateY(-3px);
+}
+
+.theatre-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  background: #29213e;
+  border-radius: 12px;
+  font-size: 35px;
+}
+
+.theatre-info {
+  flex: 1;
+}
+
+.theatre-info h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+}
+
+.address {
+  margin: 0 0 10px;
+  color: #aaa7ba;
+  font-size: 14px;
+}
+
+.screens {
+  margin: 0 0 14px;
+  color: #d5c7ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.facilities span {
+  padding: 7px 11px;
+  color: #cfc3f5;
+  background: #29213e;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.theatre-action button {
+  padding: 12px 20px;
+  color: #ffffff;
+  background: #8247e5;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.message {
+  padding: 70px 20px;
+  text-align: center;
+  color: #ffffff;
+  background: #171724;
+  border-radius: 12px;
+}
+
+.message p {
+  color: #aaa7ba;
+}
+
+.error {
+  color: #ff7777;
+}
+
+@media (max-width: 700px) {
+  .theatre-page {
+    margin: 25px auto;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .theatre-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .theatre-action {
+    width: 100%;
+  }
+
+  .theatre-action button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,112 @@
+
+<section class="result-page">
+
+  <div class="result-card">
+
+    @if (loading) {
+
+    <div class="loading">
+      Loading payment details...
+    </div>
+
+    } @else if (payment) {
+
+    @if (payment.status === 'SUCCESS') {
+
+    <div class="result-icon success-icon">✓</div>
+
+    <h1>Payment Successful!</h1>
+
+    <p class="subtitle">
+      Your booking payment has been completed successfully.
+    </p>
+
+    } @else {
+
+    <div class="result-icon failure-icon">✕</div>
+
+    <h1>Payment Failed</h1>
+
+    <p class="subtitle">
+      Your payment could not be completed.
+    </p>
+
+    }
+
+    <div class="payment-details">
+
+      <div class="detail-row">
+        <span>Payment ID</span>
+        <strong>#{{ payment.paymentId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Booking ID</span>
+        <strong>#{{ payment.bookingId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Amount</span>
+        <strong>₹{{ payment.amount }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Payment Method</span>
+        <strong>{{ payment.paymentMethod }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Transaction Reference</span>
+        <strong>{{ payment.transactionReference }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Payment Status</span>
+        <strong>{{ payment.status }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Payment Time</span>
+        <strong>{{ payment.paymentTime | date:'medium' }}</strong>
+      </div>
+
+    </div>
+
+    @if (payment.status === 'SUCCESS') {
+
+    <button class="primary-button" (click)="goToBookings()">
+      View My Bookings
+    </button>
+
+    } @else {
+
+    <button class="primary-button" (click)="goHome()">
+      Back to Home
+    </button>
+
+    }
+
+    <button class="secondary-button" (click)="goHome()">
+      Go to Home
+    </button>
+
+    } @else {
+
+    <div class="error-message">
+      {{ errorMessage || 'Payment details unavailable.' }}
+    </div>
+
+    <button class="secondary-button" (click)="goHome()">
+      Go to Home
+    </button>
+
+    }
+
+  </div>
+
+</section>
+@if (payment?.status === 'SUCCESS') {
+<button class="ticket-button" (click)="viewTicket()">
+  View Digital Ticket
+</button>
+}

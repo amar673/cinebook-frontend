@@ -1,0 +1,78 @@
+
+<section class="confirmation-page">
+
+  @if (booking) {
+
+  <div class="confirmation-card">
+
+    <div class="success-icon">✓</div>
+
+    <span class="section-label">CINEBOOK</span>
+
+    <h1>Booking Created!</h1>
+
+    <p class="subtitle">
+      Your booking has been successfully created.
+      Complete payment to confirm your tickets.
+    </p>
+
+    <div class="status">
+      {{ booking.status }}
+    </div>
+
+    <div class="booking-details">
+
+      <div class="detail-row">
+        <span>Booking ID</span>
+        <strong>#{{ booking.bookingId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Show ID</span>
+        <strong>{{ booking.showId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Selected Seats</span>
+        <strong>
+          @for (seat of booking.seatNumbers; track seat; let last = $last) {
+          {{ seat }}{{ last ? '' : ', ' }}
+          }
+        </strong>
+      </div>
+
+      <div class="detail-row total-row">
+        <span>Total Amount</span>
+        <strong>₹{{ booking.totalAmount }}</strong>
+      </div>
+
+    </div>
+
+    <button
+      class="payment-button"
+      (click)="proceedToPayment()">
+
+      Proceed to Payment
+
+    </button>
+
+    <button class="home-button" (click)="goHome()">
+      Back to Home
+    </button>
+
+  </div>
+
+  } @else {
+
+  <div class="confirmation-card">
+    <h2>Booking Details Unavailable</h2>
+    <p>{{ errorMessage }}</p>
+
+    <button class="home-button" (click)="goHome()">
+      Back to Home
+    </button>
+  </div>
+
+  }
+
+</section>

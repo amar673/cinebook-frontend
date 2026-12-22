@@ -1,0 +1,176 @@
+
+.payment-page {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f5f5fa;
+}
+
+.payment-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.payment-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.brand {
+  color: #7c3aed;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.payment-header h1 {
+  color: #222;
+  font-size: 25px;
+  margin: 12px 0 8px;
+}
+
+.payment-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+.amount-section {
+  padding: 22px;
+  text-align: center;
+  background: #f7f3ff;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.amount-section span {
+  color: #777;
+  font-size: 14px;
+}
+
+.amount-section h2 {
+  color: #7c3aed;
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.amount-section small {
+  color: #777;
+}
+
+.payment-card h3 {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.method-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid #e3e3eb;
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+}
+
+.method-button.active {
+  border: 2px solid #7c3aed;
+  background: #faf7ff;
+}
+
+.method-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.method-icon {
+  font-size: 23px;
+}
+
+.radio {
+  margin-left: auto;
+  color: #7c3aed;
+  font-size: 20px;
+}
+
+.pay-button,
+.back-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pay-button {
+  margin-top: 25px;
+  background: #7c3aed;
+  color: white;
+}
+
+.pay-button:hover {
+  background: #6928d9;
+}
+
+.pay-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.back-button {
+  margin-top: 12px;
+  background: #eeeeF5;
+  color: #333;
+}
+
+.error-message {
+  padding: 12px;
+  margin-top: 15px;
+  background: #fff0f0;
+  color: #c62828;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.message {
+  padding: 25px;
+  text-align: center;
+  color: #777;
+}
+
+.simulation-note {
+  margin-top: 20px;
+  color: #888;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@media (max-width: 500px) {
+  .payment-card {
+    padding: 25px 18px;
+  }
+
+  .payment-header h1 {
+    font-size: 22px;
+  }
+}

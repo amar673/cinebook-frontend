@@ -1,0 +1,58 @@
+
+<section class="details-page">
+
+  @if (loading) {
+  <div class="message">
+    <h2>Loading movie details...</h2>
+  </div>
+  }
+
+  @else if (errorMessage) {
+  <div class="message">
+    <h2>{{ errorMessage }}</h2>
+  </div>
+  }
+
+  @else if (movie) {
+
+  <div class="movie-details-card">
+
+    <div class="movie-poster">
+      <span>🎬</span>
+      <span class="certificate">
+          {{ movie.certification }}
+        </span>
+    </div>
+
+    <div class="movie-content">
+
+      <span class="section-label">CINEBOOK MOVIES</span>
+
+      <h1>{{ movie.title }}</h1>
+
+      <p class="description">
+        {{ movie.description }}
+      </p>
+
+      <div class="movie-meta">
+        <span>{{ movie.genre }}</span>
+        <span>{{ movie.language }}</span>
+        <span>{{ movie.durationMinutes }} minutes</span>
+        <span>{{ movie.certification }}</span>
+      </div>
+
+      <p class="release-date">
+        Release Date: {{ movie.releaseDate }}
+      </p>
+
+      <button class="book-button" (click)="selectTheatre()">
+        Select Theatre
+      </button>
+
+    </div>
+
+  </div>
+
+  }
+
+</section>

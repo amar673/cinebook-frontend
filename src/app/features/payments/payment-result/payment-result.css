@@ -1,0 +1,151 @@
+
+.result-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f5f5fa;
+}
+
+.result-card {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.result-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.success-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.failure-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.result-card h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.payment-details {
+  text-align: left;
+  background: #f8f8fc;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e5e5ee;
+  font-size: 14px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row span {
+  color: #777;
+}
+
+.detail-row strong {
+  color: #222;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.primary-button {
+  background: #6d28d9;
+  color: white;
+}
+
+.primary-button:hover {
+  background: #5b21b6;
+}
+
+.secondary-button {
+  background: #eeeaf5;
+  color: #4b287e;
+}
+
+.secondary-button:hover {
+  background: #e3dcf0;
+}
+
+.loading {
+  padding: 30px;
+  color: #666;
+}
+
+.error-message {
+  color: #dc2626;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 500px) {
+  .result-card {
+    padding: 25px 18px;
+  }
+
+  .result-card h1 {
+    font-size: 23px;
+  }
+
+  .detail-row {
+    font-size: 12px;
+  }
+}
+.ticket-button {
+  background: #6d28d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ticket-button:hover {
+  background: #5b21b6;
+}

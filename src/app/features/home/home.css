@@ -1,0 +1,286 @@
+
+.hero {
+  min-height: 390px;
+  margin: 30px auto;
+  max-width: 1300px;
+  padding: 65px 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background:
+    radial-gradient(circle at 80% 50%, #542c9b 0%, transparent 35%),
+    linear-gradient(120deg, #171329, #251344, #10101b);
+
+  border: 1px solid #38265a;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-label,
+.section-label {
+  color: #b69aff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #b69aff;
+}
+
+.hero p {
+  color: #c0bdce;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 24px;
+
+  background: #8247e5;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero-button:hover {
+  background: #6d35c5;
+}
+
+.hero-decoration {
+  font-size: 130px;
+  opacity: 0.8;
+  padding-right: 45px;
+}
+
+.movies-section {
+  max-width: 1300px;
+  margin: 55px auto;
+  padding: 0 20px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  color: white;
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+.movie-count {
+  color: #aaa5bc;
+  font-size: 14px;
+}
+
+.movie-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 16px;
+  margin-bottom: 28px;
+
+  background: #191927;
+  border: 1px solid #303047;
+  border-radius: 9px;
+}
+
+.movie-search span {
+  color: #a78bfa;
+  font-size: 22px;
+}
+
+.movie-search input {
+  flex: 1;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.movie-search input::placeholder {
+  color: #858397;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.movie-card {
+  background: #171724;
+  border: 1px solid #29293a;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  border-color: #8247e5;
+}
+
+.movie-poster {
+  height: 260px;
+  position: relative;
+
+  display: grid;
+  place-items: center;
+}
+
+.poster-symbol {
+  font-size: 85px;
+  filter: drop-shadow(0 8px 15px #0008);
+}
+
+.certificate {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 8px;
+
+  color: white;
+  background: #0009;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.movie-info {
+  padding: 16px;
+}
+
+.movie-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.movie-title-row h3 {
+  color: white;
+  font-size: 16px;
+}
+
+.rating {
+  color: #facc15;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.movie-info p {
+  color: #a5a2b5;
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.movie-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  gap: 8px;
+}
+
+.movie-footer span {
+  color: #b6b2c5;
+  font-size: 12px;
+}
+
+.movie-footer button {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 12px;
+
+  color: white;
+  background: #7c3aed;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.movie-footer button:hover {
+  background: #6d28d9;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  color: #aaa5bc;
+}
+
+.empty-state span {
+  font-size: 45px;
+}
+
+.empty-state h3 {
+  margin: 15px 0 8px;
+  color: white;
+}
+
+@media (max-width: 1000px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-decoration {
+    font-size: 90px;
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    margin: 15px;
+    min-height: 350px;
+    padding: 35px 22px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-poster {
+    height: 300px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+}

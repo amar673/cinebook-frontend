@@ -1,0 +1,40 @@
+
+<div class="auth-container">
+
+  <h2>Welcome Back</h2>
+  <p>Login to continue with CineBook</p>
+
+  <form (ngSubmit)="login()">
+
+    <input
+      type="email"
+      name="email"
+      placeholder="Email address"
+      [(ngModel)]="email"
+      required
+    />
+
+    <input
+      type="password"
+      name="password"
+      placeholder="Password"
+      [(ngModel)]="password"
+      required
+    />
+
+    <p *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </p>
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Logging in...' : 'Login' }}
+    </button>
+
+  </form>
+
+  <p>
+    Don't have an account?
+    <a routerLink="/register">Register</a>
+  </p>
+
+</div>

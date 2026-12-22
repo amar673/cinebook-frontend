@@ -1,0 +1,152 @@
+
+<div class="verification-container">
+
+  <div class="verification-card">
+
+    <div class="verification-header">
+      <h1>Ticket Verification</h1>
+      <p>Scan or enter a booking ID to verify a CineBook ticket.</p>
+    </div>
+
+    <div class="verification-form">
+
+      <label for="bookingId">Booking ID</label>
+
+      <input
+        id="bookingId"
+        type="number"
+        [(ngModel)]="bookingId"
+        placeholder="Enter booking ID"
+        min="1"
+        [disabled]="loading || checkingIn"
+      />
+
+      <button
+        type="button"
+        (click)="verifyTicket()"
+        [disabled]="loading || checkingIn"
+      >
+        {{ loading ? 'Verifying...' : 'Verify Ticket' }}
+      </button>
+
+      <button
+        type="button"
+        class="reset-button"
+        (click)="resetVerification()"
+        [disabled]="loading || checkingIn"
+      >
+        Reset
+      </button>
+
+    </div>
+
+    @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+    }
+
+    @if (result) {
+
+    <div
+      class="verification-result"
+      [class.valid]="result.valid"
+      [class.invalid]="!result.valid"
+    >
+
+      <h2>
+        {{ result.valid ? '✓ Valid Ticket' : '✕ Invalid Ticket' }}
+      </h2>
+
+      <p>{{ result.message }}</p>
+
+      @if (result.valid) {
+
+      <div class="ticket-details">
+
+        <div>
+          <span>Booking ID</span>
+          <strong>{{ result.bookingId }}</strong>
+        </div>
+
+        <div>
+          <span>Movie</span>
+          <strong>{{ result.movieTitle }}</strong>
+        </div>
+
+        <div>
+          <span>Theatre</span>
+          <strong>{{ result.theatreName }}</strong>
+        </div>
+
+        <div>
+          <span>Screen</span>
+          <strong>{{ result.screenName }}</strong>
+        </div>
+
+        <div>
+          <span>Show Date</span>
+          <strong>{{ result.showDate }}</strong>
+        </div>
+
+        <div>
+          <span>Show Time</span>
+          <strong>{{ result.showTime }}</strong>
+        </div>
+
+        <div>
+          <span>Seats</span>
+          <strong>{{ result.seatNumbers }}</strong>
+        </div>
+
+      </div>
+
+      @if (!checkInResult) {
+      <button
+        type="button"
+        class="check-in-button"
+        (click)="checkInTicket()"
+        [disabled]="checkingIn"
+      >
+        {{ checkingIn ? 'Checking In...' : 'Check In Ticket' }}
+      </button>
+      }
+
+      }
+
+    </div>
+
+    }
+
+    @if (checkInResult) {
+
+    <div
+      class="verification-result"
+      [class.valid]="checkInResult.valid && checkInResult.message === 'Ticket checked in successfully'"
+      [class.invalid]="!checkInResult.valid || checkInResult.message !== 'Ticket checked in successfully'"
+    >
+
+      <h2>
+        {{ checkInResult.message === 'Ticket checked in successfully'
+        ? '✓ Check-in Successful'
+        : 'Ticket Already Checked In / Invalid' }}
+      </h2>
+
+      <p>{{ checkInResult.message }}</p>
+
+      @if (checkInResult.checkedInAt) {
+      <div class="ticket-details">
+        <div>
+          <span>Check-in Time</span>
+          <strong>{{ checkInResult.checkedInAt }}</strong>
+        </div>
+      </div>
+      }
+
+    </div>
+
+    }
+
+  </div>
+
+</div>

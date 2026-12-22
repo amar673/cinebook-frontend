@@ -1,0 +1,57 @@
+
+<div class="auth-container">
+
+  <h2>Create Account</h2>
+  <p>Join CineBook today</p>
+
+  <form (ngSubmit)="register()">
+
+    <input
+      type="text"
+      name="fullName"
+      placeholder="Full Name"
+      [(ngModel)]="fullName"
+      required
+    />
+
+    <input
+      type="email"
+      name="email"
+      placeholder="Email Address"
+      [(ngModel)]="email"
+      required
+    />
+
+    <input
+      type="tel"
+      name="phoneNumber"
+      placeholder="Phone Number"
+      [(ngModel)]="phoneNumber"
+      required
+    />
+
+    <input
+      type="password"
+      name="password"
+      placeholder="Password (minimum 8 characters)"
+      [(ngModel)]="password"
+      required
+      minlength="8"
+    />
+
+    <p *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </p>
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Creating Account...' : 'Register' }}
+    </button>
+
+  </form>
+
+  <p>
+    Already have an account?
+    <a routerLink="/login">Login</a>
+  </p>
+
+</div>
