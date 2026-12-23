@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -31,7 +32,7 @@ export interface MovieRequest {
 })
 export class MovieService {
 
-  private readonly apiUrl = 'http://localhost:8080/api/v1/movies';
+  private readonly apiUrl = `${environment.apiUrl}/api/v1/movies`;
 
   constructor(private http: HttpClient) {}
 

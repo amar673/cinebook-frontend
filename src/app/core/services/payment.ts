@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -25,7 +26,7 @@ export interface PaymentResponse {
 export class PaymentService {
 
   private readonly apiUrl =
-    'http://localhost:8080/api/v1/payments';
+    `${environment.apiUrl}/api/v1/payments`;
 
   constructor(private http: HttpClient) {}
 

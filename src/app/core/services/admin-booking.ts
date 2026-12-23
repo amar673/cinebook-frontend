@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -22,7 +23,7 @@ export interface AdminBooking {
 export class AdminBookingService {
 
   private readonly apiUrl =
-    'http://localhost:8080/api/v1/admin/bookings';
+    `${environment.apiUrl}/api/v1/admin/bookings`;
 
   constructor(private http: HttpClient) {}
 

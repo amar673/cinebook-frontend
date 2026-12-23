@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -17,7 +18,7 @@ export interface Screen {
 })
 export class ScreenService {
 
-  private readonly apiUrl = 'http://localhost:8080/api/v1/screens';
+  private readonly apiUrl = `${environment.apiUrl}/api/v1/screens`;
 
   constructor(private http: HttpClient) {}
 
