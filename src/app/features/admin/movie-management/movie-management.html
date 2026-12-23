@@ -1,20 +1,22 @@
-<p>movie-management works!</p>
 
 <div class="movie-management">
 
-  <div class="page-header">
+  <!-- Page Header -->
+  <section class="page-header">
     <div>
+      <span class="page-eyebrow">CONTENT MANAGEMENT</span>
       <h1>Movie Management</h1>
-      <p>Add, edit and manage CineBook movies.</p>
+      <p>Manage your cinema catalogue, movie details and posters.</p>
     </div>
 
-    <button class="add-btn" (click)="openAddForm()">
-      + Add Movie
+    <button class="add-btn" type="button" (click)="openAddForm()">
+      <span>＋</span> Add New Movie
     </button>
-  </div>
+  </section>
 
+  <!-- Messages -->
   <div class="message success" *ngIf="successMessage">
-    {{ successMessage }}
+    ✓ {{ successMessage }}
   </div>
 
   <div class="message error" *ngIf="errorMessage">
@@ -22,72 +24,60 @@
   </div>
 
   <!-- Movie Form -->
-  <div class="movie-form-card" *ngIf="showForm">
+  <section class="movie-form-card" *ngIf="showForm">
 
-    <h2>{{ isEditing ? 'Edit Movie' : 'Add New Movie' }}</h2>
+    <div class="form-heading">
+      <div>
+        <span class="page-eyebrow">MOVIE INFORMATION</span>
+        <h2>{{ isEditing ? 'Edit Movie' : 'Add New Movie' }}</h2>
+        <p>Enter the movie information below.</p>
+      </div>
+
+      <button class="close-btn" type="button" (click)="cancelForm()">✕</button>
+    </div>
 
     <form (ngSubmit)="saveMovie()" #movieFormRef="ngForm">
 
       <div class="form-grid">
 
         <div class="form-group">
-          <label>Movie Title</label>
-          <input
-            type="text"
-            name="title"
-            [(ngModel)]="movieForm.title"
-            required
-          />
+          <label>Movie Title *</label>
+          <input type="text" name="title"
+                 [(ngModel)]="movieForm.title"
+                 placeholder="Enter movie title" required />
         </div>
 
         <div class="form-group">
-          <label>Language</label>
-          <input
-            type="text"
-            name="language"
-            [(ngModel)]="movieForm.language"
-            required
-          />
+          <label>Language *</label>
+          <input type="text" name="language"
+                 [(ngModel)]="movieForm.language"
+                 placeholder="e.g. Telugu" required />
         </div>
 
         <div class="form-group">
-          <label>Genre</label>
-          <input
-            type="text"
-            name="genre"
-            [(ngModel)]="movieForm.genre"
-            required
-          />
+          <label>Genre *</label>
+          <input type="text" name="genre"
+                 [(ngModel)]="movieForm.genre"
+                 placeholder="e.g. Action, Drama" required />
         </div>
 
         <div class="form-group">
-          <label>Duration (minutes)</label>
-          <input
-            type="number"
-            name="durationMinutes"
-            [(ngModel)]="movieForm.durationMinutes"
-            min="1"
-            required
-          />
+          <label>Duration (minutes) *</label>
+          <input type="number" name="durationMinutes"
+                 [(ngModel)]="movieForm.durationMinutes"
+                 min="1" required />
         </div>
 
         <div class="form-group">
-          <label>Release Date</label>
-          <input
-            type="date"
-            name="releaseDate"
-            [(ngModel)]="movieForm.releaseDate"
-            required
-          />
+          <label>Release Date *</label>
+          <input type="date" name="releaseDate"
+                 [(ngModel)]="movieForm.releaseDate" required />
         </div>
 
         <div class="form-group">
-          <label>Certification</label>
-          <select
-            name="certification"
-            [(ngModel)]="movieForm.certification"
-            required
-          >
+          <label>Certification *</label>
+          <select name="certification"
+                  [(ngModel)]="movieForm.certification" required>
             <option value="">Select Certification</option>
             <option value="U">U</option>
             <option value="UA">UA</option>
@@ -97,13 +87,29 @@
         </div>
 
         <div class="form-group full-width">
-          <label>Description</label>
-          <textarea
-            name="description"
-            [(ngModel)]="movieForm.description"
-            rows="4"
-            required
-          ></textarea>
+          <label>Movie Poster URL</label>
+          <input type="url" name="posterUrl"
+                 [(ngModel)]="movieForm.posterUrl"
+                 placeholder="https://example.com/movie-poster.jpg" />
+          <span class="field-hint">
+            Enter a publicly accessible image URL. Poster is optional.
+          </span>
+        </div>
+
+        <div class="poster-preview full-width" *ngIf="movieForm.posterUrl">
+          <span class="preview-label">POSTER PREVIEW</span>
+          <img [src]="movieForm.posterUrl"
+               alt="Movie poster preview"
+               (error)="onPosterError($event)" />
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description *</label>
+          <textarea name="description"
+                    [(ngModel)]="movieForm.description"
+                    rows="4"
+                    placeholder="Enter movie description"
+                    required></textarea>
         </div>
 
       </div>
@@ -113,25 +119,35 @@
           Cancel
         </button>
 
-        <button
-          type="submit"
-          class="save-btn"
-          [disabled]="movieFormRef.invalid"
-        >
+        <button type="submit" class="save-btn"
+                [disabled]="movieFormRef.invalid">
           {{ isEditing ? 'Update Movie' : 'Save Movie' }}
         </button>
       </div>
 
     </form>
+  </section>
 
-  </div>
+  <!-- Movie Catalogue -->
+  <section class="movie-list-card">
 
-  <!-- Movie List -->
-  <div class="movie-list-card">
+    <div class="list-heading">
+      <div>
+        <span class="page-eyebrow">YOUR CATALOGUE</span>
+        <h2>All Movies</h2>
+        <p>View and manage movies available on CineBook.</p>
+      </div>
 
-    <h2>All Movies</h2>
+      <div class="movie-total">
+        <strong>{{ movies.length }}</strong>
+        <span>Total Movies</span>
+      </div>
+    </div>
 
-    <p *ngIf="loading">Loading movies...</p>
+    <div class="loading-state" *ngIf="loading">
+      <span class="loader"></span>
+      Loading movies...
+    </div>
 
     <div class="table-container" *ngIf="!loading">
 
@@ -139,55 +155,74 @@
         <thead>
         <tr>
           <th>ID</th>
-          <th>Movie</th>
-          <th>Language</th>
-          <th>Genre</th>
-          <th>Duration</th>
-          <th>Certification</th>
-          <th>Actions</th>
+          <th>POSTER</th>
+          <th>MOVIE DETAILS</th>
+          <th>LANGUAGE</th>
+          <th>GENRE</th>
+          <th>DURATION</th>
+          <th>CERTIFICATION</th>
+          <th>ACTIONS</th>
         </tr>
         </thead>
 
         <tbody>
+
         <tr *ngFor="let movie of movies">
 
-          <td>{{ movie.id }}</td>
-
           <td>
-            <strong>{{ movie.title }}</strong>
+            <span class="movie-id">#{{ movie.id }}</span>
           </td>
 
-          <td>{{ movie.language }}</td>
+          <td>
+            <div class="table-poster">
+              <img *ngIf="movie.posterUrl"
+                   [src]="movie.posterUrl"
+                   [alt]="movie.title + ' poster'"
+                   (error)="onPosterError($event)" />
+              <span *ngIf="!movie.posterUrl">No Poster</span>
+            </div>
+          </td>
+
+          <td>
+            <div class="movie-details">
+              <strong>{{ movie.title }}</strong>
+              <span>{{ movie.releaseDate }}</span>
+            </div>
+          </td>
+
+          <td>
+            <span class="language-tag">{{ movie.language }}</span>
+          </td>
 
           <td>{{ movie.genre }}</td>
 
           <td>{{ movie.durationMinutes }} min</td>
 
-          <td>{{ movie.certification }}</td>
+          <td>
+            <span class="certification">{{ movie.certification }}</span>
+          </td>
 
-          <td class="action-buttons">
+          <td>
+            <div class="action-buttons">
+              <button class="edit-btn" type="button"
+                      (click)="editMovie(movie)">
+                Edit
+              </button>
 
-            <button
-              class="edit-btn"
-              (click)="editMovie(movie)"
-            >
-              Edit
-            </button>
-
-            <button
-              class="delete-btn"
-              (click)="deleteMovie(movie.id)"
-            >
-              Delete
-            </button>
-
+              <button class="delete-btn" type="button"
+                      (click)="deleteMovie(movie.id)">
+                Delete
+              </button>
+            </div>
           </td>
 
         </tr>
 
         <tr *ngIf="movies.length === 0">
-          <td colspan="7" class="empty-message">
-            No movies found.
+          <td colspan="8" class="empty-message">
+            <div class="empty-icon">🎬</div>
+            <strong>No movies found</strong>
+            <p>Add your first movie to the CineBook catalogue.</p>
           </td>
         </tr>
 
@@ -195,7 +230,10 @@
       </table>
 
     </div>
+  </section>
 
-  </div>
+  <footer class="page-footer">
+    CINEBOOK CONTENT MANAGEMENT · MOVIES
+  </footer>
 
 </div>

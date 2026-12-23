@@ -1,0 +1,145 @@
+<div class="admin-layout">
+
+  <!-- MOBILE OVERLAY -->
+  <div
+    class="sidebar-overlay"
+    [class.visible]="sidebarOpen"
+    (click)="sidebarOpen = false">
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside
+    class="admin-sidebar"
+    [class.sidebar-open]="sidebarOpen">
+
+    <div class="sidebar-brand">
+      <span class="brand-icon">C</span>
+      <span>Cine<span class="brand-highlight">Book</span></span>
+
+      <button
+        class="sidebar-close-btn"
+        (click)="sidebarOpen = false"
+        aria-label="Close sidebar">
+        ✕
+      </button>
+    </div>
+
+    <div class="sidebar-section-label">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+
+      <a routerLink="/admin"
+         [routerLinkActiveOptions]="{ exact: true }"
+         routerLinkActive="active"
+         (click)="sidebarOpen = false"
+         class="sidebar-link">
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/admin/movies"
+         routerLinkActive="active"
+         (click)="sidebarOpen = false"
+         class="sidebar-link">
+        <span class="nav-icon">🎬</span>
+        <span>Movies</span>
+      </a>
+
+      <a routerLink="/admin/theatres"
+         routerLinkActive="active"
+         (click)="sidebarOpen = false"
+         class="sidebar-link">
+        <span class="nav-icon">🏢</span>
+        <span>Theatres</span>
+      </a>
+
+      <a routerLink="/admin/shows"
+         routerLinkActive="active"
+         (click)="sidebarOpen = false"
+         class="sidebar-link">
+        <span class="nav-icon">📅</span>
+        <span>Shows</span>
+      </a>
+
+      <a routerLink="/admin/bookings"
+         routerLinkActive="active"
+         (click)="sidebarOpen = false"
+         class="sidebar-link">
+        <span class="nav-icon">🎟</span>
+        <span>Bookings</span>
+      </a>
+
+      <a routerLink="/admin/ticket-verification"
+         routerLinkActive="active"
+         (click)="sidebarOpen = false"
+         class="sidebar-link">
+        <span class="nav-icon">▣</span>
+        <span>Ticket Verification</span>
+      </a>
+
+      <a routerLink="/admin/users"
+         routerLinkActive="active"
+         (click)="sidebarOpen = false"
+         class="sidebar-link">
+        <span class="nav-icon">👥</span>
+        <span>Users</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-bottom-icon">✦</div>
+      <div>
+        <strong>CineBook Admin</strong>
+        <p>Management Portal</p>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <header class="admin-topbar">
+
+      <div class="topbar-left">
+
+        <!-- THREE-LINE HAMBURGER -->
+        <button
+          class="hamburger-btn"
+          (click)="toggleSidebar()"
+          aria-label="Toggle sidebar">
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </button>
+
+        <div>
+          <span class="topbar-label">CINEBOOK MANAGEMENT</span>
+          <h2>Admin Workspace</h2>
+        </div>
+
+      </div>
+
+      <div class="admin-profile">
+        <div class="profile-avatar">A</div>
+
+        <div class="profile-info">
+          <strong>Administrator</strong>
+          <span>Admin Account</span>
+        </div>
+
+        <span class="profile-status"></span>
+      </div>
+
+    </header>
+
+    <div class="admin-page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+</div>

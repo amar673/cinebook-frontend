@@ -1,130 +1,145 @@
 
 <section class="payment-page">
+  <div class="payment-wrapper">
 
-  <div class="payment-card">
-
-    <div class="payment-header">
+    <div class="payment-heading">
       <span class="brand">CINEBOOK</span>
       <h1>Complete Your Payment</h1>
-      <p>Choose your preferred payment method.</p>
+      <p>One final step before your movie experience begins.</p>
     </div>
 
     @if (loading) {
-
-    <div class="message">
-      Loading booking details...
+    <div class="payment-card loading-state">
+      <div class="loader"></div>
+      <p>Loading your booking details...</p>
     </div>
-
     } @else if (booking) {
 
-    <div class="amount-section">
-      <span>Total Amount</span>
-      <h2>₹{{ booking.totalAmount }}</h2>
-      <small>Booking ID: #{{ booking.bookingId }}</small>
-    </div>
+    <div class="payment-card">
 
-    <h3>Select Payment Method</h3>
+      <div class="secure-heading">
+        <div>
+          <span class="section-label">PAYMENT SUMMARY</span>
+          <h2>Review & Pay</h2>
+        </div>
+        <span class="secure-badge">Secure checkout</span>
+      </div>
 
-    <div class="payment-methods">
+      <div class="amount-section">
+        <span class="amount-label">Total amount payable</span>
+        <strong class="amount-value">₹{{ booking.totalAmount }}</strong>
+        <span class="booking-reference">
+            Booking ID #{{ booking.bookingId }}
+          </span>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="method-heading">
+        <h3>Choose payment method</h3>
+        <p>Select how you would like to complete your payment.</p>
+      </div>
+
+      <div class="payment-methods">
+
+        <button
+          type="button"
+          class="method-button"
+          [class.active]="selectedMethod === 'UPI'"
+          [disabled]="paymentLoading"
+          (click)="selectPaymentMethod('UPI')">
+          <span class="method-icon">📱</span>
+          <span class="method-info">
+              <strong>UPI</strong>
+              <small>Unified Payments Interface</small>
+            </span>
+          <span class="radio">
+              {{ selectedMethod === 'UPI' ? '●' : '○' }}
+            </span>
+        </button>
+
+        <button
+          type="button"
+          class="method-button"
+          [class.active]="selectedMethod === 'CARD'"
+          [disabled]="paymentLoading"
+          (click)="selectPaymentMethod('CARD')">
+          <span class="method-icon">💳</span>
+          <span class="method-info">
+              <strong>Credit / Debit Card</strong>
+              <small>Card payment option</small>
+            </span>
+          <span class="radio">
+              {{ selectedMethod === 'CARD' ? '●' : '○' }}
+            </span>
+        </button>
+
+        <button
+          type="button"
+          class="method-button"
+          [class.active]="selectedMethod === 'NET_BANKING'"
+          [disabled]="paymentLoading"
+          (click)="selectPaymentMethod('NET_BANKING')">
+          <span class="method-icon">🏦</span>
+          <span class="method-info">
+              <strong>Net Banking</strong>
+              <small>Internet banking option</small>
+            </span>
+          <span class="radio">
+              {{ selectedMethod === 'NET_BANKING' ? '●' : '○' }}
+            </span>
+        </button>
+
+      </div>
+
+      @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+      }
 
       <button
         type="button"
-        class="method-button"
-        [class.active]="selectedMethod === 'UPI'"
+        class="pay-button"
         [disabled]="paymentLoading"
-        (click)="selectPaymentMethod('UPI')">
+        (click)="processPayment()">
 
-        <span class="method-icon">📱</span>
-        <span>UPI</span>
-        <span class="radio">
-            {{ selectedMethod === 'UPI' ? '●' : '○' }}
-          </span>
+        @if (paymentLoading) {
+        Processing payment...
+        } @else {
+        Pay ₹{{ booking.totalAmount }} →
+        }
 
       </button>
 
       <button
         type="button"
-        class="method-button"
-        [class.active]="selectedMethod === 'CARD'"
+        class="back-button"
         [disabled]="paymentLoading"
-        (click)="selectPaymentMethod('CARD')">
-
-        <span class="method-icon">💳</span>
-        <span>Credit / Debit Card</span>
-        <span class="radio">
-            {{ selectedMethod === 'CARD' ? '●' : '○' }}
-          </span>
-
+        (click)="goBack()">
+        ← Back to Booking
       </button>
 
-      <button
-        type="button"
-        class="method-button"
-        [class.active]="selectedMethod === 'NET_BANKING'"
-        [disabled]="paymentLoading"
-        (click)="selectPaymentMethod('NET_BANKING')">
-
-        <span class="method-icon">🏦</span>
-        <span>Net Banking</span>
-        <span class="radio">
-            {{ selectedMethod === 'NET_BANKING' ? '●' : '○' }}
-          </span>
-
-      </button>
+      <div class="simulation-note">
+        <span>ⓘ</span>
+        <p>
+          Demo payment environment. No real money will be charged.
+        </p>
+      </div>
 
     </div>
-
-    @if (errorMessage) {
-    <div class="error-message">
-      {{ errorMessage }}
-    </div>
-    }
-
-    <button
-      type="button"
-      class="pay-button"
-      [disabled]="paymentLoading"
-      (click)="processPayment()">
-
-      {{ paymentLoading
-      ? 'Processing Payment...'
-      : 'Pay ₹' + booking.totalAmount
-      }}
-
-    </button>
-
-    <button
-      type="button"
-      class="back-button"
-      [disabled]="paymentLoading"
-      (click)="goBack()">
-
-      Back to Booking
-
-    </button>
-
-    <p class="simulation-note">
-      This is a simulated payment for project testing.
-      No real money will be charged.
-    </p>
 
     } @else {
 
-    <div class="error-message">
-      {{ errorMessage || 'Booking details unavailable.' }}
+    <div class="payment-card unavailable-state">
+      <h2>Booking unavailable</h2>
+      <p>{{ errorMessage || 'Booking details could not be loaded.' }}</p>
+      <button type="button" class="back-button" (click)="goBack()">
+        Back to Booking
+      </button>
     </div>
-
-    <button
-      type="button"
-      class="back-button"
-      (click)="goBack()">
-
-      Back to Booking
-
-    </button>
 
     }
 
   </div>
-
 </section>

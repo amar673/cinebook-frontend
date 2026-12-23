@@ -2,10 +2,14 @@
 :host {
   display: block;
   min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .app-content {
   min-height: calc(100vh - 76px);
-  background: #0b0b14;
-  color: #ffffff;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.25s ease, color 0.25s ease;
 }

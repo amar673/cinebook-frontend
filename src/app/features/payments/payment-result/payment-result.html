@@ -1,112 +1,104 @@
 
 <section class="result-page">
+  <div class="result-wrapper">
 
-  <div class="result-card">
+    <div class="result-brand">CINEBOOK</div>
 
-    @if (loading) {
+    <div class="result-card">
 
-    <div class="loading">
-      Loading payment details...
+      @if (loading) {
+      <div class="loading-state">
+        Loading payment details...
+      </div>
+      } @else if (payment) {
+
+      @if (payment.status === 'SUCCESS') {
+      <div class="result-icon success-icon">✓</div>
+      <span class="result-label success-label">PAYMENT COMPLETED</span>
+      <h1>Payment Successful!</h1>
+      <p class="subtitle">
+        Your payment was processed successfully. Your movie experience awaits!
+      </p>
+      } @else {
+      <div class="result-icon failure-icon">✕</div>
+      <span class="result-label failure-label">PAYMENT NOT COMPLETED</span>
+      <h1>Payment Failed</h1>
+      <p class="subtitle">
+        Your payment could not be completed. Please check the details below.
+      </p>
+      }
+
+      <div class="payment-details">
+        <div class="details-heading">TRANSACTION DETAILS</div>
+
+        <div class="detail-row">
+          <span>Payment ID</span>
+          <strong>#{{ payment.paymentId }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Booking ID</span>
+          <strong>#{{ payment.bookingId }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Amount Paid</span>
+          <strong class="amount">₹{{ payment.amount }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Payment Method</span>
+          <strong>{{ payment.paymentMethod }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Transaction Reference</span>
+          <strong>{{ payment.transactionReference }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Payment Status</span>
+          <strong
+            [class.success-text]="payment.status === 'SUCCESS'"
+            [class.failure-text]="payment.status !== 'SUCCESS'">
+            {{ payment.status }}
+          </strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Payment Time</span>
+          <strong>{{ payment.paymentTime | date:'medium' }}</strong>
+        </div>
+      </div>
+
+      @if (payment.status === 'SUCCESS') {
+      <button class="primary-button" (click)="viewTicket()">
+        View Digital Ticket →
+      </button>
+      <button class="secondary-button" (click)="goToBookings()">
+        View My Bookings
+      </button>
+      } @else {
+      <button class="primary-button" (click)="goHome()">
+        Back to Home
+      </button>
+      }
+
+      <button class="secondary-button" (click)="goHome()">
+        Go to Home
+      </button>
+
+      } @else {
+      <div class="error-state">
+        <h2>Payment details unavailable</h2>
+        <p>{{ errorMessage || 'Unable to retrieve payment information.' }}</p>
+      </div>
+
+      <button class="secondary-button" (click)="goHome()">
+        Go to Home
+      </button>
+      }
+
     </div>
-
-    } @else if (payment) {
-
-    @if (payment.status === 'SUCCESS') {
-
-    <div class="result-icon success-icon">✓</div>
-
-    <h1>Payment Successful!</h1>
-
-    <p class="subtitle">
-      Your booking payment has been completed successfully.
-    </p>
-
-    } @else {
-
-    <div class="result-icon failure-icon">✕</div>
-
-    <h1>Payment Failed</h1>
-
-    <p class="subtitle">
-      Your payment could not be completed.
-    </p>
-
-    }
-
-    <div class="payment-details">
-
-      <div class="detail-row">
-        <span>Payment ID</span>
-        <strong>#{{ payment.paymentId }}</strong>
-      </div>
-
-      <div class="detail-row">
-        <span>Booking ID</span>
-        <strong>#{{ payment.bookingId }}</strong>
-      </div>
-
-      <div class="detail-row">
-        <span>Amount</span>
-        <strong>₹{{ payment.amount }}</strong>
-      </div>
-
-      <div class="detail-row">
-        <span>Payment Method</span>
-        <strong>{{ payment.paymentMethod }}</strong>
-      </div>
-
-      <div class="detail-row">
-        <span>Transaction Reference</span>
-        <strong>{{ payment.transactionReference }}</strong>
-      </div>
-
-      <div class="detail-row">
-        <span>Payment Status</span>
-        <strong>{{ payment.status }}</strong>
-      </div>
-
-      <div class="detail-row">
-        <span>Payment Time</span>
-        <strong>{{ payment.paymentTime | date:'medium' }}</strong>
-      </div>
-
-    </div>
-
-    @if (payment.status === 'SUCCESS') {
-
-    <button class="primary-button" (click)="goToBookings()">
-      View My Bookings
-    </button>
-
-    } @else {
-
-    <button class="primary-button" (click)="goHome()">
-      Back to Home
-    </button>
-
-    }
-
-    <button class="secondary-button" (click)="goHome()">
-      Go to Home
-    </button>
-
-    } @else {
-
-    <div class="error-message">
-      {{ errorMessage || 'Payment details unavailable.' }}
-    </div>
-
-    <button class="secondary-button" (click)="goHome()">
-      Go to Home
-    </button>
-
-    }
-
   </div>
-
 </section>
-@if (payment?.status === 'SUCCESS') {
-<button class="ticket-button" (click)="viewTicket()">
-  View Digital Ticket
-</button>
-}

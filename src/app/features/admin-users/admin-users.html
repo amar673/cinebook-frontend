@@ -1,0 +1,228 @@
+<div class="admin-users-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">CINEBOOK MANAGEMENT</span>
+      <h1>User Management</h1>
+      <p>Manage registered users and monitor account activity.</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadUsers()" [disabled]="loading">
+      <span>↻</span> Refresh Users
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats">
+
+    <div class="stat-card total-card">
+      <div class="stat-top">
+        <span>Total Users</span>
+        <div class="stat-icon">👥</div>
+      </div>
+      <h2>{{ users.length }}</h2>
+      <p>Registered accounts</p>
+    </div>
+
+    <div class="stat-card active-card">
+      <div class="stat-top">
+        <span>Active Users</span>
+        <div class="stat-icon">✓</div>
+      </div>
+      <h2>{{ activeUserCount }}</h2>
+      <p>Accounts currently active</p>
+    </div>
+
+    <div class="stat-card inactive-card">
+      <div class="stat-top">
+        <span>Inactive Users</span>
+        <div class="stat-icon">⊘</div>
+      </div>
+      <h2>{{ inactiveUserCount }}</h2>
+      <p>Deactivated accounts</p>
+    </div>
+
+  </div>
+
+  <!-- USER DIRECTORY -->
+  <div class="users-panel">
+
+    <div class="panel-header">
+      <div>
+        <h2>User Directory</h2>
+        <p>View and manage all registered CineBook accounts.</p>
+      </div>
+
+      <span class="user-count">{{ users.length }} Users</span>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-section">
+
+      <div class="search-input-wrapper">
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="text"
+          placeholder="Search by name or email..."
+          [(ngModel)]="searchKeyword"
+          (keyup.enter)="searchUsers()"
+          [disabled]="loading"
+        />
+      </div>
+
+      <button
+        class="search-btn"
+        (click)="searchUsers()"
+        [disabled]="loading"
+      >
+        Search Users
+      </button>
+
+      <button
+        class="clear-btn"
+        (click)="searchKeyword = ''; loadUsers()"
+        [disabled]="loading"
+      >
+        Clear
+      </button>
+
+    </div>
+
+    <!-- MESSAGES -->
+    <div *ngIf="loading" class="info-message">
+      <span class="loading-spinner"></span>
+      Loading users...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      ✓ {{ successMessage }}
+    </div>
+
+    <!-- USERS TABLE -->
+    <div class="table-container" *ngIf="!loading">
+
+      <table>
+
+        <thead>
+        <tr>
+          <th>User</th>
+          <th>User ID</th>
+          <th>Contact</th>
+          <th>Role</th>
+          <th>Account Status</th>
+          <th>Joined Date</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr *ngFor="let user of users">
+
+          <!-- USER -->
+          <td>
+            <div class="user-info">
+              <div class="user-avatar">
+                {{ (user.fullName || 'U').substring(0, 1).toUpperCase() }}
+              </div>
+
+              <div class="user-name">
+                <strong>{{ user.fullName }}</strong>
+                <span>{{ user.email }}</span>
+              </div>
+            </div>
+          </td>
+
+          <!-- ID -->
+          <td>
+            <span class="user-id">#{{ user.userId }}</span>
+          </td>
+
+          <!-- CONTACT -->
+          <td>
+              <span class="phone-number">
+                {{ user.phoneNumber || 'Not provided' }}
+              </span>
+          </td>
+
+          <!-- ROLE -->
+          <td>
+              <span
+                class="role-badge"
+                [class.admin-role]="user.role === 'ADMIN'"
+              >
+                {{ user.role }}
+              </span>
+          </td>
+
+          <!-- STATUS -->
+          <td>
+              <span
+                class="status-badge"
+                [class.active]="user.active"
+                [class.inactive]="!user.active"
+              >
+                <span class="status-dot"></span>
+                {{ user.active ? 'Active' : 'Inactive' }}
+              </span>
+          </td>
+
+          <!-- JOINED -->
+          <td>
+              <span class="joined-date">
+                {{ user.createdAt | date:'dd MMM yyyy' }}
+              </span>
+          </td>
+
+          <!-- ACTION -->
+          <td>
+
+            <button
+              *ngIf="user.role !== 'ADMIN'"
+              class="action-btn"
+              [class.activate-btn]="!user.active"
+              [class.deactivate-btn]="user.active"
+              (click)="toggleUserStatus(user)"
+            >
+              {{ user.active ? 'Deactivate' : 'Activate' }}
+            </button>
+
+            <span
+              *ngIf="user.role === 'ADMIN'"
+              class="protected-label"
+            >
+                🔒 Protected
+              </span>
+
+          </td>
+
+        </tr>
+
+        <tr *ngIf="!loading && users.length === 0">
+          <td colspan="7" class="empty-message">
+            <div class="empty-icon">👥</div>
+            <strong>No users found</strong>
+            <p>Try another search or refresh the user list.</p>
+          </td>
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="panel-footer" *ngIf="!loading">
+      Showing {{ users.length }} user(s)
+      <span>Admin controls are protected.</span>
+    </div>
+
+  </div>
+
+</div>

@@ -5,7 +5,6 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth';
 import { CommonModule } from '@angular/common';
 
-
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -17,7 +16,6 @@ export class Login {
 
   email = '';
   password = '';
-
   errorMessage = '';
   isLoading = false;
 
@@ -27,7 +25,6 @@ export class Login {
   ) {}
 
   login(): void {
-
     this.errorMessage = '';
 
     if (!this.email || !this.password) {
@@ -44,7 +41,14 @@ export class Login {
 
       next: () => {
         this.isLoading = false;
-        this.router.navigate(['/']);
+
+        const role = this.authService.getRole();
+
+        if (role === 'ADMIN') {
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/']);
+        }
       },
 
       error: (error) => {

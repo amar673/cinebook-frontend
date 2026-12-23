@@ -1,72 +1,115 @@
 
 .result-page {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 75px);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
-  background: #f5f5fa;
+  padding: 45px 18px 65px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.result-wrapper {
+  width: 100%;
+  max-width: 590px;
+}
+
+.result-brand {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #A78BFA;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 4px;
 }
 
 .result-card {
-  width: 100%;
-  max-width: 560px;
-  background: #ffffff;
-  padding: 40px;
+  padding: 36px;
+  border: 1px solid #363B5B;
   border-radius: 18px;
-  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
+  background: #171D35;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .22);
   text-align: center;
 }
 
 .result-icon {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
+  width: 76px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 42px;
-  font-weight: 700;
+  margin: 0 auto 19px;
+  border-radius: 50%;
+  font-size: 39px;
+  font-weight: 900;
 }
 
 .success-icon {
-  background: #dcfce7;
-  color: #16a34a;
+  background: rgba(35, 138, 114, .2);
+  border: 1px solid #238A72;
+  color: #54D6B3;
 }
 
 .failure-icon {
-  background: #fee2e2;
-  color: #dc2626;
+  background: rgba(166, 61, 82, .2);
+  border: 1px solid #A63D52;
+  color: #FF9BAA;
+}
+
+.result-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.success-label {
+  color: #54D6B3;
+}
+
+.failure-label {
+  color: #FF9BAA;
 }
 
 .result-card h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
-  color: #222;
+  margin: 11px 0;
+  color: #F5F3FF;
+  font-size: 29px;
+  font-weight: 900;
 }
 
 .subtitle {
-  color: #777;
-  font-size: 14px;
-  margin-bottom: 30px;
+  max-width: 420px;
+  margin: 0 auto 28px;
+  color: #B8B9D4;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .payment-details {
-  text-align: left;
-  background: #f8f8fc;
-  padding: 20px;
+  padding: 19px 20px;
+  margin-bottom: 24px;
+  border: 1px solid #363B5B;
   border-radius: 12px;
-  margin-bottom: 25px;
+  background: #202641;
+  text-align: left;
+}
+
+.details-heading {
+  margin-bottom: 8px;
+  color: #A78BFA;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .detail-row {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 15px;
   padding: 13px 0;
-  border-bottom: 1px solid #e5e5ee;
-  font-size: 14px;
+  border-bottom: 1px solid #363B5B;
+  font-size: 12px;
 }
 
 .detail-row:last-child {
@@ -74,78 +117,99 @@
 }
 
 .detail-row span {
-  color: #777;
+  color: #A5A7C0;
+  flex-shrink: 0;
 }
 
 .detail-row strong {
-  color: #222;
+  color: #F5F3FF;
   text-align: right;
   overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.detail-row strong.amount {
+  color: #C4B5FD;
+  font-size: 15px;
+}
+
+.success-text {
+  color: #54D6B3 !important;
+}
+
+.failure-text {
+  color: #FF9BAA !important;
 }
 
 .primary-button,
 .secondary-button {
   width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
+  min-height: 48px;
   margin-top: 10px;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
 }
 
 .primary-button {
-  background: #6d28d9;
-  color: white;
+  border: 1px solid #8B6FE8;
+  background: #7656D6;
+  color: #FFFFFF;
 }
 
 .primary-button:hover {
-  background: #5b21b6;
+  background: #8B6FE8;
+  transform: translateY(-2px);
 }
 
 .secondary-button {
-  background: #eeeaf5;
-  color: #4b287e;
+  border: 1px solid #454B6C;
+  background: #292B50;
+  color: #D8D2F0;
 }
 
 .secondary-button:hover {
-  background: #e3dcf0;
+  background: #36345F;
 }
 
-.loading {
-  padding: 30px;
-  color: #666;
+.loading-state,
+.error-state {
+  padding: 28px 10px;
+  color: #C4B5FD;
 }
 
-.error-message {
-  color: #dc2626;
-  margin-bottom: 20px;
+.error-state h2 {
+  margin-bottom: 10px;
+  color: #F5F3FF;
 }
 
-@media (max-width: 500px) {
+.error-state p {
+  color: #B8B9D4;
+}
+
+@media (max-width: 600px) {
   .result-card {
-    padding: 25px 18px;
+    padding: 25px 16px;
   }
 
   .result-card h1 {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .detail-row {
-    font-size: 12px;
+    font-size: 11px;
+    gap: 10px;
   }
-}
-.ticket-button {
-  background: #6d28d9;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 13px 22px;
-  font-weight: 700;
-  cursor: pointer;
-}
 
-.ticket-button:hover {
-  background: #5b21b6;
+  .detail-row span {
+    max-width: 43%;
+    white-space: normal;
+  }
+
+  .detail-row strong {
+    max-width: 57%;
+  }
 }

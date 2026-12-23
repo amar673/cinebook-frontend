@@ -3,107 +3,164 @@
 
   <div class="ticket-container">
 
-    <div class="page-heading">
+    <!-- PAGE HEADING -->
+    <header class="page-heading">
       <span class="brand">CINEBOOK</span>
-      <h1>Your Movie Ticket</h1>
-      <p>Your cinema experience starts here.</p>
-    </div>
+      <h1>Your Digital Ticket</h1>
+      <p>Your movie. Your seat. Your experience.</p>
+    </header>
 
+    <!-- LOADING STATE -->
     @if (loading) {
 
     <div class="message-card">
-      Loading your ticket...
+      <div class="loader"></div>
+      <h2>Preparing your ticket...</h2>
+      <p>Please wait while we retrieve your booking.</p>
     </div>
 
-    } @else if (errorMessage) {
+    }
+
+    <!-- ERROR STATE -->
+    @else if (errorMessage) {
 
     <div class="message-card error-message">
-      {{ errorMessage }}
 
-      <button class="primary-button" (click)="loadBooking()">
+      <h2>Unable to display ticket</h2>
+      <p>{{ errorMessage }}</p>
+
+      <button
+        type="button"
+        class="primary-button"
+        (click)="loadBooking()">
         Try Again
       </button>
+
     </div>
 
-    } @else if (booking) {
+    }
 
+    <!-- BOOKING LOADED -->
+    @else if (booking) {
+
+    <!-- CONFIRMED BOOKING -->
     @if (booking.status === 'CONFIRMED') {
 
     <article class="ticket-card">
 
+      <!-- TICKET HEADER -->
       <div class="ticket-header">
+
         <div>
           <span class="ticket-brand">CINEBOOK</span>
           <h2>ADMIT ONE</h2>
+          <p>OFFICIAL DIGITAL MOVIE TICKET</p>
         </div>
 
         <span class="ticket-status">
-              {{ booking.status }}
+              ✓ {{ booking.status }}
             </span>
+
       </div>
 
+      <!-- MOVIE INFORMATION -->
       <div class="ticket-movie">
-        <span>MOVIE</span>
+
+        <span class="field-label">MOVIE</span>
+
         <h1>{{ booking.movieTitle }}</h1>
+
       </div>
 
-      <div class="ticket-details">
+      <!-- BOOKING DETAILS + QR CODE -->
+      <div class="ticket-main-content">
 
-        <div class="ticket-detail">
-          <span>BOOKING ID</span>
-          <strong>#{{ booking.bookingId }}</strong>
+        <!-- LEFT: BOOKING DETAILS -->
+        <div class="ticket-details">
+
+          <div class="ticket-detail">
+            <span class="field-label">BOOKING ID</span>
+            <strong>#{{ booking.bookingId }}</strong>
+          </div>
+
+          <div class="ticket-detail">
+            <span class="field-label">THEATRE</span>
+            <strong>{{ booking.theatreName }}</strong>
+          </div>
+
+          <div class="ticket-detail">
+            <span class="field-label">SCREEN</span>
+            <strong>{{ booking.screenName }}</strong>
+          </div>
+
+          <div class="ticket-detail">
+            <span class="field-label">SHOW DATE</span>
+            <strong>{{ booking.showDate | date:'mediumDate' }}</strong>
+          </div>
+
+          <div class="ticket-detail">
+            <span class="field-label">SHOW TIME</span>
+            <strong>
+              {{ booking.startTime }} - {{ booking.endTime }}
+            </strong>
+          </div>
+
+          <div class="ticket-detail">
+            <span class="field-label">SEATS</span>
+            <strong>{{ booking.seatNumbers.join(', ') }}</strong>
+          </div>
+
+          <div class="ticket-detail amount-detail">
+            <span class="field-label">AMOUNT PAID</span>
+            <strong>₹{{ booking.totalAmount }}</strong>
+          </div>
+
         </div>
 
-        <div class="ticket-detail">
-          <span>THEATRE</span>
-          <strong>{{ booking.theatreName }}</strong>
-        </div>
-
-        <div class="ticket-detail">
-          <span>SCREEN</span>
-          <strong>{{ booking.screenName }}</strong>
-        </div>
-
-        <div class="ticket-detail">
-          <span>SHOW DATE</span>
-          <strong>{{ booking.showDate | date:'mediumDate' }}</strong>
-        </div>
-
-        <div class="ticket-detail">
-          <span>SHOW TIME</span>
-          <strong>{{ booking.startTime }} - {{ booking.endTime }}</strong>
-        </div>
-
-        <div class="ticket-detail">
-          <span>SEATS</span>
-          <strong>{{ booking.seatNumbers.join(', ') }}</strong>
-        </div>
-
-        <div class="ticket-detail">
-          <span>AMOUNT PAID</span>
-          <strong class="ticket-amount">
-            ₹{{ booking.totalAmount }}
-          </strong>
-        </div>
+        <!-- RIGHT: QR CODE -->
         <div class="qr-section">
-          <h3>Scan Your Ticket</h3>
+
+              <span class="field-label">
+                DIGITAL ENTRY PASS
+              </span>
+
+          <h3>Scan at theatre</h3>
 
           @if (qrCodeDataUrl) {
-          <img
-            [src]="qrCodeDataUrl"
-            alt="CineBook booking QR code"
-            width="220"
-            height="220">
-          } @else {
-          <p>Generating QR code...</p>
+
+          <div class="qr-frame">
+
+            <img
+              [src]="qrCodeDataUrl"
+              alt="CineBook ticket QR code"
+              width="240"
+              height="240">
+
+          </div>
+
           }
 
-          <p>Booking Reference: CINEBOOK-BOOKING-{{ booking.bookingId }}</p>
+          @else {
+
+          <p>Preparing your QR code...</p>
+
+          }
+
+          <p class="qr-reference">
+            CINEBOOK-BOOKING-{{ booking.bookingId }}
+          </p>
+
+          <p class="qr-note">
+            Present this QR code at the theatre entrance.
+          </p>
+
         </div>
 
       </div>
 
-      <div class="ticket-footer">
+      <!-- TICKET FOOTER -->
+      <footer class="ticket-footer">
+
         <div>
           <strong>Enjoy your movie!</strong>
           <p>Please arrive before the show begins.</p>
@@ -112,35 +169,59 @@
         <div class="ticket-reference">
           BOOKING #{{ booking.bookingId }}
         </div>
-      </div>
+
+      </footer>
 
     </article>
 
+    <!-- ACTION BUTTONS -->
     <div class="ticket-actions">
 
-      <button class="print-button" (click)="printTicket()">
+      <button
+        type="button"
+        class="print-button"
+        [disabled]="!qrCodeDataUrl"
+        (click)="printTicket()">
+
         Print Ticket / Save PDF
+
       </button>
 
-      <button class="secondary-button" (click)="goToBookings()">
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="goToBookings()">
+
         My Bookings
+
       </button>
 
     </div>
 
-    } @else {
+    }
+
+    <!-- UNCONFIRMED BOOKING -->
+    @else {
 
     <div class="message-card status-message">
 
       <h2>Ticket Not Available</h2>
 
+      <span class="status-label">
+            {{ booking.status }}
+          </span>
+
       <p>
-        Your booking status is {{ booking.status }}.
-        A confirmed booking is required to generate a ticket.
+        A confirmed booking is required to generate your digital ticket.
       </p>
 
-      <button class="primary-button" (click)="goToBookings()">
+      <button
+        type="button"
+        class="primary-button"
+        (click)="goToBookings()">
+
         View My Bookings
+
       </button>
 
     </div>

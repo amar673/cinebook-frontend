@@ -1,24 +1,44 @@
 
 <section class="confirmation-page">
 
-  @if (booking) {
+  @if (loading) {
+  <div class="confirmation-card message-card">
+    <div class="loader"></div>
+    <h2>Loading booking details...</h2>
+  </div>
+  }
+
+  @else if (booking) {
 
   <div class="confirmation-card">
 
-    <div class="success-icon">✓</div>
+    <div class="confirmation-icon">
+      @if (booking.status === 'CONFIRMED') {
+      ✓
+      } @else {
+      !
+      }
+    </div>
 
     <span class="section-label">CINEBOOK</span>
 
-    <h1>Booking Created!</h1>
-
+    @if (booking.status === 'CONFIRMED') {
+    <h1>Booking Confirmed!</h1>
     <p class="subtitle">
-      Your booking has been successfully created.
-      Complete payment to confirm your tickets.
+      Your booking is confirmed. Your digital ticket is ready.
     </p>
+    } @else {
+    <h1>Booking Created!</h1>
+    <p class="subtitle">
+      Your booking has been created. Complete payment to confirm your tickets.
+    </p>
+    }
 
-    <div class="status">
-      {{ booking.status }}
-    </div>
+    <span class="status"
+          [class.confirmed]="booking.status === 'CONFIRMED'"
+          [class.pending]="booking.status !== 'CONFIRMED'">
+        {{ booking.status }}
+      </span>
 
     <div class="booking-details">
 
@@ -33,12 +53,23 @@
       </div>
 
       <div class="detail-row">
+        <span>Movie</span>
+        <strong>{{ booking.movieTitle }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Theatre</span>
+        <strong>{{ booking.theatreName }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Screen</span>
+        <strong>{{ booking.screenName }}</strong>
+      </div>
+
+      <div class="detail-row">
         <span>Selected Seats</span>
-        <strong>
-          @for (seat of booking.seatNumbers; track seat; let last = $last) {
-          {{ seat }}{{ last ? '' : ', ' }}
-          }
-        </strong>
+        <strong>{{ booking.seatNumbers.join(', ') }}</strong>
       </div>
 
       <div class="detail-row total-row">
@@ -49,26 +80,54 @@
     </div>
 
     <button
+      type="button"
       class="payment-button"
       (click)="proceedToPayment()">
 
-      Proceed to Payment
+      @if (booking.status === 'CONFIRMED') {
+      View Digital Ticket →
+      } @else {
+      Proceed to Payment →
+      }
 
     </button>
 
-    <button class="home-button" (click)="goHome()">
+    <button
+      type="button"
+      class="home-button"
+      (click)="goToBookings()">
+      My Bookings
+    </button>
+
+    <button
+      type="button"
+      class="text-button"
+      (click)="goHome()">
       Back to Home
     </button>
 
   </div>
 
-  } @else {
+  }
 
-  <div class="confirmation-card">
+  @else {
+
+  <div class="confirmation-card message-card">
     <h2>Booking Details Unavailable</h2>
     <p>{{ errorMessage }}</p>
 
-    <button class="home-button" (click)="goHome()">
+    <button
+      type="button"
+      class="payment-button"
+      (click)="loadBooking()"
+      [disabled]="!bookingId">
+      Try Again
+    </button>
+
+    <button
+      type="button"
+      class="home-button"
+      (click)="goHome()">
       Back to Home
     </button>
   </div>

@@ -1,16 +1,17 @@
-
 <div class="show-management">
 
-  <div class="page-header">
+  <!-- Page Header -->
+  <section class="page-header">
     <div>
+      <span class="page-eyebrow">SCHEDULE MANAGEMENT</span>
       <h1>Show Management</h1>
-      <p>Create and manage movie show schedules.</p>
+      <p>Create and manage movie show schedules across CineBook theatres.</p>
     </div>
-  </div>
+  </section>
 
   <!-- Messages -->
   <div class="alert success" *ngIf="successMessage">
-    {{ successMessage }}
+    ✓ {{ successMessage }}
   </div>
 
   <div class="alert error" *ngIf="errorMessage">
@@ -20,91 +21,94 @@
   <!-- Show Form -->
   <section class="form-card">
 
-    <h2>{{ isEditing ? 'Edit Show' : 'Schedule New Show' }}</h2>
+    <div class="form-heading">
+      <div>
+        <span class="page-eyebrow">SHOW CONFIGURATION</span>
+        <h2>{{ isEditing ? 'Edit Show Schedule' : 'Schedule a New Show' }}</h2>
+        <p>Choose a movie, screen, date and show timings.</p>
+      </div>
+
+      <span class="form-icon">🎬</span>
+    </div>
 
     <form (ngSubmit)="submitShow()" #showFormRef="ngForm">
 
       <div class="form-grid">
 
         <div class="form-group">
-          <label for="movie">Select Movie</label>
+          <label for="movie">Select Movie *</label>
 
           <select
             id="movie"
             name="movieId"
             [(ngModel)]="showForm.movieId"
-            required>
-
-            <option [ngValue]="0" disabled>
-              Select a movie
-            </option>
+            required
+          >
+            <option [ngValue]="0" disabled>Select a movie</option>
 
             <option
               *ngFor="let movie of movies"
-              [ngValue]="movie.id">
-
+              [ngValue]="movie.id"
+            >
               {{ movie.title }}
-
             </option>
-
           </select>
         </div>
 
         <div class="form-group">
-          <label for="screen">Select Screen</label>
+          <label for="screen">Select Screen *</label>
 
           <select
             id="screen"
             name="screenId"
             [(ngModel)]="showForm.screenId"
-            required>
-
-            <option [ngValue]="0" disabled>
-              Select a screen
-            </option>
+            required
+          >
+            <option [ngValue]="0" disabled>Select a screen</option>
 
             <option
               *ngFor="let screen of screens"
-              [ngValue]="screen.id">
-
+              [ngValue]="screen.id"
+            >
               {{ screen.theatreName }} - {{ screen.name }}
-
             </option>
-
           </select>
         </div>
 
         <div class="form-group">
-          <label for="showDate">Show Date</label>
+          <label for="showDate">Show Date *</label>
 
           <input
             id="showDate"
             type="date"
             name="showDate"
             [(ngModel)]="showForm.showDate"
-            required>
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label for="startTime">Start Time</label>
+          <label for="startTime">Start Time *</label>
 
           <input
             id="startTime"
             type="time"
             name="startTime"
             [(ngModel)]="showForm.startTime"
-            required>
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label for="endTime">End Time</label>
+          <label for="endTime">End Time *</label>
 
           <input
             id="endTime"
             type="time"
             name="endTime"
             [(ngModel)]="showForm.endTime"
-            required>
+            required
+          />
         </div>
 
       </div>
@@ -112,44 +116,46 @@
       <div class="form-actions">
 
         <button
-          type="submit"
-          class="btn-primary"
-          [disabled]="isSaving">
-
-          {{
-          isSaving
-          ? 'Saving...'
-          : (isEditing ? 'Update Show' : 'Create Show')
-          }}
-
-        </button>
-
-        <button
           *ngIf="isEditing"
           type="button"
           class="btn-secondary"
-          (click)="cancelEdit()">
-
+          (click)="cancelEdit()"
+        >
           Cancel
+        </button>
 
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="isSaving || showFormRef.invalid"
+        >
+          {{ isSaving ? 'Saving...' : (isEditing ? 'Update Show' : 'Create Show') }}
         </button>
 
       </div>
 
     </form>
-
   </section>
 
-  <!-- Shows Table -->
+  <!-- Scheduled Shows -->
   <section class="table-card">
 
     <div class="table-header">
-      <h2>All Scheduled Shows</h2>
-      <span class="count">{{ shows.length }} Shows</span>
+      <div>
+        <span class="page-eyebrow">CINEBOOK SCHEDULE</span>
+        <h2>All Scheduled Shows</h2>
+        <p>Review and manage existing movie schedules.</p>
+      </div>
+
+      <div class="count">
+        <strong>{{ shows.length }}</strong>
+        <span>Scheduled Shows</span>
+      </div>
     </div>
 
     <div *ngIf="isLoading" class="loading">
-      Loading shows...
+      <span class="loader"></span>
+      Loading scheduled shows...
     </div>
 
     <div class="table-wrapper" *ngIf="!isLoading">
@@ -158,13 +164,13 @@
 
         <thead>
         <tr>
-          <th>ID</th>
-          <th>Movie</th>
-          <th>Screen</th>
-          <th>Date</th>
-          <th>Start Time</th>
-          <th>End Time</th>
-          <th>Actions</th>
+          <th>SHOW ID</th>
+          <th>MOVIE</th>
+          <th>SCREEN</th>
+          <th>DATE</th>
+          <th>START TIME</th>
+          <th>END TIME</th>
+          <th>ACTIONS</th>
         </tr>
         </thead>
 
@@ -172,58 +178,67 @@
 
         <tr *ngFor="let show of shows">
 
-          <td>#{{ show.id }}</td>
-
-          <td class="movie-name">
-            {{ show.movieTitle }}
+          <td>
+            <span class="show-id">#{{ show.id }}</span>
           </td>
 
           <td>
-            {{ show.screenName }}
+            <div class="movie-details">
+              <div class="movie-icon">🎬</div>
+              <strong>{{ show.movieTitle }}</strong>
+            </div>
           </td>
 
           <td>
+            <span class="screen-tag">{{ show.screenName }}</span>
+          </td>
+
+          <td class="date-cell">
             {{ show.showDate | date:'dd MMM yyyy' }}
           </td>
 
           <td>
-            {{ show.startTime.substring(0, 5) }}
+              <span class="time-tag">
+                {{ show.startTime.substring(0, 5) }}
+              </span>
           </td>
 
           <td>
-            {{ show.endTime.substring(0, 5) }}
+              <span class="time-tag">
+                {{ show.endTime.substring(0, 5) }}
+              </span>
           </td>
 
-          <td class="actions">
+          <td>
+            <div class="actions">
 
-            <button
-              type="button"
-              class="btn-edit"
-              (click)="editShow(show)">
+              <button
+                type="button"
+                class="btn-edit"
+                (click)="editShow(show)"
+              >
+                Edit
+              </button>
 
-              Edit
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="deleteShow(show)"
+              >
+                Delete
+              </button>
 
-            </button>
-
-            <button
-              type="button"
-              class="btn-delete"
-              (click)="deleteShow(show)">
-
-              Delete
-
-            </button>
-
+            </div>
           </td>
 
         </tr>
 
         </tbody>
-
       </table>
 
       <ng-template #noShows>
         <div class="empty-state">
+          <div class="empty-icon">🎟️</div>
           <h3>No shows scheduled</h3>
           <p>Create your first show using the form above.</p>
         </div>
@@ -232,5 +247,9 @@
     </div>
 
   </section>
+
+  <footer class="page-footer">
+    CINEBOOK SCHEDULE MANAGEMENT · SHOWS
+  </footer>
 
 </div>

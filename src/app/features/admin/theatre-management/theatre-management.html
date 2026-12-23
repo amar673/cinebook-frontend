@@ -1,19 +1,19 @@
-
 <div class="theatre-management">
 
-  <div class="page-header">
+  <section class="page-header">
     <div>
+      <span class="page-eyebrow">LOCATION MANAGEMENT</span>
       <h1>Theatre Management</h1>
-      <p>Add, edit and manage CineBook theatres.</p>
+      <p>Manage cinema locations, screens and facilities.</p>
     </div>
 
-    <button class="add-btn" (click)="openAddForm()">
-      + Add Theatre
+    <button class="add-btn" type="button" (click)="openAddForm()">
+      <span>＋</span> Add New Theatre
     </button>
-  </div>
+  </section>
 
   <div class="message success" *ngIf="successMessage">
-    {{ successMessage }}
+    ✓ {{ successMessage }}
   </div>
 
   <div class="message error" *ngIf="errorMessage">
@@ -21,119 +21,153 @@
   </div>
 
   <!-- Theatre Form -->
+  <section class="form-card" *ngIf="showForm">
 
-  <div class="form-card" *ngIf="showForm">
+    <div class="form-heading">
+      <div>
+        <span class="page-eyebrow">THEATRE INFORMATION</span>
+        <h2>{{ isEditMode ? 'Edit Theatre' : 'Add New Theatre' }}</h2>
+        <p>Enter the cinema location and facility details.</p>
+      </div>
 
-    <h2>{{ isEditMode ? 'Edit Theatre' : 'Add New Theatre' }}</h2>
+      <button class="close-btn" type="button" (click)="closeForm()">
+        ✕
+      </button>
+    </div>
 
     <form (ngSubmit)="saveTheatre()" #theatreFormRef="ngForm">
 
       <div class="form-grid">
 
         <div class="form-group">
-          <label>Theatre Name</label>
+          <label>Theatre Name *</label>
           <input
             type="text"
             name="name"
             [(ngModel)]="theatreForm.name"
+            placeholder="Enter theatre name"
             required
-            placeholder="Enter theatre name">
+          />
         </div>
 
         <div class="form-group">
-          <label>Address</label>
+          <label>Address *</label>
           <input
             type="text"
             name="address"
             [(ngModel)]="theatreForm.address"
+            placeholder="Enter theatre address"
             required
-            placeholder="Enter theatre address">
+          />
         </div>
 
         <div class="form-group">
-          <label>Total Screens</label>
+          <label>Total Screens *</label>
           <input
             type="number"
             name="totalScreens"
             [(ngModel)]="theatreForm.totalScreens"
             min="1"
-            required>
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label>City ID</label>
+          <label>City ID *</label>
           <input
             type="number"
             name="cityId"
             [(ngModel)]="theatreForm.cityId"
             min="1"
-            required>
+            required
+          />
         </div>
 
         <div class="form-group full-width">
-          <label>Facilities</label>
+          <label>Facilities *</label>
           <textarea
             name="facilities"
             [(ngModel)]="theatreForm.facilities"
+            rows="3"
+            placeholder="Parking, Food Court, Dolby Atmos..."
             required
-            placeholder="Parking, Food Court, Dolby Atmos">
-          </textarea>
+          ></textarea>
+          <span class="field-hint">
+            Enter the facilities available at this theatre.
+          </span>
         </div>
 
       </div>
 
       <div class="form-actions">
-        <button
-          type="submit"
-          class="save-btn"
-          [disabled]="saving || theatreFormRef.invalid">
-
-          {{ saving ? 'Saving...' : (isEditMode ? 'Update Theatre' : 'Save Theatre') }}
-
-        </button>
 
         <button
           type="button"
           class="cancel-btn"
-          (click)="closeForm()">
+          (click)="closeForm()"
+        >
           Cancel
         </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="saving || theatreFormRef.invalid"
+        >
+          {{ saving ? 'Saving...' : (isEditMode ? 'Update Theatre' : 'Save Theatre') }}
+        </button>
+
       </div>
 
     </form>
-
-  </div>
+  </section>
 
   <!-- Theatre List -->
-
-  <div class="theatre-list-card">
+  <section class="theatre-list-card">
 
     <div class="list-header">
-      <h2>All Theatres</h2>
-      <span>{{ theatres.length }} Theatres</span>
+      <div>
+        <span class="page-eyebrow">YOUR LOCATIONS</span>
+        <h2>All Theatres</h2>
+        <p>View and manage registered cinema locations.</p>
+      </div>
+
+      <div class="theatre-total">
+        <strong>{{ theatres.length }}</strong>
+        <span>Total Theatres</span>
+      </div>
     </div>
 
     <div *ngIf="loading" class="loading">
+      <span class="loader"></span>
       Loading theatres...
     </div>
 
-    <div *ngIf="!loading && theatres.length === 0" class="empty-state">
-      No theatres found.
+    <div
+      *ngIf="!loading && theatres.length === 0"
+      class="empty-state"
+    >
+      <div class="empty-icon">🏢</div>
+      <strong>No theatres found</strong>
+      <p>Add your first theatre to the CineBook platform.</p>
     </div>
 
-    <div class="table-container" *ngIf="!loading && theatres.length > 0">
+    <div
+      class="table-container"
+      *ngIf="!loading && theatres.length > 0"
+    >
 
       <table>
 
         <thead>
         <tr>
           <th>ID</th>
-          <th>Theatre</th>
-          <th>Address</th>
-          <th>City</th>
-          <th>Screens</th>
-          <th>Facilities</th>
-          <th>Actions</th>
+          <th>THEATRE DETAILS</th>
+          <th>ADDRESS</th>
+          <th>CITY</th>
+          <th>SCREENS</th>
+          <th>FACILITIES</th>
+          <th>ACTIONS</th>
         </tr>
         </thead>
 
@@ -141,32 +175,51 @@
 
         <tr *ngFor="let theatre of theatres">
 
-          <td>{{ theatre.id }}</td>
-
-          <td class="theatre-name">
-            {{ theatre.name }}
+          <td>
+            <span class="theatre-id">#{{ theatre.id }}</span>
           </td>
 
-          <td>{{ theatre.address }}</td>
+          <td>
+            <div class="theatre-details">
+              <div class="theatre-icon">🏢</div>
+              <strong>{{ theatre.name }}</strong>
+            </div>
+          </td>
 
-          <td>{{ theatre.cityName }}</td>
+          <td class="address-cell">
+            {{ theatre.address }}
+          </td>
 
-          <td>{{ theatre.totalScreens }}</td>
+          <td>
+            <span class="city-tag">{{ theatre.cityName }}</span>
+          </td>
 
-          <td>{{ theatre.facilities }}</td>
+          <td>
+              <span class="screen-count">
+                {{ theatre.totalScreens }}
+              </span>
+          </td>
+
+          <td class="facilities-cell">
+            {{ theatre.facilities }}
+          </td>
 
           <td>
             <div class="action-buttons">
 
               <button
                 class="edit-btn"
-                (click)="openEditForm(theatre)">
+                type="button"
+                (click)="openEditForm(theatre)"
+              >
                 Edit
               </button>
 
               <button
                 class="delete-btn"
-                (click)="deleteTheatre(theatre)">
+                type="button"
+                (click)="deleteTheatre(theatre)"
+              >
                 Delete
               </button>
 
@@ -181,6 +234,10 @@
 
     </div>
 
-  </div>
+  </section>
+
+  <footer class="page-footer">
+    CINEBOOK LOCATION MANAGEMENT · THEATRES
+  </footer>
 
 </div>

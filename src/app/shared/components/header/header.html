@@ -1,37 +1,46 @@
 
 <header class="main-header">
-
   <div class="header-container">
 
-    <a routerLink="/" class="logo">
-      Cine<span class="logo-highlight">Book</span>
+    <!-- Brand -->
+    <a routerLink="/" class="logo" aria-label="CineBook home">
+      <span class="logo-symbol">C</span>
+      <span>Cine<span class="logo-highlight">Book</span></span>
     </a>
 
     <div class="header-actions">
 
+      <!-- City selection -->
       <div class="city-selector">
+        <span class="city-icon" aria-hidden="true">⌖</span>
+
         <select
           [value]="selectedCity"
-          (change)="changeCity($event)">
+          (change)="changeCity($event)"
+          aria-label="Select city">
 
           <option *ngFor="let city of cities" [value]="city">
             {{ city }}
           </option>
-
         </select>
       </div>
 
-      <nav class="nav-links">
+      <!-- Navigation -->
+      <nav class="nav-links" aria-label="Main navigation">
 
-        <a routerLink="/" class="nav-link">Home</a>
+        <a routerLink="/" routerLinkActive="active-link"
+           [routerLinkActiveOptions]="{exact:true}" class="nav-link">
+          Home
+        </a>
 
         <ng-container *ngIf="!isLoggedIn">
 
-          <a routerLink="/login" class="login-button">
+          <a routerLink="/login" routerLinkActive="active-link"
+             class="nav-link">
             Login
           </a>
 
-          <a routerLink="/register" class="nav-link">
+          <a routerLink="/register" class="signup-button">
             Sign Up
           </a>
 
@@ -39,28 +48,51 @@
 
         <ng-container *ngIf="isLoggedIn">
 
-          <a routerLink="/my-bookings" class="nav-link">
+          <a routerLink="/my-bookings" routerLinkActive="active-link"
+             class="nav-link">
             My Bookings
           </a>
 
-          <span class="user-email">
+          <span class="user-email" [title]="userEmail || ''">
             {{ userEmail }}
           </span>
 
-          <button
-            type="button"
-            class="logout-button"
-            (click)="logout()">
+          <button type="button"
+                  class="logout-button"
+                  (click)="logout()">
             Logout
           </button>
 
         </ng-container>
 
+        <!-- Admin shortcut -->
+        <a routerLink="/login"
+           class="admin-link"
+           title="Admin login"
+           aria-label="Admin login">
+          <span aria-hidden="true">⚙</span>
+          <span>Admin</span>
+        </a>
+
+        <!-- Theme toggle -->
+        <button
+          type="button"
+          class="theme-toggle"
+          (click)="toggleTheme()"
+          [attr.aria-label]="currentTheme === 'dark'
+            ? 'Switch to light mode'
+            : 'Switch to dark mode'"
+          [title]="currentTheme === 'dark'
+            ? 'Switch to light mode'
+            : 'Switch to dark mode'">
+
+          <span aria-hidden="true">
+            {{ currentTheme === 'dark' ? '☀' : '☾' }}
+          </span>
+
+        </button>
+
       </nav>
-
     </div>
-
   </div>
-
 </header>
-

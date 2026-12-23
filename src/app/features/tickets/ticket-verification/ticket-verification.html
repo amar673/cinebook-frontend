@@ -1,44 +1,104 @@
-
 <div class="verification-container">
 
   <div class="verification-card">
 
     <div class="verification-header">
       <h1>Ticket Verification</h1>
-      <p>Scan or enter a booking ID to verify a CineBook ticket.</p>
+      <p>Verify CineBook tickets using Ticket ID, QR scanner or QR upload.</p>
     </div>
 
-    <div class="verification-form">
+    <div class="verification-options">
 
-      <label for="bookingId">Booking ID</label>
+      <!-- OPTION 1: MANUAL TICKET ID -->
+      <div class="verification-option">
+        <div class="option-icon">🎟️</div>
+        <h2>Enter Ticket ID</h2>
+        <p>Enter the booking ID printed on the ticket.</p>
 
-      <input
-        id="bookingId"
-        type="number"
-        [(ngModel)]="bookingId"
-        placeholder="Enter booking ID"
-        min="1"
-        [disabled]="loading || checkingIn"
-      />
+        <div class="verification-form">
+          <label for="bookingId">Ticket ID</label>
 
-      <button
-        type="button"
-        (click)="verifyTicket()"
-        [disabled]="loading || checkingIn"
-      >
-        {{ loading ? 'Verifying...' : 'Verify Ticket' }}
-      </button>
+          <input
+            id="bookingId"
+            type="number"
+            [(ngModel)]="bookingId"
+            placeholder="Enter Ticket ID"
+            min="1"
+            [disabled]="loading || checkingIn"
+          />
 
-      <button
-        type="button"
-        class="reset-button"
-        (click)="resetVerification()"
-        [disabled]="loading || checkingIn"
-      >
-        Reset
-      </button>
+          <button
+            type="button"
+            (click)="verifyTicket()"
+            [disabled]="loading || checkingIn"
+          >
+            {{ loading ? 'Verifying...' : 'Verify Ticket' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- OPTION 2: CAMERA SCANNER -->
+      <div class="verification-option">
+        <div class="option-icon">📷</div>
+        <h2>Scan QR Code</h2>
+        <p>Use your camera to scan the ticket QR code.</p>
+
+        @if (!scanning) {
+        <button
+          type="button"
+          (click)="startScanner()"
+          [disabled]="loading || checkingIn"
+        >
+          Start Scanner
+        </button>
+        }
+
+        @if (scanning) {
+        <video id="qr-video" autoplay muted playsinline></video>
+
+        <button
+          type="button"
+          class="reset-button"
+          (click)="stopScanner()"
+        >
+          Stop Scanner
+        </button>
+        }
+      </div>
+
+      <!-- OPTION 3: QR IMAGE UPLOAD -->
+      <div class="verification-option">
+        <div class="option-icon">📁</div>
+        <h2>Upload QR Code</h2>
+        <p>Select a ticket QR image from your computer.</p>
+
+        <label for="qrUpload" class="upload-label">
+          Choose QR Image
+        </label>
+
+        <input
+          id="qrUpload"
+          type="file"
+          accept="image/*"
+          (change)="handleQrUpload($event)"
+          [disabled]="uploading || loading || checkingIn"
+        />
+
+        @if (uploading) {
+        <p class="upload-status">Reading QR code...</p>
+        }
+      </div>
 
     </div>
+
+    <button
+      type="button"
+      class="reset-button main-reset"
+      (click)="resetVerification()"
+      [disabled]="loading || checkingIn"
+    >
+      Reset Verification
+    </button>
 
     @if (errorMessage) {
     <div class="error-message">
@@ -46,14 +106,13 @@
     </div>
     }
 
+    <!-- VERIFICATION RESULT -->
     @if (result) {
-
     <div
       class="verification-result"
       [class.valid]="result.valid"
       [class.invalid]="!result.valid"
     >
-
       <h2>
         {{ result.valid ? '✓ Valid Ticket' : '✕ Invalid Ticket' }}
       </h2>
@@ -61,11 +120,10 @@
       <p>{{ result.message }}</p>
 
       @if (result.valid) {
-
       <div class="ticket-details">
 
         <div>
-          <span>Booking ID</span>
+          <span>Ticket ID / Booking ID</span>
           <strong>{{ result.bookingId }}</strong>
         </div>
 
@@ -111,21 +169,17 @@
         {{ checkingIn ? 'Checking In...' : 'Check In Ticket' }}
       </button>
       }
-
       }
-
     </div>
-
     }
 
+    <!-- CHECK-IN RESULT -->
     @if (checkInResult) {
-
     <div
       class="verification-result"
       [class.valid]="checkInResult.valid && checkInResult.message === 'Ticket checked in successfully'"
       [class.invalid]="!checkInResult.valid || checkInResult.message !== 'Ticket checked in successfully'"
     >
-
       <h2>
         {{ checkInResult.message === 'Ticket checked in successfully'
         ? '✓ Check-in Successful'
@@ -142,9 +196,7 @@
         </div>
       </div>
       }
-
     </div>
-
     }
 
   </div>

@@ -12,6 +12,7 @@ export interface Movie {
   durationMinutes: number;
   releaseDate: string;
   certification: string;
+  posterUrl: string | null;
 }
 
 export interface MovieRequest {
@@ -22,6 +23,7 @@ export interface MovieRequest {
   durationMinutes: number;
   releaseDate: string;
   certification: string;
+  posterUrl?: string | null;
 }
 
 @Injectable({

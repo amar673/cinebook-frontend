@@ -1,104 +1,190 @@
 
-<section class="seat-page">
+<div class="seat-page">
 
-  <div class="page-heading">
-    <span class="section-label">CINEBOOK SEAT SELECTION</span>
-    <h1>Select Your Seats</h1>
-    <p>Choose your preferred seats for the show.</p>
-  </div>
+  <!-- Page heading -->
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">CINEBOOK EXPERIENCE</span>
+      <h1>Select Your Seats</h1>
+      <p>Choose your preferred seats and enjoy the show.</p>
+    </div>
 
+    <div class="seat-count">
+      <strong>{{ seats.length }}</strong>
+      <span>Total seats</span>
+    </div>
+  </section>
+
+  <!-- Loading -->
   @if (loading) {
-  <div class="message">
-    <h2>Loading seats...</h2>
+  <div class="message loading-message">
+    <div class="loader"></div>
+    Loading available seats...
   </div>
-  } @else if (errorMessage) {
-  <div class="message error">
-    <h2>{{ errorMessage }}</h2>
-    <button (click)="loadSeats()">Try Again</button>
+  }
+
+  <!-- Error -->
+  @if (errorMessage) {
+  <div class="message error-message">
+    {{ errorMessage }}
+    <button type="button" (click)="loadSeats()">Retry</button>
   </div>
-  } @else if (seats.length === 0) {
-  <div class="message">
-    <h2>No seats available</h2>
-  </div>
-  } @else {
+  }
 
-  <div class="screen-container">
-    <div class="screen">SCREEN THIS WAY</div>
-  </div>
+  @if (!loading && !errorMessage) {
 
-  <div class="seat-layout">
-    @for (seat of seats; track seat.id) {
-    <button
-      class="seat"
-      [class.booked]="seat.status !== 'AVAILABLE'"
-      [class.selected]="isSelected(seat)"
-      [class.available]="seat.status === 'AVAILABLE'"
-      [disabled]="seat.status !== 'AVAILABLE' || bookingLoading"
-      (click)="toggleSeat(seat)">
+  <div class="booking-layout">
 
-      {{ seat.seatNumber }}
+    <!-- Main seat selection area -->
+    <main class="seat-main">
 
-    </button>
-    }
-  </div>
+      <div class="cinema-info">
+        <div>
+          <span class="eyebrow">YOUR CINEMA</span>
+          <h2>Choose Your Seats</h2>
+          <p>Tap an available seat to select it.</p>
+        </div>
 
-  <div class="seat-legend">
-    <div>
-      <span class="legend-box available-box"></span>
-      Available
-    </div>
+        <div class="zoom-controls">
+          <button type="button" (click)="zoomOut()" aria-label="Zoom out">−</button>
+          <span>{{ (zoomLevel * 100) | number:'1.0-0' }}%</span>
+          <button type="button" (click)="zoomIn()" aria-label="Zoom in">+</button>
+          <button type="button" (click)="resetZoom()">Reset</button>
+        </div>
+      </div>
 
-    <div>
-      <span class="legend-box selected-box"></span>
-      Selected
-    </div>
+      <!-- Screen -->
+      <div class="screen-area">
+        <div class="screen-light"></div>
+        <div class="screen">SCREEN THIS WAY</div>
+        <p>All eyes this way</p>
+      </div>
 
-    <div>
-      <span class="legend-box booked-box"></span>
-      Booked
-    </div>
-  </div>
+      <!-- Seat map -->
+      <div class="seat-map-viewport">
+        <div class="seat-map" [style.transform]="'scale(' + zoomLevel + ')'">
 
-  <div class="booking-summary">
+          @for (row of seatRows; track row.label) {
+          <div class="seat-row">
 
-    <div class="summary-info">
-      <span>Selected Seats</span>
+            <span class="row-label">{{ row.label }}</span>
 
-      <h3>
-        @if (selectedSeats.length === 0) {
-        No seats selected
+            <div class="row-seats">
+
+              @for (seat of row.seats; track seat.id) {
+              <button
+                type="button"
+                class="seat"
+                [class.available]="seat.status === 'AVAILABLE'"
+                [class.booked]="seat.status === 'BOOKED'"
+                [class.locked]="seat.status === 'LOCKED'"
+                [class.selected]="isSelected(seat)"
+                [class.aisle-after]="seat.seatNumber.endsWith('3') || seat.seatNumber.endsWith('7')"
+                [disabled]="seat.status !== 'AVAILABLE' || bookingLoading"
+                [attr.aria-label]="seat.seatNumber + ', ' + (isSelected(seat) ? 'Selected' : seat.status)"
+                [title]="seat.seatNumber + ' - ' + (isSelected(seat) ? 'SELECTED' : seat.status)"
+                (click)="toggleSeat(seat)"
+              >
+                {{ seat.seatNumber }}
+              </button>
+              }
+
+            </div>
+
+            <span class="row-label">{{ row.label }}</span>
+
+          </div>
+          }
+
+        </div>
+      </div>
+
+      <!-- Seat legend -->
+      <div class="seat-legend">
+        <div class="legend-item">
+          <span class="legend-seat available"></span>
+          <span>Available</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-seat booked"></span>
+          <span>Booked</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-seat locked"></span>
+          <span>Locked</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-seat selected"></span>
+          <span>Selected</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Booking summary -->
+    <aside class="booking-summary">
+
+      <span class="eyebrow">BOOKING DETAILS</span>
+      <h2>Your Selection</h2>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-row">
+        <span>Total seats</span>
+        <strong>{{ seats.length }}</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Selected seats</span>
+        <strong>{{ selectedSeats.length }}</strong>
+      </div>
+
+      <div class="selected-seat-section">
+        <h3>Selected seat numbers</h3>
+
+        @if (selectedSeats.length > 0) {
+        <div class="selected-seat-list">
+          @for (seat of selectedSeats; track seat.id) {
+          <span>{{ seat.seatNumber }}</span>
+          }
+        </div>
         } @else {
-        @for (seat of selectedSeats; track seat.id; let last = $last) {
-        {{ seat.seatNumber }}{{ last ? '' : ', ' }}
+        <p class="no-selection">No seats selected yet.</p>
         }
-        }
-      </h3>
-    </div>
+      </div>
 
-    <div class="summary-price">
-      <span>Total Amount</span>
-      <h2>₹{{ totalAmount }}</h2>
-    </div>
+      <div class="summary-divider"></div>
 
-    <button
-      class="continue-button"
-      [disabled]="selectedSeats.length === 0 || bookingLoading"
-      (click)="createBooking()">
+      <div class="total-section">
+        <span>Total Amount</span>
+        <strong>₹{{ totalAmount }}</strong>
+      </div>
 
-      @if (bookingLoading) {
-      Creating Booking...
-      } @else {
-      Continue
+      @if (bookingError) {
+      <p class="booking-error">{{ bookingError }}</p>
       }
 
-    </button>
+      <button
+        type="button"
+        class="continue-button"
+        [disabled]="selectedSeats.length === 0 || bookingLoading"
+        (click)="createBooking()"
+      >
+        @if (bookingLoading) {
+        Processing...
+        } @else {
+        Continue to Payment →
+        }
+      </button>
+
+      <p class="secure-note">Secure booking with CineBook</p>
+
+    </aside>
 
   </div>
-
-  @if (bookingError) {
-  <p class="booking-error">{{ bookingError }}</p>
   }
 
-  }
-
-</section>
+</div>

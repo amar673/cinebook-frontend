@@ -24,10 +24,10 @@ export class MovieManagement implements OnInit {
   errorMessage = '';
   successMessage = '';
 
-constructor(
-  private movieService: MovieService,
-  private cdr: ChangeDetectorRef
-) {}
+  constructor(
+    private movieService: MovieService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.loadMovies();
@@ -41,30 +41,28 @@ constructor(
       genre: '',
       durationMinutes: 0,
       releaseDate: '',
-      certification: ''
+      certification: '',
+      posterUrl: ''
     };
   }
 
-loadMovies(): void {
-  this.loading = true;
+  loadMovies(): void {
+    this.loading = true;
 
-  this.movieService.getAllMovies().subscribe({
-    next: (response) => {
-      console.log('Movies received:', response.length);
-
-      this.movies = response;
-      this.loading = false;
-      this.cdr.detectChanges();
-    },
-    error: (error) => {
-      console.error('Movie loading error:', error);
-
-      this.errorMessage = 'Unable to load movies.';
-      this.loading = false;
-      this.cdr.detectChanges();
-    }
-  });
-}
+    this.movieService.getAllMovies().subscribe({
+      next: (response) => {
+        this.movies = response;
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Movie loading error:', error);
+        this.errorMessage = 'Unable to load movies.';
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
 
   openAddForm(): void {
     this.movieForm = this.getEmptyForm();
@@ -83,7 +81,8 @@ loadMovies(): void {
       genre: movie.genre,
       durationMinutes: movie.durationMinutes,
       releaseDate: movie.releaseDate,
-      certification: movie.certification
+      certification: movie.certification,
+      posterUrl: movie.posterUrl || ''
     };
 
     this.isEditing = true;
@@ -107,7 +106,8 @@ loadMovies(): void {
           this.showForm = false;
           this.loadMovies();
         },
-        error: () => {
+        error: (error) => {
+          console.error('Movie update error:', error);
           this.errorMessage = 'Unable to update movie.';
         }
       });
@@ -118,7 +118,8 @@ loadMovies(): void {
           this.showForm = false;
           this.loadMovies();
         },
-        error: () => {
+        error: (error) => {
+          console.error('Movie creation error:', error);
           this.errorMessage = 'Unable to add movie.';
         }
       });
@@ -126,7 +127,9 @@ loadMovies(): void {
   }
 
   deleteMovie(id: number): void {
-    const confirmed = confirm('Are you sure you want to delete this movie?');
+    const confirmed = confirm(
+      'Are you sure you want to delete this movie?'
+    );
 
     if (!confirmed) {
       return;
@@ -137,7 +140,8 @@ loadMovies(): void {
         this.successMessage = 'Movie deleted successfully.';
         this.loadMovies();
       },
-      error: () => {
+      error: (error) => {
+        console.error('Movie deletion error:', error);
         this.errorMessage = 'Unable to delete movie.';
       }
     });
@@ -146,5 +150,11 @@ loadMovies(): void {
   cancelForm(): void {
     this.showForm = false;
     this.movieForm = this.getEmptyForm();
+    this.errorMessage = '';
+  }
+
+  onPosterError(event: Event): void {
+    const image = event.target as HTMLImageElement;
+    image.style.display = 'none';
   }
 }

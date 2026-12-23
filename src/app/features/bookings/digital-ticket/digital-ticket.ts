@@ -1,7 +1,13 @@
+
 import QRCode from 'qrcode';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectorRef
+} from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
+
 import {
   BookingService,
   BookingResponse
@@ -21,27 +27,8 @@ export class DigitalTicket implements OnInit {
   booking: BookingResponse | null = null;
 
   loading = false;
-
   errorMessage = '';
-async generateQRCode(): Promise<void> {
-  if (!this.booking || this.booking.status !== 'CONFIRMED') {
-    return;
-  }
 
-  const ticketReference = `CINEBOOK-BOOKING-${this.booking.bookingId}`;
-
-  try {
-    this.qrCodeDataUrl = await QRCode.toDataURL(ticketReference, {
-      width: 220,
-      margin: 2,
-      errorCorrectionLevel: 'M'
-    });
-
-    this.cdr.detectChanges();
-  } catch (error) {
-    console.error('QR code generation failed:', error);
-  }
-}
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -50,7 +37,6 @@ async generateQRCode(): Promise<void> {
   ) {}
 
   ngOnInit(): void {
-
     this.bookingId = Number(
       this.route.snapshot.paramMap.get('bookingId')
     );
@@ -64,26 +50,23 @@ async generateQRCode(): Promise<void> {
   }
 
   loadBooking(): void {
-
     this.loading = true;
     this.errorMessage = '';
+    this.qrCodeDataUrl = '';
 
     this.bookingService.getBookingById(this.bookingId).subscribe({
+      next: async (response: BookingResponse) => {
+        this.booking = response;
+        this.loading = false;
 
-next: (response: BookingResponse) => {
-  this.booking = response;
-  this.loading = false;
+        if (response.status === 'CONFIRMED') {
+          await this.generateQRCode();
+        }
 
-  if (response.status === 'CONFIRMED') {
-    this.generateQRCode();
-  }
-
-  this.cdr.detectChanges();
-  console.log('Digital ticket booking:', response);
-},
+        this.cdr.detectChanges();
+      },
 
       error: (error: any) => {
-
         console.error('Unable to load ticket:', error);
 
         this.errorMessage =
@@ -91,15 +74,47 @@ next: (response: BookingResponse) => {
           'Unable to load your ticket. Please try again.';
 
         this.loading = false;
-
         this.cdr.detectChanges();
       }
-
     });
   }
 
+  async generateQRCode(): Promise<void> {
+    if (!this.booking || this.booking.status !== 'CONFIRMED') {
+      return;
+    }
+
+    const ticketReference =
+      `CINEBOOK-BOOKING-${this.booking.bookingId}`;
+
+    try {
+      this.qrCodeDataUrl = await QRCode.toDataURL(
+        ticketReference,
+        {
+          width: 240,
+          margin: 2,
+          errorCorrectionLevel: 'M',
+          color: {
+            dark: '#0B1020',
+            light: '#FFFFFF'
+          }
+        }
+      );
+
+      this.cdr.detectChanges();
+
+    } catch (error) {
+      console.error('QR code generation failed:', error);
+      this.errorMessage = 'Unable to generate ticket QR code.';
+      this.cdr.detectChanges();
+    }
+  }
+
   printTicket(): void {
-    if (this.booking?.status === 'CONFIRMED') {
+    if (
+      this.booking?.status === 'CONFIRMED' &&
+      this.qrCodeDataUrl
+    ) {
       window.print();
     }
   }

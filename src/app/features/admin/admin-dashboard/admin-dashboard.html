@@ -1,31 +1,72 @@
+<div class="dashboard-content">
 
-<div class="admin-dashboard">
-
-  <div class="dashboard-header">
+  <section class="welcome-section">
     <div>
+      <span class="section-eyebrow">OVERVIEW</span>
       <h1>Admin Dashboard</h1>
-      <p>Welcome to CineBook administration.</p>
+      <p>Manage your CineBook platform from one place.</p>
+    </div>
+    <span class="admin-panel-badge">ADMIN PANEL</span>
+  </section>
+
+  <section class="dashboard-banner">
+    <div class="banner-content">
+      <span class="banner-eyebrow">WELCOME TO CINEBOOK</span>
+      <h2>Your cinema management, simplified.</h2>
+      <p>
+        Manage movies, theatres, shows, bookings and customers
+        through your administration workspace.
+      </p>
     </div>
 
-    <span class="admin-badge">ADMIN PANEL</span>
-  </div>
+    <div class="banner-decoration">
+      <span>CB</span>
+      <small>MANAGEMENT</small>
+    </div>
+  </section>
 
-  <div class="dashboard-grid">
+  <section class="modules-section">
 
-    <a
-      class="dashboard-card"
-      *ngFor="let card of dashboardCards"
-      [routerLink]="card.route"
-    >
-      <div class="card-icon">{{ card.icon }}</div>
+    <div class="modules-heading">
+      <div>
+        <span class="section-eyebrow">MANAGEMENT</span>
+        <h2>Platform Modules</h2>
+        <p>Choose a module to manage your platform.</p>
+      </div>
 
-      <h2>{{ card.title }}</h2>
+      <span class="module-count">6 MODULES</span>
+    </div>
 
-      <p>{{ card.description }}</p>
+    <div class="dashboard-grid">
 
-      <span class="card-link">Open →</span>
-    </a>
+      <a
+        class="dashboard-card"
+        *ngFor="let card of dashboardCards; let i = index"
+        [routerLink]="card.route">
 
-  </div>
+        <div class="card-top">
+          <span class="card-icon">{{ card.icon }}</span>
+          <span class="card-number">
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </span>
+        </div>
+
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.description }}</p>
+
+        <div class="card-footer">
+          <span>Open Module</span>
+          <span>↗</span>
+        </div>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <footer class="dashboard-footer">
+    CINEBOOK ADMINISTRATION © 2026 CineBook. All rights reserved.
+  </footer>
 
 </div>

@@ -42,6 +42,12 @@ export class AdminDashboard {
       description: 'Verify customer tickets and check-ins.',
       icon: '📱',
       route: '/admin/ticket-verification'
+    },
+    {
+      title: 'Manage Users',
+      description: 'View users and manage account status.',
+      icon: '👥',
+      route: '/admin/users'
     }
   ];
 

@@ -1,24 +1,101 @@
+.verification-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
 
-/* Ticket Check-in Button */
-.check-in-button {
+.verification-option {
+  background: #171D35;
+  border: 1px solid #363B5B;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.verification-option h2 {
+  color: #F5F3FF;
+  font-size: 18px;
+  margin: 0;
+}
+
+.verification-option p {
+  color: #B8B9D4;
+  font-size: 13px;
+  margin: 0;
+}
+
+.option-icon {
+  font-size: 30px;
+}
+
+.verification-option button {
   width: 100%;
-  margin-top: 20px;
-  padding: 15px;
-  background: #16a34a;
+  padding: 12px;
+  background: #7656D6;
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
 
-.check-in-button:hover {
-  background: #15803d;
+.verification-option button:hover {
+  background: #8B6FE8;
 }
 
-.check-in-button:disabled {
+.verification-option button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.verification-option input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #0B1020;
+  border: 1px solid #363B5B;
+  border-radius: 8px;
+  color: #F5F3FF;
+}
+
+.upload-label {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  background: #7656D6;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verification-option input[type="file"] {
+  width: 100%;
+  color: #B8B9D4;
+  font-size: 12px;
+}
+
+.upload-status {
+  color: #A78BFA !important;
+}
+
+#qr-video {
+  width: 100%;
+  max-height: 220px;
+  background: #000;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.main-reset {
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .verification-options {
+    grid-template-columns: 1fr;
+  }
 }

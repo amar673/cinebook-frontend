@@ -1,57 +1,108 @@
 
 <div class="auth-container">
+  <div class="auth-card">
 
-  <h2>Create Account</h2>
-  <p>Join CineBook today</p>
+    <a routerLink="/" class="brand">
+      CINE<span>BOOK</span>
+    </a>
 
-  <form (ngSubmit)="register()">
+    <div class="auth-heading">
+      <span class="welcome-label">JOIN CINEBOOK</span>
+      <h1>Create your account</h1>
+      <p class="subtitle">
+        Sign up and get ready for your next cinema experience.
+      </p>
+    </div>
 
-    <input
-      type="text"
-      name="fullName"
-      placeholder="Full Name"
-      [(ngModel)]="fullName"
-      required
-    />
+    <form (ngSubmit)="register()" #registerForm="ngForm">
 
-    <input
-      type="email"
-      name="email"
-      placeholder="Email Address"
-      [(ngModel)]="email"
-      required
-    />
+      <div class="form-group">
+        <label for="fullName">Full name</label>
+        <input
+          id="fullName"
+          type="text"
+          name="fullName"
+          placeholder="Enter your full name"
+          [(ngModel)]="fullName"
+          required
+          autocomplete="name"
+        />
+      </div>
 
-    <input
-      type="tel"
-      name="phoneNumber"
-      placeholder="Phone Number"
-      [(ngModel)]="phoneNumber"
-      required
-    />
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          [(ngModel)]="email"
+          required
+          email
+          autocomplete="email"
+        />
+      </div>
 
-    <input
-      type="password"
-      name="password"
-      placeholder="Password (minimum 8 characters)"
-      [(ngModel)]="password"
-      required
-      minlength="8"
-    />
+      <div class="form-group">
+        <label for="phoneNumber">Phone number</label>
+        <input
+          id="phoneNumber"
+          type="tel"
+          name="phoneNumber"
+          placeholder="Enter your phone number"
+          [(ngModel)]="phoneNumber"
+          required
+          autocomplete="tel"
+        />
+      </div>
 
-    <p *ngIf="errorMessage" class="error-message">
-      {{ errorMessage }}
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          placeholder="Minimum 8 characters"
+          [(ngModel)]="password"
+          required
+          minlength="8"
+          autocomplete="new-password"
+        />
+        <small class="input-hint">Password must contain at least 8 characters.</small>
+      </div>
+
+      @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+      }
+
+      <button
+        type="submit"
+        class="register-button"
+        [disabled]="isLoading || registerForm.invalid">
+
+        {{ isLoading ? 'Creating account...' : 'Create Account' }}
+
+        @if (!isLoading) {
+        <span>→</span>
+        }
+      </button>
+
+    </form>
+
+    <div class="auth-divider">
+      <span>ALREADY A MEMBER?</span>
+    </div>
+
+    <p class="switch-text">
+      Already have an account?
+      <a routerLink="/login">Sign in</a>
     </p>
 
-    <button type="submit" [disabled]="isLoading">
-      {{ isLoading ? 'Creating Account...' : 'Register' }}
-    </button>
+    <a routerLink="/" class="back-home">
+      ← Back to home
+    </a>
 
-  </form>
-
-  <p>
-    Already have an account?
-    <a routerLink="/login">Login</a>
-  </p>
-
+  </div>
 </div>

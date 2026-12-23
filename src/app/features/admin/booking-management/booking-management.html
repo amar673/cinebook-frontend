@@ -1,48 +1,78 @@
-
 <div class="booking-page">
 
-  <div class="page-header">
+  <!-- Page Header -->
+  <section class="page-header">
     <div>
+      <span class="page-eyebrow">BOOKING OPERATIONS</span>
       <h1>Booking Management</h1>
-      <p>Monitor and manage customer bookings.</p>
+      <p>Monitor customer reservations, payments and booking activity.</p>
     </div>
 
-    <button class="refresh-btn" (click)="loadBookings()">
-      Refresh
+    <button
+      class="refresh-btn"
+      type="button"
+      (click)="loadBookings()"
+      [disabled]="isLoading"
+    >
+      ↻ {{ isLoading ? 'Refreshing...' : 'Refresh Bookings' }}
     </button>
-  </div>
+  </section>
 
-  <div class="stats-container">
-    <div class="stat-card">
-      <h3>Total Bookings</h3>
-      <p>{{ totalBookings }}</p>
+  <!-- Statistics -->
+  <section class="stats-container">
+
+    <div class="stat-card total-card">
+      <div class="stat-top">
+        <span>Total Bookings</span>
+        <div class="stat-icon">🎟️</div>
+      </div>
+      <strong>{{ totalBookings }}</strong>
+      <small>All registered bookings</small>
     </div>
 
-    <div class="stat-card">
-      <h3>Confirmed</h3>
-      <p>{{ confirmedBookings }}</p>
+    <div class="stat-card confirmed-card">
+      <div class="stat-top">
+        <span>Confirmed Bookings</span>
+        <div class="stat-icon">✓</div>
+      </div>
+      <strong>{{ confirmedBookings }}</strong>
+      <small>Successfully confirmed</small>
     </div>
 
-    <div class="stat-card">
-      <h3>Cancelled</h3>
-      <p>{{ cancelledBookings }}</p>
+    <div class="stat-card cancelled-card">
+      <div class="stat-top">
+        <span>Cancelled Bookings</span>
+        <div class="stat-icon">×</div>
+      </div>
+      <strong>{{ cancelledBookings }}</strong>
+      <small>Cancelled reservations</small>
     </div>
-  </div>
 
-  <div class="booking-container">
+  </section>
+
+  <!-- Booking List -->
+  <section class="booking-container">
 
     <div class="table-header">
-      <h2>All Bookings</h2>
+      <div>
+        <span class="page-eyebrow">RESERVATION RECORDS</span>
+        <h2>All Bookings</h2>
+        <p>Search and inspect customer booking information.</p>
+      </div>
 
-      <input
-        type="text"
-        placeholder="Search booking, customer, movie..."
-        [(ngModel)]="searchText"
-        (input)="searchBookings()"
-      />
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search ID, customer, movie..."
+          [(ngModel)]="searchText"
+          (input)="searchBookings()"
+        />
+      </div>
     </div>
 
-    <div *ngIf="isLoading" class="message">
+    <div *ngIf="isLoading" class="loading-state">
+      <span class="loader"></span>
       Loading bookings...
     </div>
 
@@ -51,99 +81,229 @@
     </div>
 
     <div class="table-wrapper" *ngIf="!isLoading">
+
       <table>
+
         <thead>
         <tr>
-          <th>Booking ID</th>
-          <th>Customer</th>
-          <th>Movie</th>
-          <th>Theatre</th>
-          <th>Amount</th>
-          <th>Status</th>
-          <th>Booking Time</th>
-          <th>Action</th>
+          <th>BOOKING ID</th>
+          <th>CUSTOMER</th>
+          <th>MOVIE</th>
+          <th>THEATRE / SCREEN</th>
+          <th>AMOUNT</th>
+          <th>STATUS</th>
+          <th>BOOKING TIME</th>
+          <th>ACTION</th>
         </tr>
         </thead>
 
         <tbody>
+
         <tr *ngFor="let booking of filteredBookings">
-          <td>#{{ booking.bookingId }}</td>
 
           <td>
-            {{ booking.customerEmail }}
-            <small>User ID: {{ booking.userId }}</small>
-          </td>
-
-          <td>{{ booking.movieTitle }}</td>
-
-          <td>
-            {{ booking.theatreName }}
-            <small>{{ booking.screenName }}</small>
-          </td>
-
-          <td>₹{{ booking.totalAmount }}</td>
-
-          <td>
-              <span
-                class="status"
-                [ngClass]="getStatusClass(booking.status)">
-                {{ booking.status }}
+              <span class="booking-id">
+                #{{ booking.bookingId }}
               </span>
           </td>
 
           <td>
-            {{ booking.bookingTime | date:'dd MMM yyyy, hh:mm a' }}
+            <div class="customer-details">
+              <div class="customer-avatar">
+                {{ booking.customerEmail.charAt(0).toUpperCase() }}
+              </div>
+
+              <div class="customer-info">
+                <strong>{{ booking.customerEmail }}</strong>
+                <small>User ID: {{ booking.userId }}</small>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <strong class="movie-title">
+              {{ booking.movieTitle }}
+            </strong>
+          </td>
+
+          <td>
+            <strong class="theatre-name">
+              {{ booking.theatreName }}
+            </strong>
+            <small class="screen-name">
+              {{ booking.screenName }}
+            </small>
+          </td>
+
+          <td>
+            <strong class="amount">
+              ₹{{ booking.totalAmount }}
+            </strong>
+          </td>
+
+          <td>
+              <span
+                class="status"
+                [ngClass]="getStatusClass(booking.status)"
+              >
+                {{ booking.status }}
+              </span>
+          </td>
+
+          <td class="booking-date">
+            {{ booking.bookingTime | date:'dd MMM yyyy' }}
+            <small>
+              {{ booking.bookingTime | date:'hh:mm a' }}
+            </small>
           </td>
 
           <td>
             <button
+              type="button"
               class="view-btn"
-              (click)="viewBooking(booking)">
-              View
+              (click)="viewBooking(booking)"
+            >
+              View Details
             </button>
           </td>
+
         </tr>
 
         <tr *ngIf="filteredBookings.length === 0">
           <td colspan="8" class="empty-message">
-            No bookings found.
+            <div class="empty-icon">🎟️</div>
+            <strong>No bookings found</strong>
+            <p>Try a different search term.</p>
           </td>
         </tr>
+
         </tbody>
+
       </table>
+
     </div>
 
-  </div>
+    <div class="table-footer" *ngIf="!isLoading">
+      Showing {{ filteredBookings.length }} of {{ totalBookings }} bookings
+    </div>
 
-  <div class="modal-backdrop" *ngIf="selectedBooking">
-    <div class="details-modal">
+  </section>
+
+  <!-- Booking Details Modal -->
+  <div
+    class="modal-backdrop"
+    *ngIf="selectedBooking"
+    (click)="closeDetails()"
+  >
+
+    <div
+      class="details-modal"
+      (click)="$event.stopPropagation()"
+    >
 
       <div class="modal-header">
-        <h2>Booking Details</h2>
+        <div>
+          <span class="page-eyebrow">RESERVATION INFORMATION</span>
+          <h2>Booking Details</h2>
+          <span class="modal-booking-id">
+            Booking #{{ selectedBooking.bookingId }}
+          </span>
+        </div>
 
-        <button class="close-btn" (click)="closeDetails()">
+        <button
+          type="button"
+          class="close-btn"
+          (click)="closeDetails()"
+        >
           ×
         </button>
       </div>
 
-      <div class="details-content">
-        <p><strong>Booking ID:</strong> #{{ selectedBooking.bookingId }}</p>
-        <p><strong>Customer ID:</strong> {{ selectedBooking.userId }}</p>
-        <p><strong>Email:</strong> {{ selectedBooking.customerEmail }}</p>
-        <p><strong>Movie:</strong> {{ selectedBooking.movieTitle }}</p>
-        <p><strong>Theatre:</strong> {{ selectedBooking.theatreName }}</p>
-        <p><strong>Screen:</strong> {{ selectedBooking.screenName }}</p>
-        <p><strong>Show ID:</strong> {{ selectedBooking.showId }}</p>
-        <p><strong>Amount:</strong> ₹{{ selectedBooking.totalAmount }}</p>
-        <p><strong>Status:</strong> {{ selectedBooking.status }}</p>
-        <p><strong>Booking Time:</strong> {{ selectedBooking.bookingTime | date:'medium' }}</p>
+      <div class="modal-status-row">
+        <span>Booking Status</span>
+
+        <span
+          class="status"
+          [ngClass]="getStatusClass(selectedBooking.status)"
+        >
+          {{ selectedBooking.status }}
+        </span>
       </div>
 
-      <button class="close-modal-btn" (click)="closeDetails()">
-        Close
+      <div class="details-content">
+
+        <div class="detail-section">
+          <h3>Customer Information</h3>
+
+          <div class="detail-row">
+            <span>Customer ID</span>
+            <strong>{{ selectedBooking.userId }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Email Address</span>
+            <strong>{{ selectedBooking.customerEmail }}</strong>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Show Information</h3>
+
+          <div class="detail-row">
+            <span>Movie</span>
+            <strong>{{ selectedBooking.movieTitle }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Theatre</span>
+            <strong>{{ selectedBooking.theatreName }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Screen</span>
+            <strong>{{ selectedBooking.screenName }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Show ID</span>
+            <strong>#{{ selectedBooking.showId }}</strong>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Booking & Payment Information</h3>
+
+          <div class="detail-row">
+            <span>Total Amount</span>
+            <strong class="modal-amount">
+              ₹{{ selectedBooking.totalAmount }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Booking Time</span>
+            <strong>
+              {{ selectedBooking.bookingTime | date:'medium' }}
+            </strong>
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="close-modal-btn"
+        (click)="closeDetails()"
+      >
+        Close Details
       </button>
 
     </div>
+
   </div>
+
+  <footer class="page-footer">
+    CINEBOOK BOOKING MANAGEMENT · RESERVATIONS
+  </footer>
 
 </div>
