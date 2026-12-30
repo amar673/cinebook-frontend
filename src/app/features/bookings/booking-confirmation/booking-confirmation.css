@@ -279,3 +279,58 @@
 .confirmation-card .total-row strong {
   color: #A78BFA !important;
 }
+.confirmation-movie {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  margin: 22px 0;
+  background: #202641;
+  border: 1px solid #363B5B;
+  border-radius: 13px;
+  text-align: left;
+}
+
+.confirmation-poster,
+.confirmation-poster-fallback {
+  width: 100px;
+  height: 145px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #292B50;
+}
+
+.confirmation-poster-fallback {
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+.confirmation-movie-info {
+  min-width: 0;
+}
+
+.confirmation-movie-info h2 {
+  margin-bottom: 10px;
+  color: #F5F3FF !important;
+  font-size: 18px;
+}
+
+.confirmation-movie-info p {
+  margin: 6px 0;
+  color: #B8B9D4 !important;
+  font-size: 13px;
+}
+
+@media (max-width: 450px) {
+  .confirmation-poster,
+  .confirmation-poster-fallback {
+    width: 78px;
+    height: 115px;
+  }
+
+  .confirmation-movie-info h2 {
+    font-size: 15px;
+  }
+}

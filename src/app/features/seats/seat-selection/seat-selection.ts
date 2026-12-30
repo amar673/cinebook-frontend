@@ -4,9 +4,7 @@ import {
   ChangeDetectorRef
 } from '@angular/core';
 
-import {
-  CommonModule
-} from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 import {
   ActivatedRoute,
@@ -22,6 +20,11 @@ import {
   BookingService,
   BookingResponse
 } from '../../../core/services/booking';
+
+import {
+  MovieService,
+  Movie
+} from '../../../core/services/movie';
 
 interface SeatRow {
   label: string;
@@ -40,6 +43,10 @@ export class SeatSelection implements OnInit {
   seats: ShowSeat[] = [];
   selectedSeats: ShowSeat[] = [];
 
+  movie: Movie | null = null;
+  posterImageFailed = false;
+
+  movieId = 0;
   showId = 0;
 
   loading = false;
@@ -55,15 +62,38 @@ export class SeatSelection implements OnInit {
     private router: Router,
     private seatService: SeatService,
     private bookingService: BookingService,
+    private movieService: MovieService,
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
+    this.movieId = Number(
+      this.route.snapshot.paramMap.get('id')
+    );
+
     this.showId = Number(
       this.route.snapshot.paramMap.get('showId')
     );
 
+    this.loadMovie();
     this.loadSeats();
+  }
+
+  loadMovie(): void {
+    this.movieService.getMovieById(this.movieId).subscribe({
+      next: (response) => {
+        this.movie = response;
+        this.posterImageFailed = false;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Unable to load movie:', error);
+      }
+    });
+  }
+
+  onPosterError(): void {
+    this.posterImageFailed = true;
   }
 
   loadSeats(): void {
@@ -71,7 +101,6 @@ export class SeatSelection implements OnInit {
     this.errorMessage = '';
 
     this.seatService.getSeatsByShowId(this.showId).subscribe({
-
       next: (response: ShowSeat[]) => {
         this.seats = response;
         this.loading = false;
@@ -80,7 +109,6 @@ export class SeatSelection implements OnInit {
 
         this.cdr.detectChanges();
       },
-
       error: (error: any) => {
         console.error('Unable to load seats:', error);
 
@@ -90,46 +118,41 @@ export class SeatSelection implements OnInit {
         this.loading = false;
         this.cdr.detectChanges();
       }
-
     });
   }
 
-  // Group seats by their actual row labels.
-get seatRows(): SeatRow[] {
-  const grouped = new Map<string, ShowSeat[]>();
+  get seatRows(): SeatRow[] {
+    const grouped = new Map<string, ShowSeat[]>();
 
-  for (const seat of this.seats) {
-    const rowLabel = seat.seatRow?.toUpperCase() || 'OTHER';
+    for (const seat of this.seats) {
+      const rowLabel = seat.seatRow?.toUpperCase() || 'OTHER';
 
-    if (!grouped.has(rowLabel)) {
-      grouped.set(rowLabel, []);
+      if (!grouped.has(rowLabel)) {
+        grouped.set(rowLabel, []);
+      }
+
+      grouped.get(rowLabel)!.push(seat);
     }
 
-    grouped.get(rowLabel)!.push(seat);
+    return Array.from(grouped.entries())
+      .map(([label, rowSeats]) => ({
+        label,
+        seats: rowSeats.sort((a, b) => {
+          const numberA = Number(a.seatNumber.match(/\d+/)?.[0] || 0);
+          const numberB = Number(b.seatNumber.match(/\d+/)?.[0] || 0);
+          return numberA - numberB;
+        })
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label));
   }
 
-  return Array.from(grouped.entries())
-    .map(([label, rowSeats]) => ({
-      label,
-      seats: rowSeats.sort((a, b) => {
-        const numberA = Number(a.seatNumber.match(/\d+/)?.[0] || 0);
-        const numberB = Number(b.seatNumber.match(/\d+/)?.[0] || 0);
-        return numberA - numberB;
-      })
-    }))
-    .sort((a, b) => a.label.localeCompare(b.label));
-}
-
-  // Unique prices, sorted from highest to lowest.
   get priceLevels(): number[] {
-
     return [...new Set(
       this.seats.map(seat => seat.price)
     )].sort((a, b) => b - a);
   }
 
   getSeatTier(seat: ShowSeat): string {
-
     const index = this.priceLevels.indexOf(seat.price);
 
     if (index === 0) {
@@ -144,11 +167,10 @@ get seatRows(): SeatRow[] {
   }
 
   getSeatTierLabel(seat: ShowSeat): string {
-
     const tier = this.getSeatTier(seat);
 
     if (tier === 'premium') {
-      return 'Director\'s Choice';
+      return "Director's Choice";
     }
 
     if (tier === 'platinum') {
@@ -171,7 +193,6 @@ get seatRows(): SeatRow[] {
   }
 
   toggleSeat(seat: ShowSeat): void {
-
     if (
       seat.status !== 'AVAILABLE' ||
       this.bookingLoading
@@ -184,44 +205,34 @@ get seatRows(): SeatRow[] {
     );
 
     if (alreadySelected) {
-
       this.selectedSeats = this.selectedSeats.filter(
         selected => selected.id !== seat.id
       );
-
     } else {
-
       this.selectedSeats = [
         ...this.selectedSeats,
         seat
       ];
-
     }
   }
 
   isSelected(seat: ShowSeat): boolean {
-
     return this.selectedSeats.some(
       selected => selected.id === seat.id
     );
-
   }
 
   get totalAmount(): number {
-
     return this.selectedSeats.reduce(
       (total, seat) => total + seat.price,
       0
     );
-
   }
 
   get selectedSeatNames(): string {
-
     return this.selectedSeats
       .map(seat => seat.seatNumber)
       .join(', ');
-
   }
 
   zoomIn(): void {
@@ -243,7 +254,6 @@ get seatRows(): SeatRow[] {
   }
 
   createBooking(): void {
-
     if (
       this.selectedSeats.length === 0 ||
       this.bookingLoading
@@ -264,9 +274,7 @@ get seatRows(): SeatRow[] {
     console.log('Booking request:', request);
 
     this.bookingService.createBooking(request).subscribe({
-
       next: (response: BookingResponse) => {
-
         console.log('Booking created:', response);
 
         this.bookingLoading = false;
@@ -279,11 +287,8 @@ get seatRows(): SeatRow[] {
             }
           }
         );
-
       },
-
       error: (error: any) => {
-
         console.error('Booking failed:', error);
 
         this.bookingError =
@@ -295,10 +300,7 @@ get seatRows(): SeatRow[] {
 
         this.loadSeats();
         this.cdr.detectChanges();
-
       }
-
     });
-
   }
 }

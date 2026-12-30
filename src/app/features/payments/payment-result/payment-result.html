@@ -27,9 +27,28 @@
         Your payment could not be completed. Please check the details below.
       </p>
       }
+      @if (booking) {
+      <div class="result-movie">
+        @if (booking.posterUrl) {
+        <img
+          [src]="booking.posterUrl"
+          [alt]="booking.movieTitle + ' poster'"
+          class="result-movie-poster"
+        />
+        } @else {
+        <div class="result-poster-fallback">🎬</div>
+        }
 
+        <div class="result-movie-info">
+          <h2>{{ booking.movieTitle }}</h2>
+          <p>{{ booking.theatreName }}</p>
+          <p>{{ booking.screenName }}</p>
+          <span>Booking #{{ booking.bookingId }}</span>
+        </div>
+      </div>
+      }
       <div class="payment-details">
-        <div class="details-heading">TRANSACTION DETAILS</div>
+  <div class="details-heading">TRANSACTION DETAILS</div>
 
         <div class="detail-row">
           <span>Payment ID</span>

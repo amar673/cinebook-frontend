@@ -213,3 +213,113 @@
     max-width: 57%;
   }
 }
+/* Movie poster on payment result */
+.result-movie {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  margin: 0 0 24px;
+  border: 1px solid #363B5B;
+  border-radius: 12px;
+  background: #202641;
+  text-align: left;
+}
+
+.result-movie-poster {
+  width: 82px;
+  height: 116px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #292B50;
+}
+
+.result-movie-info span {
+  color: #A78BFA;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.result-movie-info h3 {
+  margin: 9px 0 6px;
+  color: #F5F3FF;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.result-movie-info p {
+  color: #B8B9D4;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .result-movie-poster {
+    width: 70px;
+    height: 100px;
+  }
+}
+.result-movie {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  margin-bottom: 22px;
+  background: #202641;
+  border: 1px solid #363B5B;
+  border-radius: 13px;
+  text-align: left;
+}
+
+.result-movie-poster,
+.result-poster-fallback {
+  width: 100px;
+  height: 145px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #292B50;
+}
+
+.result-poster-fallback {
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+.result-movie-info {
+  min-width: 0;
+}
+
+.result-movie-info h2 {
+  margin-bottom: 10px;
+  color: #F5F3FF;
+  font-size: 18px;
+}
+
+.result-movie-info p {
+  margin: 6px 0;
+  color: #B8B9D4;
+  font-size: 13px;
+}
+
+.result-movie-info span {
+  display: inline-block;
+  margin-top: 8px;
+  color: #A78BFA;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 450px) {
+  .result-movie-poster,
+  .result-poster-fallback {
+    width: 78px;
+    height: 115px;
+  }
+
+  .result-movie-info h2 {
+    font-size: 15px;
+  }
+}

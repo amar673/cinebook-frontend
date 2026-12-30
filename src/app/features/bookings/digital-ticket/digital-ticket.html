@@ -63,12 +63,37 @@
 
       </div>
 
+
       <!-- MOVIE INFORMATION -->
       <div class="ticket-movie">
 
         <span class="field-label">MOVIE</span>
 
-        <h1>{{ booking.movieTitle }}</h1>
+        <div class="ticket-movie-content">
+
+          <div class="ticket-poster">
+            @if (booking.posterUrl) {
+            <img
+              [src]="booking.posterUrl"
+              [alt]="booking.movieTitle + ' movie poster'"
+              loading="eager"
+            />
+            } @else {
+            <div class="ticket-poster-fallback">
+              <span>🎬</span>
+              <small>CINEBOOK</small>
+            </div>
+            }
+          </div>
+
+          <div class="ticket-movie-title">
+            <h1>{{ booking.movieTitle }}</h1>
+            <span class="ticket-movie-caption">
+        OFFICIAL MOVIE ADMISSION
+      </span>
+          </div>
+
+        </div>
 
       </div>
 

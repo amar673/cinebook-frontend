@@ -1,72 +1,266 @@
 
 <section class="show-page">
 
-  <div class="page-heading">
-    <span class="section-label">CINEBOOK SHOWS</span>
-    <h1>Select Date & Time</h1>
-    <p>Choose an available show for your movie.</p>
-  </div>
+  <!-- Page Header -->
+  <header class="show-header">
 
+    <div class="header-content">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="goBack()">
+        ← Back
+      </button>
+
+      <div class="header-title">
+        <span class="brand-label">CINEBOOK</span>
+        <h1>Choose Your Showtime</h1>
+        <p>Select a date and available showtime.</p>
+      </div>
+
+    </div>
+
+  </header>
+
+  @if (movie) {
+
+  <!-- Movie Information -->
+  <section class="movie-summary">
+
+    <div class="summary-poster">
+
+      @if (movie.posterUrl && !posterImageFailed) {
+      <img
+        [src]="movie.posterUrl"
+        [alt]="movie.title + ' poster'"
+        (error)="onPosterError()"
+      />
+      } @else {
+      <div class="poster-fallback">🎬</div>
+      }
+
+    </div>
+
+    <div class="summary-details">
+
+      <span class="summary-label">NOW BOOKING</span>
+
+      <h2>{{ movie.title }}</h2>
+
+      <div class="summary-meta">
+        <span>{{ movie.language }}</span>
+        <span>•</span>
+        <span>{{ movie.genre }}</span>
+        <span>•</span>
+        <span>{{ movie.certification || 'Not Rated' }}</span>
+      </div>
+
+      <p>Select your preferred date and showtime below.</p>
+
+    </div>
+
+  </section>
+
+  }
+
+  <!-- Date Selection -->
+  @if (!loading && !errorMessage && availableDates.length > 0) {
+
+  <section class="date-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">PLAN YOUR EXPERIENCE</span>
+        <h2>Select Date</h2>
+      </div>
+
+      <span class="date-count">
+          {{ availableDates.length }} available dates
+        </span>
+    </div>
+
+    <div class="date-selector">
+
+      @for (date of availableDates; track date) {
+
+      <button
+        type="button"
+        class="date-card"
+        [class.active]="selectedDate === date"
+        (click)="selectDate(date)">
+
+            <span class="date-day">
+              {{ getDayName(date) }}
+            </span>
+
+        <strong class="date-number">
+          {{ formatDate(date) }}
+        </strong>
+
+        @if (selectedDate === date) {
+        <span class="date-indicator"></span>
+        }
+
+      </button>
+
+      }
+
+    </div>
+
+  </section>
+
+  }
+
+  <!-- Loading -->
   @if (loading) {
 
-  <div class="message">
-    <h2>Loading available shows...</h2>
-  </div>
+  <div class="state-container">
 
-  } @else if (errorMessage) {
+    <div class="loader"></div>
 
-  <div class="message error">
-    <h2>{{ errorMessage }}</h2>
-    <button (click)="loadShows()">Try Again</button>
-  </div>
+    <h3>Finding available showtimes</h3>
 
-  } @else if (shows.length === 0) {
-
-  <div class="message">
-    <h2>No shows available</h2>
-    <p>Please check again later.</p>
-  </div>
-
-  } @else {
-
-  <div class="show-summary">
-    <span>{{ shows.length }} Shows Available</span>
-    <span>{{ shows[0].movieTitle }}</span>
-  </div>
-
-  <div class="show-list">
-
-    @for (show of shows; track show.id) {
-
-    <article class="show-card">
-
-      <div class="show-date">
-        <span class="date-label">SHOW DATE</span>
-        <h2>{{ show.showDate }}</h2>
-      </div>
-
-      <div class="show-info">
-        <h3>{{ show.screenName }}</h3>
-
-        <p>
-          {{ show.startTime.substring(0, 5) }}
-          -
-          {{ show.endTime.substring(0, 5) }}
-        </p>
-      </div>
-
-      <div class="show-action">
-        <button (click)="selectShow(show)">
-          Select Show
-        </button>
-      </div>
-
-    </article>
-
-    }
+    <p>Please wait while we load the schedules.</p>
 
   </div>
 
   }
+
+  <!-- Error -->
+  @else if (errorMessage) {
+
+  <div class="state-container error-state">
+
+    <span class="state-icon">⚠️</span>
+
+    <h3>Unable to load showtimes</h3>
+
+    <p>{{ errorMessage }}</p>
+
+    <button
+      type="button"
+      class="retry-button"
+      (click)="retry()">
+      Try Again
+    </button>
+
+  </div>
+
+  }
+
+  <!-- Empty -->
+  @else if (availableDates.length === 0) {
+
+  <div class="state-container">
+
+    <span class="state-icon">🎬</span>
+
+    <h3>No showtimes available</h3>
+
+    <p>There are currently no scheduled shows for this movie.</p>
+
+    <button
+      type="button"
+      class="retry-button"
+      (click)="goBack()">
+      Choose Another Theatre
+    </button>
+
+  </div>
+
+  }
+
+  <!-- Showtime List -->
+  @else {
+
+  <section class="showtimes-section">
+
+    <div class="section-heading showtimes-heading">
+
+      <div>
+        <span class="section-label">AVAILABLE SESSIONS</span>
+        <h2>Choose Your Showtime</h2>
+      </div>
+
+      <span class="show-count">
+          {{ filteredShows.length }} shows
+        </span>
+
+    </div>
+
+    @if (filteredShows.length > 0) {
+
+    <div class="show-list">
+
+      @for (show of filteredShows; track show.id) {
+
+      <article class="show-card">
+
+        <div class="show-card-info">
+
+          <div class="screen-icon">
+            <span>▣</span>
+          </div>
+
+          <div class="screen-details">
+
+            <h3>{{ show.screenName }}</h3>
+
+            <p>
+              {{ formatDate(show.showDate) }}
+              ·
+              {{ formatTime(show.startTime) }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="show-card-action">
+
+          <button
+            type="button"
+            class="showtime-button"
+            (click)="selectShow(show)">
+
+            <span>{{ formatTime(show.startTime) }}</span>
+
+            <small>Select Show →</small>
+
+          </button>
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
+    } @else {
+
+    <div class="no-shows">
+      <span>🕒</span>
+      <h3>No shows on this date</h3>
+      <p>Please select another available date.</p>
+    </div>
+
+    }
+
+  </section>
+
+  }
+
+  <!-- Booking Information -->
+  <footer class="show-footer">
+
+    <span class="footer-icon">ⓘ</span>
+
+    <p>
+      Select a showtime to view the available seats and ticket prices.
+    </p>
+
+  </footer>
 
 </section>

@@ -1,8 +1,12 @@
-
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Movie, MovieRequest, MovieService } from '../../../core/services/movie';
+
+import {
+  Movie,
+  MovieRequest,
+  MovieService
+} from '../../../core/services/movie';
 
 @Component({
   selector: 'app-movie-management',
@@ -14,13 +18,13 @@ import { Movie, MovieRequest, MovieService } from '../../../core/services/movie'
 export class MovieManagement implements OnInit {
 
   movies: Movie[] = [];
-
   movieForm: MovieRequest = this.getEmptyForm();
 
   isEditing = false;
   editingMovieId: number | null = null;
   showForm = false;
   loading = false;
+
   errorMessage = '';
   successMessage = '';
 
@@ -42,7 +46,8 @@ export class MovieManagement implements OnInit {
       durationMinutes: 0,
       releaseDate: '',
       certification: '',
-      posterUrl: ''
+      posterUrl: '',
+      bannerImageUrl: ''
     };
   }
 
@@ -50,12 +55,12 @@ export class MovieManagement implements OnInit {
     this.loading = true;
 
     this.movieService.getAllMovies().subscribe({
-      next: (response) => {
-        this.movies = response;
+      next: response => {
+        this.movies = response || [];
         this.loading = false;
         this.cdr.detectChanges();
       },
-      error: (error) => {
+      error: error => {
         console.error('Movie loading error:', error);
         this.errorMessage = 'Unable to load movies.';
         this.loading = false;
@@ -82,7 +87,8 @@ export class MovieManagement implements OnInit {
       durationMinutes: movie.durationMinutes,
       releaseDate: movie.releaseDate,
       certification: movie.certification,
-      posterUrl: movie.posterUrl || ''
+      posterUrl: movie.posterUrl ?? '',
+      bannerImageUrl: movie.bannerImageUrl ?? ''
     };
 
     this.isEditing = true;
@@ -92,9 +98,17 @@ export class MovieManagement implements OnInit {
     this.successMessage = '';
   }
 
+  removeBanner(): void {
+    this.movieForm.bannerImageUrl = '';
+    this.successMessage = 'Banner URL cleared. Save the movie to remove its banner.';
+  }
+
   saveMovie(): void {
     this.errorMessage = '';
     this.successMessage = '';
+
+    this.movieForm.bannerImageUrl =
+      this.movieForm.bannerImageUrl?.trim() || '';
 
     if (this.isEditing && this.editingMovieId !== null) {
       this.movieService.updateMovie(
@@ -106,9 +120,10 @@ export class MovieManagement implements OnInit {
           this.showForm = false;
           this.loadMovies();
         },
-        error: (error) => {
-          console.error('Movie update error:', error);
-          this.errorMessage = 'Unable to update movie.';
+        error: error => {
+          console.error(error);
+          this.errorMessage =
+            'Unable to update movie. Check the entered details.';
         }
       });
     } else {
@@ -118,20 +133,17 @@ export class MovieManagement implements OnInit {
           this.showForm = false;
           this.loadMovies();
         },
-        error: (error) => {
-          console.error('Movie creation error:', error);
-          this.errorMessage = 'Unable to add movie.';
+        error: error => {
+          console.error(error);
+          this.errorMessage =
+            'Unable to add movie. Check the entered details.';
         }
       });
     }
   }
 
   deleteMovie(id: number): void {
-    const confirmed = confirm(
-      'Are you sure you want to delete this movie?'
-    );
-
-    if (!confirmed) {
+    if (!confirm('Are you sure you want to delete this movie?')) {
       return;
     }
 
@@ -140,8 +152,8 @@ export class MovieManagement implements OnInit {
         this.successMessage = 'Movie deleted successfully.';
         this.loadMovies();
       },
-      error: (error) => {
-        console.error('Movie deletion error:', error);
+      error: error => {
+        console.error(error);
         this.errorMessage = 'Unable to delete movie.';
       }
     });
@@ -151,10 +163,5 @@ export class MovieManagement implements OnInit {
     this.showForm = false;
     this.movieForm = this.getEmptyForm();
     this.errorMessage = '';
-  }
-
-  onPosterError(event: Event): void {
-    const image = event.target as HTMLImageElement;
-    image.style.display = 'none';
   }
 }

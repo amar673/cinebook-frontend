@@ -1,10 +1,133 @@
 <div class="home-page">
 
-  <!-- HERO SECTION -->
-  <section class="hero-section">
+  <!-- CINEMATIC LANDSCAPE BANNER CAROUSEL -->
+  <section
+    class="hero-section banner-hero"
+    [class.banner-changing]="bannerMotion"
+    [class.banner-slide-next]="bannerMotionDirection === 'next'"
+    [class.banner-slide-prev]="bannerMotionDirection === 'prev'"
+    (mouseenter)="pauseBanner()"
+    (mouseleave)="resumeBanner()"
+    (focusin)="pauseBanner()"
+    (focusout)="resumeBanner()">
+
+    @if (activeBanner; as banner) {
+
+    <div class="hero-banner-image">
+      <img
+        [src]="banner.bannerImageUrl"
+        [alt]="banner.title + ' landscape banner'"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="hero-banner-overlay"></div>
+
+    <div class="hero-content container banner-content">
+
+      <div class="hero-label">
+        <span class="live-dot"></span>
+        NOW SHOWING ON CINEBOOK
+      </div>
+
+      <div class="banner-movie-info">
+
+        <span class="banner-featured-label">
+          FEATURED MOVIE
+        </span>
+
+        <h1>{{ banner.title }}</h1>
+
+        <div class="banner-movie-meta">
+          @if (banner.certification) {
+          <span>{{ banner.certification }}</span>
+          }
+
+          @if (banner.genre) {
+          <span>{{ banner.genre }}</span>
+          }
+
+          @if (banner.language) {
+          <span>{{ banner.language }}</span>
+          }
+
+          @if (banner.durationMinutes) {
+          <span>{{ banner.durationMinutes }} min</span>
+          }
+        </div>
+
+        @if (banner.description) {
+        <p class="hero-description">
+          {{ banner.description }}
+        </p>
+        } @else {
+        <p class="hero-description">
+          Experience {{ banner.title }} on the big screen.
+          Choose your show and book your seats with CineBook.
+        </p>
+        }
+
+        <div class="hero-actions">
+          <button
+            class="hero-primary-btn"
+            (click)="bookTicket(banner)">
+            Book Tickets <span>→</span>
+          </button>
+
+          <button
+            class="banner-secondary-btn"
+            (click)="exploreMovies()">
+            Explore Movies
+          </button>
+        </div>
+
+      </div>
+
+      <div class="banner-counter">
+        <strong>
+          {{ (activeBannerIndex + 1).toString().padStart(2, '0') }}
+        </strong>
+        <span>/</span>
+        {{ bannerMovies.length.toString().padStart(2, '0') }}
+      </div>
+
+    </div>
+
+    @if (bannerMovies.length > 1) {
+
+    <button
+      class="banner-arrow banner-prev"
+      (click)="previousBanner()"
+      aria-label="Previous featured movie">
+      ‹
+    </button>
+
+    <button
+      class="banner-arrow banner-next"
+      (click)="nextBanner()"
+      aria-label="Next featured movie">
+      ›
+    </button>
+
+    <div class="banner-indicators">
+      @for (movie of bannerMovies; track movie.id; let i = $index) {
+      <button
+        class="banner-indicator"
+        [class.active]="i === activeBannerIndex"
+        (click)="selectBanner(i)"
+        [attr.aria-label]="'Show banner ' + (i + 1)">
+      </button>
+      }
+    </div>
+
+    }
+
+    } @else {
+
     <div class="hero-background"></div>
 
-    <div class="hero-content container">
+    <div class="hero-content container banner-content">
+
       <div class="hero-label">
         <span class="live-dot"></span>
         YOUR MOVIE EXPERIENCE STARTS HERE
@@ -22,44 +145,34 @@
       </p>
 
       <div class="hero-actions">
-        <button class="hero-primary-btn" (click)="exploreMovies()">
-          Explore Movies
-          <span>→</span>
+        <button
+          class="hero-primary-btn"
+          (click)="exploreMovies()">
+          Explore Movies <span>→</span>
         </button>
-
-        <span class="hero-note">Your seat. Your show. Your experience.</span>
       </div>
 
-      <div class="hero-stats">
-        <div>
-          <strong>{{ movies.length }}</strong>
-          <span>Movies listed</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div>
-          <strong>24/7</strong>
-          <span>Online booking</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div>
-          <strong>Easy</strong>
-          <span>Seat selection</span>
-        </div>
-      </div>
+      @if (bannerMovies.length === 0 && movies.length > 0) {
+      <p class="banner-empty-note">
+        Upload landscape banners from Admin → Movies to feature them here.
+      </p>
+      }
+
     </div>
 
-    <div class="hero-decoration hero-decoration-one"></div>
-    <div class="hero-decoration hero-decoration-two"></div>
+    }
+
   </section>
 
-  <!-- MOVIE SECTION -->
+
+  <!-- NOW SHOWING -->
   <section class="movies-section container" id="movies">
 
     <div class="section-heading">
       <div>
         <span class="section-eyebrow">WHAT'S ON</span>
-        <h2>Explore Movies</h2>
-        <p>Find your next favourite movie and book your seats.</p>
+        <h2>Now Showing</h2>
+        <p>Discover movies currently available on CineBook.</p>
       </div>
 
       <div class="movie-count">
@@ -70,8 +183,10 @@
 
     <!-- SEARCH -->
     <div class="movie-toolbar">
+
       <div class="search-box">
         <span class="search-icon">⌕</span>
+
         <input
           type="text"
           placeholder="Search movies, genres or languages..."
@@ -91,8 +206,9 @@
 
       <span class="toolbar-caption">
         <span class="toolbar-dot"></span>
-        Now showing
+        Now Showing
       </span>
+
     </div>
 
     <!-- LOADING -->
@@ -111,118 +227,292 @@
     </div>
     }
 
-    <!-- MOVIE GRID -->
+    <!-- MOVIE CAROUSEL -->
     @if (!loading && !errorMessage && filteredMovies.length > 0) {
-    <div class="movie-grid">
 
-      @for (movie of filteredMovies; track movie.id) {
-      <article class="movie-card">
+    <div class="carousel-wrapper">
 
-        <div class="poster-container">
+      <button
+        class="carousel-arrow carousel-prev"
+        (click)="scrollCarousel('nowShowingCarousel', -1)"
+        aria-label="Previous movies">
+        ‹
+      </button>
 
-          <div class="poster-fallback">
-            <span class="fallback-brand">CINEBOOK</span>
-            <strong>{{ movie.title }}</strong>
-            <span class="fallback-bottom">NOW SHOWING</span>
-          </div>
+      <div class="movie-carousel" id="nowShowingCarousel">
 
-          @if (movie.posterUrl) {
-          <img
-            class="movie-poster"
-            [src]="movie.posterUrl"
-            [alt]="movie.title + ' movie poster'"
-            loading="lazy"
-            (error)="onPosterError($event)"
-          />
-          }
+        @for (movie of filteredMovies; track movie.id) {
 
-          <div class="poster-overlay"></div>
+        <article class="movie-card">
 
-          <span class="poster-tag">NOW SHOWING</span>
+          <div class="poster-container">
 
-          <button
-            class="poster-book-btn"
-            (click)="bookTicket(movie)">
-            Book Tickets →
-          </button>
+            <div class="poster-fallback">
+              <span class="fallback-brand">CINEBOOK</span>
+              <strong>{{ movie.title }}</strong>
+              <span class="fallback-bottom">NOW SHOWING</span>
+            </div>
 
-        </div>
-
-        <div class="movie-details">
-          <div class="movie-title-row">
-            <h3>{{ movie.title }}</h3>
-            @if (movie.certification) {
-            <span class="certification">
-                    {{ movie.certification }}
-                  </span>
+            @if (movie.posterUrl) {
+            <img
+              class="movie-poster"
+              [src]="movie.posterUrl"
+              [alt]="movie.title + ' movie poster'"
+              loading="lazy"
+              (error)="onPosterError($event)"
+            />
             }
-          </div>
 
-          <p class="movie-meta">
-            {{ movie.genre }}
-            <span>•</span>
-            {{ movie.language }}
-          </p>
+            <div class="poster-overlay"></div>
 
-          <div class="movie-card-footer">
-                <span class="duration">
-                  <span class="duration-icon">◷</span>
-                  {{ movie.durationMinutes }} min
-                </span>
+            <span class="poster-tag">NOW SHOWING</span>
 
             <button
-              class="card-book-btn"
+              class="poster-book-btn"
               (click)="bookTicket(movie)">
-              Book Now
-              <span>↗</span>
+              Book Tickets →
             </button>
-          </div>
-        </div>
 
-      </article>
-      }
+          </div>
+
+          <div class="movie-details">
+
+            <div class="movie-title-row">
+              <h3>{{ movie.title }}</h3>
+
+              @if (movie.certification) {
+              <span class="certification">
+                      {{ movie.certification }}
+                    </span>
+              }
+            </div>
+
+            <p class="movie-meta">
+              {{ movie.genre }}
+              <span>•</span>
+              {{ movie.language }}
+            </p>
+
+            <div class="movie-card-footer">
+
+                  <span class="duration">
+                    {{ movie.durationMinutes }} min
+                  </span>
+
+              <button
+                class="card-book-btn"
+                (click)="bookTicket(movie)">
+                Book Now →
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        }
+
+      </div>
+
+      <button
+        class="carousel-arrow carousel-next"
+        (click)="scrollCarousel('nowShowingCarousel', 1)"
+        aria-label="Next movies">
+        ›
+      </button>
 
     </div>
     }
 
-    <!-- NO MOVIES -->
+    <!-- EMPTY STATE -->
     @if (!loading && !errorMessage && filteredMovies.length === 0) {
+
     <div class="empty-state">
+
       <div class="empty-icon">⌕</div>
 
       @if (movies.length === 0) {
       <h3>No movies available</h3>
-      <p>Movies will appear here when they are added by the admin.</p>
+      <p>Movies will appear here when added by the admin.</p>
       } @else {
       <h3>No matching movies found</h3>
-      <p>Try searching with another movie title, genre or language.</p>
-      <button (click)="searchText = ''">Clear Search</button>
+      <p>Try another movie title, genre or language.</p>
+
+      <button (click)="searchText = ''">
+        Clear Search
+      </button>
       }
+
     </div>
+
     }
+
+  </section>
+
+
+  <!-- COMING SOON -->
+
+  <!-- COMING SOON -->
+  <section class="upcoming-section container">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="section-eyebrow">COMING TO CINEMAS</span>
+        <h2>Coming Soon</h2>
+        <p>Get ready for your next big-screen experience.</p>
+      </div>
+
+      <div class="upcoming-count">
+        {{ upcomingMovies.length }} Upcoming
+      </div>
+
+    </div>
+
+    @if (upcomingMovies.length > 0) {
+
+    <div class="carousel-wrapper">
+
+      @if (upcomingMovies.length > 1) {
+      <button
+        class="carousel-arrow carousel-prev"
+        (click)="scrollCarousel('upcomingCarousel', -1)"
+        aria-label="Previous upcoming movies">
+        ‹
+      </button>
+      }
+
+      <div class="movie-carousel upcoming-carousel" id="upcomingCarousel">
+
+        @for (movie of upcomingMovies; track movie.id) {
+
+        <article class="movie-card upcoming-card">
+
+          <div class="poster-container upcoming-poster">
+
+            <div class="upcoming-artwork">
+              <span class="upcoming-brand">CINEBOOK</span>
+
+              <div class="upcoming-art-title">
+                {{ movie.title }}
+              </div>
+
+              <span class="upcoming-art-bottom">
+                  COMING SOON
+                </span>
+            </div>
+
+            @if (movie.posterUrl) {
+            <img
+              class="movie-poster"
+              [src]="movie.posterUrl"
+              [alt]="movie.title + ' upcoming movie poster'"
+              loading="lazy"
+              (error)="onPosterError($event)"
+            />
+            }
+
+            <div class="poster-overlay"></div>
+
+            <span class="poster-tag upcoming-tag">
+                COMING SOON
+              </span>
+
+            <div class="release-overlay">
+              <span>RELEASING</span>
+              <strong>{{ formatReleaseDate(movie) }}</strong>
+            </div>
+
+          </div>
+
+          <div class="movie-details">
+
+            <div class="movie-title-row">
+              <h3>{{ movie.title }}</h3>
+            </div>
+
+            <p class="movie-meta">
+              {{ movie.genre }}
+            </p>
+
+            <p class="upcoming-language">
+              {{ movie.language }}
+            </p>
+
+            <div class="upcoming-release">
+              <span>Release date</span>
+              <strong>{{ formatReleaseDate(movie) }}</strong>
+            </div>
+
+          </div>
+
+        </article>
+
+        }
+
+      </div>
+
+      @if (upcomingMovies.length > 1) {
+      <button
+        class="carousel-arrow carousel-next"
+        (click)="scrollCarousel('upcomingCarousel', 1)"
+        aria-label="Next upcoming movies">
+        ›
+      </button>
+      }
+
+    </div>
+
+    } @else {
+
+    <div class="empty-state upcoming-empty-state">
+      <div class="empty-icon">✦</div>
+      <h3>No upcoming movies yet</h3>
+      <p>New releases will appear here when added by the admin.</p>
+    </div>
+
+    }
+
+    <p class="upcoming-disclaimer">
+      Release dates are subject to change.
+    </p>
 
   </section>
 
   <!-- BOTTOM BANNER -->
   <section class="booking-banner container">
+
     <div>
       <span class="section-eyebrow">THE BIG SCREEN IS WAITING</span>
+
       <h2>Make your next movie night memorable.</h2>
-      <p>Choose a movie, pick your seats and enjoy the show.</p>
+
+      <p>
+        Choose a movie, pick your seats and enjoy the show.
+      </p>
     </div>
 
     <button (click)="exploreMovies()">
-      Find Your Movie
-      <span>→</span>
+      Find Your Movie →
     </button>
+
   </section>
 
+
+  <!-- FOOTER -->
   <footer class="home-footer">
+
     <div class="container footer-content">
+
       <strong>CINE<span>BOOK</span></strong>
+
       <p>Your movies. Your moments. Your experience.</p>
+
       <span>© 2026 CineBook</span>
+
     </div>
+
   </footer>
 
 </div>

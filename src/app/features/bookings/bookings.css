@@ -258,3 +258,60 @@
   font-size: 12px;
   text-align: center;
 }
+.booking-movie-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.booking-poster {
+  width: 75px;
+  height: 105px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #29213e;
+}
+
+.booking-poster img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.booking-poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #cfc3f5;
+  font-size: 25px;
+}
+
+.booking-poster-fallback small {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.booking-movie-info {
+  min-width: 0;
+}
+
+.booking-movie-info h3 {
+  margin: 0 0 8px;
+  color: #29213c;
+  font-size: 19px;
+}
+
+.booking-movie-info span {
+  color: #888;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}

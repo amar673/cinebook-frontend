@@ -1,4 +1,3 @@
-
 .theatre-page {
   max-width: 1200px;
   margin: 45px auto;
@@ -7,7 +6,7 @@
 }
 
 .page-heading {
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .section-label {
@@ -27,6 +26,86 @@
   color: #aaa7ba;
   font-size: 15px;
 }
+
+/* Selected movie */
+
+.selected-movie {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  margin-bottom: 35px;
+  background: linear-gradient(120deg, #20203a, #171724);
+  border: 1px solid #393052;
+  border-radius: 14px;
+}
+
+.selected-movie-poster {
+  width: 105px;
+  height: 145px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #29213e;
+}
+
+.selected-movie-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #cfc3f5;
+}
+
+.poster-fallback span {
+  font-size: 35px;
+}
+
+.poster-fallback small {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.selected-movie-info {
+  min-width: 0;
+}
+
+.selected-label {
+  color: #b69aff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.selected-movie-info h2 {
+  margin: 10px 0;
+  font-size: 25px;
+  color: #fff;
+}
+
+.selected-movie-info p {
+  color: #aaa7ba;
+  margin: 0 0 15px;
+  font-size: 14px;
+}
+
+.movie-selection-note {
+  color: #cbb8ff;
+  font-size: 13px;
+}
+
+/* Theatre list */
 
 .theatre-summary {
   display: flex;
@@ -51,8 +130,7 @@
   background: #171724;
   border: 1px solid #29293a;
   border-radius: 14px;
-  transition: border-color 0.2s ease,
-              transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .theatre-card:hover {
@@ -73,6 +151,7 @@
 
 .theatre-info {
   flex: 1;
+  min-width: 0;
 }
 
 .theatre-info h2 {
@@ -114,8 +193,12 @@
   border: none;
   border-radius: 8px;
   font-weight: 600;
-  cursor: not-allowed;
-  opacity: 0.65;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.theatre-action button:hover {
+  background: #9666ed;
 }
 
 .message {
@@ -141,6 +224,20 @@
 
   .page-heading h1 {
     font-size: 28px;
+  }
+
+  .selected-movie {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .selected-movie-poster {
+    width: 85px;
+    height: 120px;
+  }
+
+  .selected-movie-info h2 {
+    font-size: 20px;
   }
 
   .theatre-card {

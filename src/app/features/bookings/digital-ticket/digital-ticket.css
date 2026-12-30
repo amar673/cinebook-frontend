@@ -754,3 +754,95 @@
     padding: 18px;
   }
 }
+
+/* MOVIE POSTER ON DIGITAL TICKET */
+
+.ticket-movie-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.ticket-poster {
+  flex: 0 0 115px;
+  width: 115px;
+  height: 165px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #171D35;
+  border: 1px solid #555B78;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.ticket-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #10101b;
+}
+
+.ticket-poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(145deg, #292B50, #171D35);
+}
+
+.ticket-poster-fallback span {
+  font-size: 38px;
+}
+
+.ticket-poster-fallback small {
+  color: #C4B5FD;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ticket-movie-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.ticket-movie-title h1 {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.ticket-movie-caption {
+  display: inline-block;
+  margin-top: 12px;
+  color: #A78BFA;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 520px) {
+  .ticket-movie-content {
+    gap: 15px;
+  }
+
+  .ticket-poster {
+    flex-basis: 95px;
+    width: 95px;
+    height: 140px;
+  }
+
+  .ticket-movie-title h1 {
+    font-size: 20px;
+  }
+}
+
+@media print {
+  .ticket-poster {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

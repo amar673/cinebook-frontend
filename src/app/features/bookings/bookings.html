@@ -80,7 +80,29 @@
 
           <span class="section-label">MOVIE</span>
 
-          <h3>{{ booking.movieTitle }}</h3>
+          <div class="booking-movie-content">
+
+            <div class="booking-poster">
+              @if (booking.posterUrl) {
+              <img
+                [src]="booking.posterUrl"
+                [alt]="booking.movieTitle + ' movie poster'"
+                loading="lazy"
+              />
+              } @else {
+              <div class="booking-poster-fallback">
+                🎬
+                <small>CINEBOOK</small>
+              </div>
+              }
+            </div>
+
+            <div class="booking-movie-info">
+              <h3>{{ booking.movieTitle }}</h3>
+              <span>OFFICIAL MOVIE BOOKING</span>
+            </div>
+
+          </div>
 
         </div>
 

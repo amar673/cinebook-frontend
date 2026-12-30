@@ -11,7 +11,23 @@
   @else if (booking) {
 
   <div class="confirmation-card">
+    <div class="confirmation-movie">
+      @if (booking.posterUrl) {
+      <img
+        [src]="booking.posterUrl"
+        [alt]="booking.movieTitle + ' poster'"
+        class="confirmation-poster"
+      />
+      } @else {
+      <div class="confirmation-poster-fallback">🎬</div>
+      }
 
+      <div class="confirmation-movie-info">
+        <h2>{{ booking.movieTitle }}</h2>
+        <p>{{ booking.theatreName }}</p>
+        <p>{{ booking.screenName }}</p>
+      </div>
+    </div>
     <div class="confirmation-icon">
       @if (booking.status === 'CONFIRMED') {
       ✓

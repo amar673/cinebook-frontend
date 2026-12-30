@@ -12,7 +12,7 @@ export interface BookingRequest {
 export interface BookingResponse {
   bookingId: number;
   showId: number;
-
+posterUrl: string | null;
   movieTitle: string;
   theatreName: string;
   screenName: string;

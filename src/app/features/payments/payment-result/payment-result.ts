@@ -1,10 +1,16 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
+
 import {
   PaymentService,
   PaymentResponse
 } from '../../../core/services/payment';
+
+import {
+  BookingService,
+  BookingResponse
+} from '../../../core/services/booking';
 
 @Component({
   selector: 'app-payment-result',
@@ -16,23 +22,18 @@ import {
 export class PaymentResult implements OnInit {
 
   payment: PaymentResponse | null = null;
+  booking: BookingResponse | null = null;
+
   paymentId = 0;
   loading = false;
+  bookingLoading = false;
   errorMessage = '';
-viewTicket(): void {
-  if (!this.payment || this.payment.status !== 'SUCCESS') {
-    return;
-  }
 
-  this.router.navigate([
-    '/digital-ticket',
-    this.payment.bookingId
-  ]);
-}
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private paymentService: PaymentService,
+    private bookingService: BookingService,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -48,6 +49,7 @@ viewTicket(): void {
 
     if (navigationPayment || savedPayment) {
       this.payment = navigationPayment || savedPayment;
+      this.loadBooking();
     } else {
       this.loadPayment();
     }
@@ -60,6 +62,7 @@ viewTicket(): void {
       next: (response: PaymentResponse) => {
         this.payment = response;
         this.loading = false;
+        this.loadBooking();
         this.cdr.detectChanges();
       },
       error: (error: any) => {
@@ -69,6 +72,38 @@ viewTicket(): void {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  loadBooking(): void {
+    if (!this.payment?.bookingId) {
+      return;
+    }
+
+    this.bookingLoading = true;
+
+    this.bookingService.getBookingById(this.payment.bookingId).subscribe({
+      next: (response: BookingResponse) => {
+        this.booking = response;
+        this.bookingLoading = false;
+        this.cdr.detectChanges();
+      },
+      error: (error: any) => {
+        console.error('Unable to load booking for payment result:', error);
+        this.bookingLoading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  viewTicket(): void {
+    if (!this.payment || this.payment.status !== 'SUCCESS') {
+      return;
+    }
+
+    this.router.navigate([
+      '/digital-ticket',
+      this.payment.bookingId
+    ]);
   }
 
   goToBookings(): void {

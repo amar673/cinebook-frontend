@@ -1,5 +1,4 @@
 import { environment } from '../../../environments/environment';
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -14,6 +13,7 @@ export interface Movie {
   releaseDate: string;
   certification: string;
   posterUrl: string | null;
+  bannerImageUrl: string | null;
 }
 
 export interface MovieRequest {
@@ -25,6 +25,7 @@ export interface MovieRequest {
   releaseDate: string;
   certification: string;
   posterUrl?: string | null;
+  bannerImageUrl?: string | null;
 }
 
 @Injectable({

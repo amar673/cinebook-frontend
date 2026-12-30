@@ -1,57 +1,213 @@
 
-<section class="details-page">
+<section class="movie-details-page">
 
   @if (loading) {
-  <div class="message">
-    <h2>Loading movie details...</h2>
+  <div class="details-state">
+    <div class="loader"></div>
+    <p>Loading movie details...</p>
   </div>
   }
 
   @else if (errorMessage) {
-  <div class="message">
-    <h2>{{ errorMessage }}</h2>
+  <div class="details-state error-state">
+    <span class="state-icon">🎬</span>
+    <h2>Movie unavailable</h2>
+    <p>{{ errorMessage }}</p>
+
+    <button class="primary-button" (click)="retry()">
+      Try Again
+    </button>
+
+    <button class="secondary-button" (click)="goBack()">
+      Back to Movies
+    </button>
   </div>
   }
 
   @else if (movie) {
 
-  <div class="movie-details-card">
+  <!-- Cinematic Hero -->
+  <section class="movie-hero">
 
-    <div class="movie-poster">
-      <span>🎬</span>
-      <span class="certificate">
-          {{ movie.certification }}
-        </span>
-    </div>
+    @if (movie.bannerImageUrl && !bannerImageFailed) {
+    <img
+      class="hero-background"
+      [src]="movie.bannerImageUrl"
+      [alt]="movie.title + ' banner'"
+      (error)="onBannerError()"
+    />
+    }
 
-    <div class="movie-content">
+    <div class="hero-overlay"></div>
 
-      <span class="section-label">CINEBOOK MOVIES</span>
+    <div class="hero-content">
 
-      <h1>{{ movie.title }}</h1>
+      <div class="movie-poster-wrapper">
 
-      <p class="description">
-        {{ movie.description }}
-      </p>
+        @if (movie.posterUrl && !posterImageFailed) {
+        <img
+          class="movie-poster"
+          [src]="movie.posterUrl"
+          [alt]="movie.title + ' poster'"
+          (error)="onPosterError()"
+        />
+        } @else {
+        <div class="poster-fallback">
+          <span>🎬</span>
+          <p>{{ movie.title }}</p>
+        </div>
+        }
 
-      <div class="movie-meta">
-        <span>{{ movie.genre }}</span>
-        <span>{{ movie.language }}</span>
-        <span>{{ movie.durationMinutes }} minutes</span>
-        <span>{{ movie.certification }}</span>
       </div>
 
-      <p class="release-date">
-        Release Date: {{ movie.releaseDate }}
-      </p>
+      <div class="movie-main-info">
 
-      <button class="book-button" (click)="selectTheatre()">
-        Select Theatre
-      </button>
+          <span class="hero-eyebrow">
+            CINEBOOK ORIGINAL EXPERIENCE
+          </span>
+
+        <h1>{{ movie.title }}</h1>
+
+        <div class="movie-meta">
+
+          <span>{{ movie.certification || 'Not Rated' }}</span>
+          <span class="meta-separator">•</span>
+
+          <span>{{ movie.genre }}</span>
+          <span class="meta-separator">•</span>
+
+          <span>{{ movie.language }}</span>
+          <span class="meta-separator">•</span>
+
+          <span>{{ formattedDuration }}</span>
+
+        </div>
+
+        <div class="movie-release">
+          <span class="release-icon">📅</span>
+          <span>Release date: {{ formattedReleaseDate }}</span>
+        </div>
+
+        <div class="hero-actions">
+
+          <button
+            type="button"
+            class="book-ticket-button"
+            (click)="bookTickets()">
+
+            <span>Book Tickets</span>
+            <span>→</span>
+
+          </button>
+
+          <button
+            type="button"
+            class="back-movies-button"
+            (click)="goBack()">
+
+            ← All Movies
+
+          </button>
+
+        </div>
+
+      </div>
 
     </div>
 
-  </div>
+  </section>
+
+  <!-- Main Movie Information -->
+  <main class="movie-details-content">
+
+    <section class="about-section">
+
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>About the Movie</h2>
+      </div>
+
+      <p class="movie-description">
+        {{ movie.description || 'Movie description is currently unavailable.' }}
+      </p>
+
+    </section>
+
+    <!-- Movie Information -->
+    <section class="information-section">
+
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>Movie Information</h2>
+      </div>
+
+      <div class="information-grid">
+
+        <div class="information-card">
+          <span class="information-icon">🎭</span>
+          <div>
+            <small>Genre</small>
+            <strong>{{ movie.genre }}</strong>
+          </div>
+        </div>
+
+        <div class="information-card">
+          <span class="information-icon">🌐</span>
+          <div>
+            <small>Language</small>
+            <strong>{{ movie.language }}</strong>
+          </div>
+        </div>
+
+        <div class="information-card">
+          <span class="information-icon">⏱️</span>
+          <div>
+            <small>Duration</small>
+            <strong>{{ formattedDuration }}</strong>
+          </div>
+        </div>
+
+        <div class="information-card">
+          <span class="information-icon">🎟️</span>
+          <div>
+            <small>Certification</small>
+            <strong>{{ movie.certification || 'Not Rated' }}</strong>
+          </div>
+        </div>
+
+        <div class="information-card">
+          <span class="information-icon">📅</span>
+          <div>
+            <small>Release Date</small>
+            <strong>{{ formattedReleaseDate }}</strong>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="booking-cta">
+
+      <div>
+        <span class="cta-label">YOUR MOVIE EXPERIENCE STARTS HERE</span>
+        <h2>Ready to watch {{ movie.title }}?</h2>
+        <p>Choose your theatre, select your showtime and book your seats.</p>
+      </div>
+
+      <button
+        type="button"
+        class="cta-book-button"
+        (click)="bookTickets()">
+
+        Book Your Tickets →
+
+      </button>
+
+    </section>
+
+  </main>
 
   }
 
