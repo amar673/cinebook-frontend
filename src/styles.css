@@ -2,26 +2,31 @@
 :root {
   color-scheme: dark;
 
-  /* Official CineBook palette */
-  --bg-primary: #151515;
-  --bg-secondary: #2A2F39;
-  --bg-card: #202329;
-  --bg-elevated: #303540;
+  /* Dark theme */
+  --bg-primary: #0B1020;
+  --bg-secondary: #12182B;
+  --bg-card: #171D35;
+  --bg-elevated: #202641;
 
-  --text-primary: #F0EBE1;
-  --text-secondary: #C3C9D0;
-  --text-muted: #9299A2;
+  --text-primary: #F5F3FF;
+  --text-secondary: #B8B9D4;
+  --text-muted: #8589A8;
 
-  --accent: #EFEAE0;
-  --accent-hover: #DCD6CB;
-  --border-color: #44494E;
+  --accent: #7656D6;
+  --accent-hover: #8B6FE8;
+  --accent-light: #A78BFA;
+  --accent-contrast: #FFFFFF;
 
-  --success: #C3C9D0;
-  --danger: #C3C9D0;
+  --border-color: #363B5B;
+  --input-bg: #11172B;
+
+  --success: #45B98C;
+  --danger: #E46B7A;
 
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.32);
 
-  --radius-sm: 6px;
+  --radius-sm: 7px;
   --radius-md: 12px;
   --radius-lg: 18px;
 
@@ -31,24 +36,29 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* Same palette, arranged for light surfaces */
-  --bg-primary: #EFEAE0;
-  --bg-secondary: #C3C9D0;
-  --bg-card: #F0EBE1;
-  --bg-elevated: #DCD6CB;
+  /* Light theme */
+  --bg-primary: #F7F6FC;
+  --bg-secondary: #F0ECFA;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F4F0FC;
 
-  --text-primary: #151515;
-  --text-secondary: #2A2F39;
-  --text-muted: #44494E;
+  --text-primary: #25213A;
+  --text-secondary: #514B69;
+  --text-muted: #716D82;
 
-  --accent: #2A2F39;
-  --accent-hover: #44494E;
-  --border-color: #9299A2;
+  --accent: #7656D6;
+  --accent-hover: #6545C5;
+  --accent-light: #7656D6;
+  --accent-contrast: #FFFFFF;
 
-  --success: #2A2F39;
-  --danger: #44494E;
+  --border-color: #E3DDF0;
+  --input-bg: #FFFFFF;
 
-  --shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  --success: #16865D;
+  --danger: #C74658;
+
+  --shadow: 0 6px 24px rgba(45, 32, 85, 0.07);
+  --shadow-hover: 0 12px 30px rgba(45, 32, 85, 0.12);
 }
 
 * {
@@ -67,7 +77,9 @@ body {
   font-family: Inter, Arial, Helvetica, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
 
 a {
@@ -84,6 +96,14 @@ input,
 select,
 textarea {
   font-family: inherit;
+  color: var(--text-primary);
+}
+
+input,
+select,
+textarea {
+  background: var(--input-bg);
+  border-color: var(--border-color);
 }
 
 img {
@@ -93,7 +113,7 @@ img {
 
 ::selection {
   background: var(--accent);
-  color: #151515;
+  color: #FFFFFF;
 }
 
 .container {
@@ -103,7 +123,7 @@ img {
 
 .btn-primary {
   background: var(--accent);
-  color: #151515;
+  color: var(--accent-contrast);
   border: 1px solid var(--accent);
   padding: 12px 22px;
   border-radius: var(--radius-sm);
@@ -113,5 +133,32 @@ img {
 
 .btn-primary:hover {
   background: var(--accent-hover);
+  border-color: var(--accent-hover);
   transform: translateY(-2px);
+}
+
+:where(input, select, textarea):focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+/* =====================================
+   ADMIN LIGHT THEME — HEADING CONTRAST
+===================================== */
+
+body[data-admin-theme="light"] .admin-page-content h1,
+body[data-admin-theme="light"] .admin-page-content h2,
+body[data-admin-theme="light"] .admin-page-content h3 {
+  color: #25213A !important;
+}
+
+/* Preserve verification result colours */
+
+body[data-admin-theme="light"] .verification-result.valid h2 {
+  color: #168052 !important;
+}
+
+body[data-admin-theme="light"] .verification-result.invalid h2 {
+  color: #C04459 !important;
 }

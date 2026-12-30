@@ -1,3 +1,4 @@
+
 <div class="home-page">
 
   <!-- CINEMATIC LANDSCAPE BANNER CAROUSEL -->
@@ -42,15 +43,12 @@
           @if (banner.certification) {
           <span>{{ banner.certification }}</span>
           }
-
           @if (banner.genre) {
           <span>{{ banner.genre }}</span>
           }
-
           @if (banner.language) {
           <span>{{ banner.language }}</span>
           }
-
           @if (banner.durationMinutes) {
           <span>{{ banner.durationMinutes }} min</span>
           }
@@ -164,7 +162,6 @@
 
   </section>
 
-
   <!-- NOW SHOWING -->
   <section class="movies-section container" id="movies">
 
@@ -245,7 +242,10 @@
 
         <article class="movie-card">
 
-          <div class="poster-container">
+          <div
+            class="poster-container"
+            (click)="toggleMobileBookButton(movie.id)"
+            [class.mobile-book-active]="activeMobileBookId === movie.id">
 
             <div class="poster-fallback">
               <span class="fallback-brand">CINEBOOK</span>
@@ -268,8 +268,9 @@
             <span class="poster-tag">NOW SHOWING</span>
 
             <button
+              type="button"
               class="poster-book-btn"
-              (click)="bookTicket(movie)">
+              (click)="$event.stopPropagation(); bookTicket(movie)">
               Book Tickets →
             </button>
 
@@ -282,8 +283,8 @@
 
               @if (movie.certification) {
               <span class="certification">
-                      {{ movie.certification }}
-                    </span>
+                {{ movie.certification }}
+              </span>
               }
             </div>
 
@@ -294,17 +295,9 @@
             </p>
 
             <div class="movie-card-footer">
-
-                  <span class="duration">
-                    {{ movie.durationMinutes }} min
-                  </span>
-
-              <button
-                class="card-book-btn"
-                (click)="bookTicket(movie)">
-                Book Now →
-              </button>
-
+              <span class="duration">
+                {{ movie.durationMinutes }} min
+              </span>
             </div>
 
           </div>
@@ -349,9 +342,6 @@
     }
 
   </section>
-
-
-  <!-- COMING SOON -->
 
   <!-- COMING SOON -->
   <section class="upcoming-section container">
@@ -399,8 +389,8 @@
               </div>
 
               <span class="upcoming-art-bottom">
-                  COMING SOON
-                </span>
+                COMING SOON
+              </span>
             </div>
 
             @if (movie.posterUrl) {
@@ -416,8 +406,8 @@
             <div class="poster-overlay"></div>
 
             <span class="poster-tag upcoming-tag">
-                COMING SOON
-              </span>
+              COMING SOON
+            </span>
 
             <div class="release-overlay">
               <span>RELEASING</span>
@@ -498,7 +488,6 @@
     </button>
 
   </section>
-
 
   <!-- FOOTER -->
   <footer class="home-footer">

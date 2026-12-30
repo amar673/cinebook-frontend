@@ -26,7 +26,16 @@
 
   @else if (movie) {
 
-  <!-- Cinematic Hero -->
+  <div class="floating-book-container">
+    <button
+      type="button"
+      class="floating-book-button"
+      (click)="bookTickets()">
+      <span>Book Tickets</span>
+      <span>→</span>
+    </button>
+  </div>
+
   <section class="movie-hero">
 
     @if (movie.bannerImageUrl && !bannerImageFailed) {
@@ -62,62 +71,36 @@
 
       <div class="movie-main-info">
 
-          <span class="hero-eyebrow">
-            CINEBOOK ORIGINAL EXPERIENCE
-          </span>
+        <span class="hero-eyebrow">CINEBOOK</span>
 
         <h1>{{ movie.title }}</h1>
 
         <div class="movie-meta">
-
           <span>{{ movie.certification || 'Not Rated' }}</span>
-          <span class="meta-separator">•</span>
-
           <span>{{ movie.genre }}</span>
-          <span class="meta-separator">•</span>
-
           <span>{{ movie.language }}</span>
-          <span class="meta-separator">•</span>
-
           <span>{{ formattedDuration }}</span>
-
         </div>
 
         <div class="movie-release">
           <span class="release-icon">📅</span>
-          <span>Release date: {{ formattedReleaseDate }}</span>
+          <span>{{ formattedReleaseDate }}</span>
         </div>
 
         <div class="hero-actions">
-
-          <button
-            type="button"
-            class="book-ticket-button"
-            (click)="bookTickets()">
-
-            <span>Book Tickets</span>
-            <span>→</span>
-
-          </button>
-
           <button
             type="button"
             class="back-movies-button"
             (click)="goBack()">
-
-            ← All Movies
-
+            ← Movies
           </button>
-
         </div>
 
       </div>
 
     </div>
-
   </section>
 
-  <!-- Main Movie Information -->
   <main class="movie-details-content">
 
     <section class="about-section">
@@ -133,7 +116,6 @@
 
     </section>
 
-    <!-- Movie Information -->
     <section class="information-section">
 
       <div class="section-heading">
@@ -167,48 +149,98 @@
           </div>
         </div>
 
-        <div class="information-card">
-          <span class="information-icon">🎟️</span>
-          <div>
-            <small>Certification</small>
-            <strong>{{ movie.certification || 'Not Rated' }}</strong>
-          </div>
-        </div>
-
-        <div class="information-card">
-          <span class="information-icon">📅</span>
-          <div>
-            <small>Release Date</small>
-            <strong>{{ formattedReleaseDate }}</strong>
-          </div>
-        </div>
-
       </div>
-
     </section>
 
-    <!-- Booking CTA -->
-    <section class="booking-cta">
+    @if (castMembers.length > 0) {
+    <section class="people-section">
 
-      <div>
-        <span class="cta-label">YOUR MOVIE EXPERIENCE STARTS HERE</span>
-        <h2>Ready to watch {{ movie.title }}?</h2>
-        <p>Choose your theatre, select your showtime and book your seats.</p>
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>Cast</h2>
       </div>
 
-      <button
-        type="button"
-        class="cta-book-button"
-        (click)="bookTickets()">
+      <div class="people-grid">
 
-        Book Your Tickets →
+        @for (person of castMembers; track $index) {
+        <article class="person-card">
 
-      </button>
+          <div class="person-photo-wrapper">
+            @if (person.photoUrl) {
+            <img
+              class="person-photo"
+              [src]="person.photoUrl"
+              [alt]="person.name"
+              loading="lazy"
+            />
+            } @else {
+            <div class="person-photo-fallback">
+              {{ person.name.charAt(0).toUpperCase() }}
+            </div>
+            }
+          </div>
 
+          <div class="person-information">
+            <h3>{{ person.name }}</h3>
+            <span class="person-role">{{ person.role }}</span>
+
+            @if (person.characterName) {
+            <p>As {{ person.characterName }}</p>
+            }
+          </div>
+
+        </article>
+        }
+
+      </div>
     </section>
+    }
+
+    @if (crewMembers.length > 0) {
+    <section class="people-section">
+
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>Crew</h2>
+      </div>
+
+      <div class="people-grid">
+
+        @for (person of crewMembers; track $index) {
+        <article class="person-card">
+
+          <div class="person-photo-wrapper">
+            @if (person.photoUrl) {
+            <img
+              class="person-photo"
+              [src]="person.photoUrl"
+              [alt]="person.name"
+              loading="lazy"
+            />
+            } @else {
+            <div class="person-photo-fallback">
+              {{ person.name.charAt(0).toUpperCase() }}
+            </div>
+            }
+          </div>
+
+          <div class="person-information">
+            <h3>{{ person.name }}</h3>
+            <span class="person-role">{{ person.role }}</span>
+
+            @if (person.characterName) {
+            <p>{{ person.characterName }}</p>
+            }
+          </div>
+
+        </article>
+        }
+
+      </div>
+    </section>
+    }
 
   </main>
-
   }
 
 </section>

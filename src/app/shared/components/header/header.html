@@ -2,45 +2,83 @@
 <header class="main-header">
   <div class="header-container">
 
-    <!-- Brand -->
-    <a routerLink="/" class="logo" aria-label="CineBook home">
-      <span class="logo-symbol">C</span>
-      <span>Cine<span class="logo-highlight">Book</span></span>
+    <a
+      routerLink="/"
+      class="logo"
+      (click)="closeMobileMenu()">
+      Cine<span class="logo-highlight">Book</span>
     </a>
 
-    <div class="header-actions">
+    <button
+      type="button"
+      class="mobile-menu-toggle"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="isMobileMenuOpen"
+      aria-label="Toggle navigation menu">
 
-      <!-- City selection -->
-      <div class="city-selector">
-        <span class="city-icon" aria-hidden="true">⌖</span>
+      <span [class.open]="isMobileMenuOpen"></span>
+      <span [class.open]="isMobileMenuOpen"></span>
+      <span [class.open]="isMobileMenuOpen"></span>
+    </button>
 
-        <select
-          [value]="selectedCity"
-          (change)="changeCity($event)"
-          aria-label="Select city">
+    <div
+      class="header-actions"
+      [class.mobile-open]="isMobileMenuOpen">
 
-          <option *ngFor="let city of cities" [value]="city">
-            {{ city }}
-          </option>
-        </select>
+      <div class="header-preferences">
+
+        <div class="city-selector">
+          <span class="city-label">Location</span>
+
+          <select
+            [value]="selectedCity"
+            (change)="changeCity($event)">
+
+            <option
+              *ngFor="let city of cities"
+              [value]="city">
+              {{ city }}
+            </option>
+
+          </select>
+        </div>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          (click)="toggleTheme()"
+          [attr.aria-label]="isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'"
+          [attr.title]="isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'">
+
+          <span>{{ isDarkTheme ? '☀️' : '🌙' }}</span>
+          <span>{{ isDarkTheme ? 'Light' : 'Dark' }}</span>
+
+        </button>
+
       </div>
 
-      <!-- Navigation -->
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav class="nav-links">
 
-        <a routerLink="/" routerLinkActive="active-link"
-           [routerLinkActiveOptions]="{exact:true}" class="nav-link">
+        <a
+          routerLink="/"
+          class="nav-link"
+          (click)="closeMobileMenu()">
           Home
         </a>
 
         <ng-container *ngIf="!isLoggedIn">
 
-          <a routerLink="/login" routerLinkActive="active-link"
-             class="nav-link">
+          <a
+            routerLink="/login"
+            class="login-button"
+            (click)="closeMobileMenu()">
             Login
           </a>
 
-          <a routerLink="/register" class="signup-button">
+          <a
+            routerLink="/register"
+            class="nav-link"
+            (click)="closeMobileMenu()">
             Sign Up
           </a>
 
@@ -48,51 +86,36 @@
 
         <ng-container *ngIf="isLoggedIn">
 
-          <a routerLink="/my-bookings" routerLinkActive="active-link"
-             class="nav-link">
+          <a
+            *ngIf="isAdmin"
+            routerLink="/admin"
+            class="nav-link admin-dashboard-link"
+            (click)="closeMobileMenu()">
+            Admin Dashboard
+          </a>
+
+          <a
+            routerLink="/my-bookings"
+            class="nav-link"
+            (click)="closeMobileMenu()">
             My Bookings
           </a>
 
-          <span class="user-email" [title]="userEmail || ''">
+          <span class="user-email">
             {{ userEmail }}
           </span>
 
-          <button type="button"
-                  class="logout-button"
-                  (click)="logout()">
+          <button
+            type="button"
+            class="logout-button"
+            (click)="logout()">
             Logout
           </button>
 
         </ng-container>
 
-        <!-- Admin shortcut -->
-        <a routerLink="/login"
-           class="admin-link"
-           title="Admin login"
-           aria-label="Admin login">
-          <span aria-hidden="true">⚙</span>
-          <span>Admin</span>
-        </a>
-
-        <!-- Theme toggle -->
-        <button
-          type="button"
-          class="theme-toggle"
-          (click)="toggleTheme()"
-          [attr.aria-label]="currentTheme === 'dark'
-            ? 'Switch to light mode'
-            : 'Switch to dark mode'"
-          [title]="currentTheme === 'dark'
-            ? 'Switch to light mode'
-            : 'Switch to dark mode'">
-
-          <span aria-hidden="true">
-            {{ currentTheme === 'dark' ? '☀' : '☾' }}
-          </span>
-
-        </button>
-
       </nav>
+
     </div>
   </div>
 </header>

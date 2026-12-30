@@ -1,16 +1,14 @@
 
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../core/services/auth';
-
-type Theme = 'dark' | 'light';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
@@ -27,10 +25,13 @@ export class Header implements OnInit, OnDestroy {
   ];
 
   isLoggedIn = false;
+  isAdmin = false;
   userEmail: string | null = null;
 
-  currentTheme: Theme = 'dark';
+  isMobileMenuOpen = false;
+  isDarkTheme = true;
 
+  private readonly themeStorageKey = 'cinebook_theme';
   private authSubscription?: Subscription;
 
   constructor(
@@ -39,12 +40,19 @@ export class Header implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.loadTheme();
+
+    const savedTheme =
+      localStorage.getItem(this.themeStorageKey);
+
+    this.isDarkTheme = savedTheme !== 'light';
+
+    this.applyTheme();
 
     this.authSubscription = this.authService.authState$.subscribe(
       authData => {
         this.isLoggedIn = !!authData;
         this.userEmail = authData?.email ?? null;
+        this.isAdmin = authData?.role === 'ADMIN';
       }
     );
   }
@@ -53,31 +61,34 @@ export class Header implements OnInit, OnDestroy {
     this.authSubscription?.unsubscribe();
   }
 
-  loadTheme(): void {
-    const savedTheme = localStorage.getItem('cinebook-theme');
-
-    this.currentTheme = savedTheme === 'light' ? 'light' : 'dark';
-
-    this.applyTheme();
-  }
-
   toggleTheme(): void {
-    this.currentTheme =
-      this.currentTheme === 'dark' ? 'light' : 'dark';
+    this.isDarkTheme = !this.isDarkTheme;
 
     this.applyTheme();
 
-    localStorage.setItem('cinebook-theme', this.currentTheme);
+    localStorage.setItem(
+      this.themeStorageKey,
+      this.isDarkTheme ? 'dark' : 'light'
+    );
   }
 
   private applyTheme(): void {
     document.documentElement.setAttribute(
       'data-theme',
-      this.currentTheme
+      this.isDarkTheme ? 'dark' : 'light'
     );
   }
 
+  toggleMobileMenu(): void {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  closeMobileMenu(): void {
+    this.isMobileMenuOpen = false;
+  }
+
   logout(): void {
+    this.closeMobileMenu();
     this.authService.logout();
     this.router.navigate(['/']);
   }

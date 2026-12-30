@@ -1,0 +1,427 @@
+
+:host {
+  display: block;
+  color: var(--text-primary, #F5F3FF);
+}
+
+/* DASHBOARD BODY */
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 25px 30px 18px;
+  box-sizing: border-box;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.section-eyebrow {
+  color: #A78BFA;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.welcome-section h1 {
+  color: var(--text-primary, #F5F3FF);
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.welcome-section p {
+  color: var(--text-secondary, #AEB4CE);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.admin-panel-badge {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color, #454064);
+  border-radius: 20px;
+  background: var(--bg-secondary, #202641);
+  color: var(--accent, #C4B5FD);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+/* WELCOME BANNER */
+
+.dashboard-banner {
+  min-height: 155px;
+  padding: 24px 28px;
+  margin-bottom: 27px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #51417F;
+  border-radius: 13px;
+  background: linear-gradient(
+    110deg,
+    #292B50 0%,
+    #252344 60%,
+    #443477 100%
+  );
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 590px;
+}
+
+.banner-eyebrow {
+  color: #C4B5FD;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.banner-content h2 {
+  color: #FFFFFF;
+  font-size: 22px;
+  margin: 9px 0 7px;
+}
+
+.banner-content p {
+  max-width: 520px;
+  color: #D0CCE5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.banner-decoration {
+  width: 145px;
+  height: 115px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.banner-decoration > span {
+  color: #FFFFFF;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+
+.banner-decoration small {
+  color: #C4B5FD;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* PLATFORM MODULES HEADING */
+
+.modules-section {
+  margin-top: 0;
+}
+
+.modules-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.modules-heading h2 {
+  color: var(--text-primary, #F5F3FF);
+  font-size: 20px;
+  font-weight: 750;
+  margin-top: 5px;
+}
+
+.modules-heading p {
+  color: var(--text-muted, #9298B4);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.module-count {
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--bg-secondary, #202641);
+  border: 1px solid var(--border-color, #363B5B);
+  color: var(--accent, #C4B5FD);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+/* MODULE CARDS */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dashboard-card {
+  min-height: 165px;
+  padding: 16px 17px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-radius: 11px;
+  border: 1px solid var(--border-color, #343A59);
+  background: var(--bg-card, #171D35);
+  transition: 0.22s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent, #7656D6);
+  background: var(--bg-elevated, #202641);
+  box-shadow: var(--shadow, 0 8px 20px rgba(0, 0, 0, 0.18));
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-light, #292B50);
+  border: 1px solid var(--border-color, #454064);
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.card-number {
+  color: var(--text-muted, #777E9E);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.dashboard-card h3 {
+  color: var(--text-primary, #F5F3FF);
+  font-size: 14px;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+.dashboard-card p {
+  color: var(--text-secondary, #AEB4CE);
+  font-size: 11px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border-color, #303653);
+  color: var(--accent, #A78BFA);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+  margin-top: 25px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border-color, #292F4B);
+  color: var(--text-muted, #777F9F);
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+
+/* LIGHT THEME */
+
+:host-context([data-theme="light"]) .dashboard-content {
+  color: #25213A;
+}
+
+:host-context([data-theme="light"]) .section-eyebrow,
+:host-context([data-theme="light"]) .banner-eyebrow {
+  color: #7953D2;
+}
+
+:host-context([data-theme="light"]) .admin-panel-badge,
+:host-context([data-theme="light"]) .module-count {
+  background: #F0EBFF;
+  border-color: #DED4FF;
+  color: #6843C2;
+}
+
+:host-context([data-theme="light"]) .dashboard-banner {
+  border-color: #D8C9FF;
+  background: linear-gradient(
+    110deg,
+    #F0EBFF 0%,
+    #E8E0FF 60%,
+    #D8CAFF 100%
+  );
+}
+
+:host-context([data-theme="light"]) .banner-content h2,
+:host-context([data-theme="light"]) .banner-decoration > span {
+  color: #30234F;
+}
+
+:host-context([data-theme="light"]) .banner-content p {
+  color: #574B70;
+}
+
+:host-context([data-theme="light"]) .banner-eyebrow,
+:host-context([data-theme="light"]) .banner-decoration small {
+  color: #6843C2;
+}
+
+:host-context([data-theme="light"]) .dashboard-card {
+  background: #FFFFFF;
+  border-color: #E6E0F2;
+  box-shadow: 0 3px 12px rgba(54, 37, 95, 0.04);
+}
+
+:host-context([data-theme="light"]) .dashboard-card:hover {
+  background: #FAF8FF;
+  border-color: #A78BFA;
+  box-shadow: 0 8px 22px rgba(89, 62, 155, 0.12);
+}
+
+:host-context([data-theme="light"]) .card-icon {
+  background: #F0EBFF;
+  border-color: #DED4FF;
+}
+
+:host-context([data-theme="light"]) .dashboard-footer {
+  border-color: #E6E0F2;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .dashboard-content {
+    padding: 22px 20px 15px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .dashboard-content {
+    padding: 18px 14px;
+  }
+
+  .welcome-section {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+
+  .welcome-section h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-banner {
+    min-height: 145px;
+    padding: 20px;
+    margin-bottom: 23px;
+  }
+
+  .banner-content h2 {
+    font-size: 19px;
+  }
+
+  .banner-content p {
+    font-size: 11px;
+  }
+
+  .banner-decoration {
+    display: none;
+  }
+
+  .modules-heading {
+    align-items: flex-start;
+    margin-bottom: 15px;
+  }
+
+  .modules-heading h2 {
+    font-size: 18px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .dashboard-card {
+    min-height: 150px;
+    padding: 15px;
+  }
+
+  .dashboard-footer {
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 380px) {
+  .modules-heading {
+    gap: 8px;
+  }
+
+  .module-count {
+    font-size: 8px;
+    padding: 6px 8px;
+  }
+}
+/* ADMIN LIGHT THEME - DASHBOARD FIX */
+
+:host-context(app-admin-layout[data-theme="light"]) .dashboard-content {
+  color: #25213A;
+}
+
+:host-context(app-admin-layout[data-theme="light"]) .welcome-section h1,
+:host-context(app-admin-layout[data-theme="light"]) .modules-heading h2,
+:host-context(app-admin-layout[data-theme="light"]) .dashboard-card h3 {
+  color: #29213E;
+}
+
+:host-context(app-admin-layout[data-theme="light"]) .welcome-section p,
+:host-context(app-admin-layout[data-theme="light"]) .modules-heading p,
+:host-context(app-admin-layout[data-theme="light"]) .dashboard-card p {
+  color: #6F6882;
+}
+
+:host-context(app-admin-layout[data-theme="light"]) .dashboard-footer {
+  color: #827B94;
+}
+
+:host-context(app-admin-layout[data-theme="light"]) .card-number {
+  color: #8B83A0;
+}
+

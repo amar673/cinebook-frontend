@@ -1,13 +1,20 @@
+
 :host {
   display: block;
   color: #F5F3FF;
 }
 
+/* MAIN CONTAINER */
+
 .theatre-management {
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  padding: 35px;
+  padding: 5px 2px 15px;
+  box-sizing: border-box;
 }
+
+/* PAGE HEADER */
 
 .page-header,
 .list-header,
@@ -15,25 +22,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .page-header {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .page-eyebrow {
   display: block;
   color: #A78BFA;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 1.8px;
-  margin-bottom: 9px;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
 }
 
 .page-header h1 {
-  margin: 0 0 8px;
-  font-size: 29px;
+  margin: 0 0 5px;
+  font-size: 25px;
   font-weight: 800;
 }
 
@@ -41,15 +48,19 @@
 .list-header p,
 .form-heading p {
   color: #9298B4;
-  font-size: 13px;
+  font-size: 11px;
   margin: 0;
 }
 
+/* BUTTONS */
+
 button {
   border: none;
-  border-radius: 8px;
-  padding: 11px 16px;
+  border-radius: 7px;
+  padding: 9px 13px;
   cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
   font-weight: 700;
   transition: .2s ease;
 }
@@ -64,39 +75,42 @@ button:disabled {
   background: linear-gradient(110deg, #7656D6, #5941A8);
   color: white;
   border: 1px solid #8B6FE8;
-  font-size: 13px;
+  white-space: nowrap;
 }
 
 .add-btn:hover,
 .save-btn:hover:not(:disabled) {
   background: #8B6FE8;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
+
+/* FORM AND LIST CARDS */
 
 .form-card,
 .theatre-list-card {
   background: #171D35;
   border: 1px solid #363B5B;
-  padding: 25px;
-  border-radius: 15px;
-  margin-bottom: 25px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+  padding: 19px;
+  border-radius: 11px;
+  margin-bottom: 17px;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .10);
 }
 
 .form-heading {
-  margin-bottom: 25px;
+  margin-bottom: 17px;
 }
 
 .form-heading h2,
 .list-header h2 {
   color: #F5F3FF;
-  font-size: 20px;
-  margin: 0 0 7px;
+  font-size: 17px;
+  margin: 0 0 5px;
 }
 
 .close-btn {
-  width: 36px;
-  height: 36px;
+  width: 31px;
+  height: 31px;
+  padding: 0;
   background: #202641;
   color: #B8B9D4;
   border: 1px solid #363B5B;
@@ -106,16 +120,18 @@ button:disabled {
   background: #292B50;
 }
 
+/* FORM GRID */
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 14px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -125,7 +141,7 @@ button:disabled {
 
 .form-group label {
   color: #EAE7FA;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -133,12 +149,13 @@ button:disabled {
 .form-group textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 12px 13px;
+  padding: 9px 11px;
+  min-height: 36px;
   background: #0B1020;
   color: #F5F3FF;
   border: 1px solid #363B5B;
-  border-radius: 8px;
-  font-size: 13px;
+  border-radius: 7px;
+  font-size: 11px;
   font-family: inherit;
   outline: none;
   transition: border-color .2s ease;
@@ -147,7 +164,7 @@ button:disabled {
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: #8B6FE8;
-  box-shadow: 0 0 0 3px rgba(118, 86, 214, .12);
+  box-shadow: 0 0 0 2px rgba(118, 86, 214, .12);
 }
 
 .form-group input::placeholder,
@@ -157,19 +174,19 @@ button:disabled {
 
 .form-group textarea {
   resize: vertical;
-  min-height: 85px;
+  min-height: 65px;
 }
 
 .field-hint {
   color: #8589A8;
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 25px;
+  gap: 9px;
+  margin-top: 17px;
 }
 
 .cancel-btn {
@@ -182,59 +199,64 @@ button:disabled {
   background: #292B50;
 }
 
+/* THEATRE LIST HEADER */
+
 .list-header {
-  margin-bottom: 25px;
+  margin-bottom: 16px;
 }
 
 .theatre-total {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   background: #202641;
   border: 1px solid #363B5B;
   color: #A78BFA;
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-size: 11px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 10px;
   white-space: nowrap;
 }
 
 .theatre-total strong {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .theatre-total span {
   color: #9298B4;
 }
 
+/* THEATRE TABLE */
+
 .table-container {
   width: 100%;
   overflow-x: auto;
   border: 1px solid #292F4B;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 950px;
+  min-width: 900px;
 }
 
 th,
 td {
-  padding: 15px 13px;
+  padding: 10px 11px;
   text-align: left;
   border-bottom: 1px solid #292F4B;
-  font-size: 12px;
+  font-size: 11px;
+  vertical-align: middle;
 }
 
 th {
   background: #202641;
   color: #AEB4CE;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: .7px;
+  letter-spacing: .6px;
   white-space: nowrap;
 }
 
@@ -257,71 +279,76 @@ tbody tr:last-child td {
 .theatre-id {
   color: #A78BFA;
   font-weight: 700;
+  font-size: 10px;
 }
 
 .theatre-details {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 150px;
+  gap: 8px;
+  min-width: 140px;
 }
 
 .theatre-icon {
-  width: 34px;
-  height: 34px;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   background: #292B50;
-  border-radius: 8px;
+  border-radius: 7px;
+  font-size: 14px;
 }
 
 .theatre-details strong {
   color: #F5F3FF;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .address-cell {
-  min-width: 150px;
-  max-width: 220px;
+  min-width: 140px;
+  max-width: 200px;
 }
 
 .city-tag {
   display: inline-block;
   background: rgba(118, 86, 214, .13);
   color: #C4B5FD;
-  padding: 6px 9px;
+  padding: 5px 8px;
   border-radius: 5px;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
 }
 
 .screen-count {
   display: inline-flex;
-  min-width: 28px;
-  height: 28px;
+  min-width: 25px;
+  height: 25px;
   align-items: center;
   justify-content: center;
   background: #292B50;
   color: #C4B5FD;
-  border-radius: 7px;
+  border-radius: 6px;
+  font-size: 10px;
   font-weight: 800;
 }
 
 .facilities-cell {
-  min-width: 150px;
-  max-width: 220px;
-  line-height: 1.6;
+  min-width: 140px;
+  max-width: 200px;
+  line-height: 1.5;
 }
 
 .action-buttons {
   display: flex;
-  gap: 7px;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .edit-btn,
 .delete-btn {
-  padding: 8px 11px;
-  font-size: 11px;
+  padding: 6px 9px;
+  font-size: 10px;
   border: 1px solid transparent;
 }
 
@@ -345,38 +372,40 @@ tbody tr:last-child td {
   background: rgba(217, 119, 119, .23);
 }
 
+/* LOADING AND EMPTY STATE */
+
 .loading,
 .empty-state {
-  padding: 35px;
+  padding: 27px 15px;
   text-align: center;
   color: #9298B4;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .empty-state strong {
   display: block;
   color: #F5F3FF;
-  margin: 10px 0 6px;
+  margin: 8px 0 5px;
 }
 
 .empty-state p {
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .empty-icon {
-  font-size: 28px;
+  font-size: 25px;
 }
 
 .loader {
   display: inline-block;
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   border: 2px solid #363B5B;
   border-top-color: #A78BFA;
   border-radius: 50%;
   animation: spin .8s linear infinite;
-  margin-right: 8px;
+  margin-right: 7px;
   vertical-align: middle;
 }
 
@@ -386,11 +415,13 @@ tbody tr:last-child td {
   }
 }
 
+/* SUCCESS AND ERROR MESSAGES */
+
 .message {
-  padding: 13px 16px;
-  border-radius: 8px;
-  margin-bottom: 18px;
-  font-size: 13px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  margin-bottom: 13px;
+  font-size: 11px;
 }
 
 .success {
@@ -405,32 +436,203 @@ tbody tr:last-child td {
   border: 1px solid rgba(217, 119, 119, .2);
 }
 
+/* FOOTER */
+
 .page-footer {
   text-align: center;
   color: #777F9F;
-  font-size: 10px;
-  letter-spacing: 1px;
-  padding: 15px;
+  font-size: 9px;
+  letter-spacing: .8px;
+  padding: 10px;
 }
+
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+:host-context(body[data-admin-theme="light"]) {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .page-eyebrow {
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .page-header h1 {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .page-header p,
+:host-context(body[data-admin-theme="light"]) .list-header p,
+:host-context(body[data-admin-theme="light"]) .form-heading p {
+  color: #72788B;
+}
+
+:host-context(body[data-admin-theme="light"]) .form-card,
+:host-context(body[data-admin-theme="light"]) .theatre-list-card {
+  background: #FFFFFF;
+  border-color: #E4E2EF;
+  box-shadow: 0 5px 18px rgba(36, 31, 68, .06);
+}
+
+:host-context(body[data-admin-theme="light"]) .form-heading h2,
+:host-context(body[data-admin-theme="light"]) .list-header h2 {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .close-btn,
+:host-context(body[data-admin-theme="light"]) .cancel-btn {
+  background: #F0EDFA;
+  color: #55447E;
+  border-color: #DDD6F0;
+}
+
+:host-context(body[data-admin-theme="light"]) .close-btn:hover,
+:host-context(body[data-admin-theme="light"]) .cancel-btn:hover {
+  background: #E6DFF8;
+}
+
+:host-context(body[data-admin-theme="light"]) .form-group label {
+  color: #34364A;
+}
+
+:host-context(body[data-admin-theme="light"]) .form-group input,
+:host-context(body[data-admin-theme="light"]) .form-group textarea {
+  background: #FAFAFD;
+  color: #252936;
+  border-color: #DCDCE8;
+}
+
+:host-context(body[data-admin-theme="light"]) .form-group input:focus,
+:host-context(body[data-admin-theme="light"]) .form-group textarea:focus {
+  border-color: #8062D6;
+  box-shadow: 0 0 0 2px rgba(118, 86, 214, .10);
+}
+
+:host-context(body[data-admin-theme="light"]) .form-group input::placeholder,
+:host-context(body[data-admin-theme="light"]) .form-group textarea::placeholder {
+  color: #999CAF;
+}
+
+:host-context(body[data-admin-theme="light"]) .field-hint {
+  color: #85899A;
+}
+
+:host-context(body[data-admin-theme="light"]) .theatre-total {
+  background: #F0EDFA;
+  border-color: #DDD6F0;
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .theatre-total span {
+  color: #777B8D;
+}
+
+:host-context(body[data-admin-theme="light"]) .table-container {
+  border-color: #E5E3EE;
+}
+
+:host-context(body[data-admin-theme="light"]) th,
+:host-context(body[data-admin-theme="light"]) td {
+  border-bottom-color: #ECEAF2;
+}
+
+:host-context(body[data-admin-theme="light"]) th {
+  background: #F1EFF9;
+  color: #625A7C;
+}
+
+:host-context(body[data-admin-theme="light"]) td {
+  color: #45485A;
+}
+
+:host-context(body[data-admin-theme="light"]) tbody tr:hover {
+  background: rgba(118, 86, 214, .06);
+}
+
+:host-context(body[data-admin-theme="light"]) .theatre-id {
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .theatre-icon,
+:host-context(body[data-admin-theme="light"]) .screen-count {
+  background: #EEE9FA;
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .theatre-details strong {
+  color: #292B3A;
+}
+
+:host-context(body[data-admin-theme="light"]) .city-tag {
+  background: #EEE9FA;
+  color: #684EBB;
+}
+
+:host-context(body[data-admin-theme="light"]) .edit-btn {
+  background: #EEE9FA;
+  color: #684EBB;
+  border-color: #DDD3F5;
+}
+
+:host-context(body[data-admin-theme="light"]) .edit-btn:hover {
+  background: #E2D9F7;
+}
+
+:host-context(body[data-admin-theme="light"]) .delete-btn {
+  background: #FCEEEE;
+  color: #C45D68;
+  border-color: #F5DADA;
+}
+
+:host-context(body[data-admin-theme="light"]) .delete-btn:hover {
+  background: #F8DEDE;
+}
+
+:host-context(body[data-admin-theme="light"]) .loading,
+:host-context(body[data-admin-theme="light"]) .empty-state {
+  color: #777B8D;
+}
+
+:host-context(body[data-admin-theme="light"]) .empty-state strong {
+  color: #292B3A;
+}
+
+:host-context(body[data-admin-theme="light"]) .loader {
+  border-color: #DDD6F0;
+  border-top-color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .page-footer {
+  color: #85899A;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .theatre-management {
-    padding: 25px 18px;
+    padding: 3px 0 12px;
+  }
+
+  .form-card,
+  .theatre-list-card {
+    padding: 16px;
   }
 }
 
-@media (max-width: 700px) {
-  .theatre-management {
-    padding: 20px 14px;
-  }
-
+@media (max-width: 600px) {
   .page-header {
     align-items: flex-start;
     flex-direction: column;
+    gap: 12px;
   }
 
   .page-header h1 {
-    font-size: 24px;
+    font-size: 22px;
+  }
+
+  .add-btn {
+    align-self: flex-start;
   }
 
   .form-grid {
@@ -443,14 +645,23 @@ tbody tr:last-child td {
 
   .form-card,
   .theatre-list-card {
-    padding: 17px;
+    padding: 13px;
   }
 
   .list-header {
     align-items: flex-start;
+    gap: 8px;
+  }
+
+  .list-header h2 {
+    font-size: 16px;
   }
 
   .form-actions {
     flex-wrap: wrap;
+  }
+
+  .form-actions button {
+    flex: 1;
   }
 }

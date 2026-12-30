@@ -1,114 +1,285 @@
-<section class="theatre-page">
 
-  <div class="page-heading">
-    <span class="section-label">CINEBOOK</span>
-    <h1>Select a Theatre</h1>
-    <p>Choose your preferred cinema to explore available shows.</p>
+<div class="booking-page">
+
+  <button
+    type="button"
+    class="back-button"
+    (click)="goBack()">
+    <span>←</span> Back to movie
+  </button>
+
+  @if (movieLoading) {
+  <div class="movie-loading">
+    Loading movie details...
   </div>
+  } @else if (movie) {
+  <section class="movie-header">
 
-  @if (movie) {
-  <div class="selected-movie">
-
-    <div class="selected-movie-poster">
+    <div class="movie-poster">
       @if (movie.posterUrl && !posterImageFailed) {
       <img
         [src]="movie.posterUrl"
-        [alt]="movie.title + ' movie poster'"
-        (error)="onPosterError()"
-        loading="eager"
-      />
+        [alt]="movie.title"
+        (error)="onPosterError()">
       } @else {
-      <div class="poster-fallback">
-        <span>🎬</span>
-        <small>CINEBOOK</small>
-      </div>
+      <div class="poster-placeholder">🎬</div>
       }
     </div>
 
-    <div class="selected-movie-info">
-      <span class="selected-label">BOOKING MOVIE</span>
-      <h2>{{ movie.title }}</h2>
+    <div class="movie-info">
+      <span class="eyebrow">NOW BOOKING</span>
 
-      <p>
-        {{ movie.language }} · {{ movie.genre }}
+      <h1>{{ movie.title }}</h1>
+
+      <div class="movie-tags">
+        @if (movie.certification) {
+        <span>{{ movie.certification }}</span>
+        }
+        @if (movie.language) {
+        <span>{{ movie.language }}</span>
+        }
+        @if (movie.genre) {
+        <span>{{ movie.genre }}</span>
+        }
+        @if (movie.durationMinutes) {
+        <span>{{ movie.durationMinutes }} min</span>
+        }
+      </div>
+
+      <p class="movie-subtitle">
+        Select your cinema and showtime.
       </p>
+    </div>
 
-      <span class="movie-selection-note">
-          Select a theatre to continue booking
+  </section>
+  }
+
+  <!-- STICKY BOOK TICKETS HEADING -->
+  <section class="booking-heading">
+
+    <div>
+      <span class="eyebrow">CINEMA EXPERIENCES</span>
+      <h2>Book Tickets</h2>
+      <p>Choose a date and find a show near you.</p>
+    </div>
+
+    <div class="show-count">
+      <strong>{{ totalShowsForSelectedDate }}</strong>
+      <span>Shows available</span>
+    </div>
+
+  </section>
+
+  @if (loading) {
+
+  <div class="state-card">
+    <div class="loading-spinner"></div>
+    <h3>Finding available cinemas</h3>
+    <p>Please wait while we load showtimes.</p>
+  </div>
+
+  } @else if (errorMessage) {
+
+  <div class="state-card error-card">
+    <h3>Unable to load showtimes</h3>
+    <p>{{ errorMessage }}</p>
+
+    <button
+      type="button"
+      class="retry-button"
+      (click)="retry()">
+      Try Again
+    </button>
+  </div>
+
+  } @else if (availableDates.length === 0) {
+
+  <div class="state-card">
+    <span class="empty-icon">🎟️</span>
+    <h3>No shows available</h3>
+    <p>There are currently no scheduled shows for this movie.</p>
+  </div>
+
+  } @else {
+
+  <!-- MINIMAL DATE SELECTOR -->
+  <section class="date-section">
+
+    <div class="date-heading">
+      <div>
+        <h3>Select Date</h3>
+        <p>Choose your preferred day.</p>
+      </div>
+
+      <span class="date-count">
+          {{ availableDates.length }} days
         </span>
     </div>
 
-  </div>
-  }
+    <div class="date-scroller">
 
-  @if (loading) {
-  <div class="message">
-    <h2>Loading theatres...</h2>
-  </div>
-  }
+      @for (date of availableDates; track date) {
 
-  @else if (errorMessage) {
-  <div class="message error">
-    <h2>{{ errorMessage }}</h2>
-    <button (click)="loadTheatres()">Try Again</button>
-  </div>
-  }
+      <button
+        type="button"
+        class="date-card"
+        [class.active]="selectedDate === date"
+        [attr.aria-pressed]="selectedDate === date"
+        (click)="selectDate(date)">
 
-  @else if (theatres.length === 0) {
-  <div class="message">
-    <h2>No theatres available</h2>
-    <p>Please check again later.</p>
-  </div>
-  }
+            <span class="date-day">
+              {{ getDayName(date) }}
+            </span>
 
-  @else {
-  <div class="theatre-summary">
-    <span>{{ theatres.length }} Theatres Available</span>
-    <span>Hyderabad</span>
-  </div>
+        <strong class="date-number">
+          {{ getDayNumber(date) }}
+        </strong>
 
-  <div class="theatre-list">
+        <span class="date-month">
+              {{ getMonthName(date) }}
+            </span>
 
-    @for (theatre of theatres; track theatre.id) {
-    <article class="theatre-card">
+      </button>
 
-      <div class="theatre-icon">
-        🎬
+      }
+
+    </div>
+
+  </section>
+
+  <!-- AVAILABLE THEATRES -->
+  <section class="theatre-section">
+
+    <div class="theatre-section-heading">
+
+      <div>
+        <span class="eyebrow">AVAILABLE CINEMAS</span>
+        <h3>{{ formatDate(selectedDate) }}</h3>
       </div>
 
-      <div class="theatre-info">
+      <span class="theatre-count">
+          {{ theatresWithShows.length }} cinemas
+        </span>
 
-        <h2>{{ theatre.name }}</h2>
+    </div>
 
-        <p class="address">
-          📍 {{ theatre.address }}
-        </p>
+    @if (theatresWithShows.length === 0) {
 
-        <p class="screens">
-          {{ theatre.totalScreens }} Screens
-        </p>
+    <div class="state-card empty-shows">
+      <span class="empty-icon">🕒</span>
+      <h3>No shows on this date</h3>
+      <p>Choose another date to view available showtimes.</p>
+    </div>
 
-        <div class="facilities">
-          @for (
-          facility of theatre.facilities.split(',');
-          track facility
-          ) {
-          <span>{{ facility.trim() }}</span>
-          }
+    } @else {
+
+    <div class="theatre-list">
+
+      @for (theatre of theatresWithShows; track theatre.id) {
+
+      <article class="theatre-card">
+
+        <!-- THEATRE INFORMATION -->
+        <div class="theatre-information">
+
+          <div class="theatre-icon">🎬</div>
+
+          <div class="theatre-details">
+
+            <h3>{{ theatre.name }}</h3>
+
+            <p class="theatre-address">
+              <span>📍</span>
+              {{ theatre.address }}
+            </p>
+
+            <div class="theatre-features">
+
+              @if (theatre.totalScreens) {
+              <span>
+                        {{ theatre.totalScreens }} Screens
+                      </span>
+              }
+
+              @if (theatre.facilities) {
+              <span>{{ theatre.facilities }}</span>
+              }
+
+            </div>
+
+          </div>
+
         </div>
 
-      </div>
+        <!-- SHOWTIMES -->
+        <div class="showtime-area">
 
-      <div class="theatre-action">
-        <button (click)="selectTheatre(theatre)">
-          Select Theatre
-        </button>
-      </div>
+          <div class="showtime-heading">
+            <span>AVAILABLE SHOWTIMES</span>
+            <span>
+                    {{ getShowsForTheatre(theatre.id).length }} shows
+                  </span>
+          </div>
 
-    </article>
+          <div class="showtime-list">
+
+            @for (
+            show of getShowsForTheatre(theatre.id);
+            track show.id
+            ) {
+
+            <button
+              type="button"
+              class="showtime-button"
+              [attr.aria-label]="
+                        'Book ' +
+                        formatTime(show.startTime) +
+                        ', ' +
+                        (show.screenName || 'Screen not specified')
+                      "
+              (click)="selectShow(show, theatre)">
+
+              <span class="showtime-icon">◷</span>
+
+              <strong class="showtime-time">
+                {{ formatTime(show.startTime) }}
+              </strong>
+
+              <span class="showtime-screen">
+                        {{ show.screenName || 'Screen not specified' }}
+                      </span>
+
+              <span class="showtime-arrow">→</span>
+
+            </button>
+
+            }
+
+          </div>
+
+          @if (getShowsForTheatre(theatre.id).length === 0) {
+          <p class="no-showtime">
+            No showtimes available.
+          </p>
+          }
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
     }
 
-  </div>
+  </section>
+
   }
 
-</section>
+  <div class="booking-footer">
+    <span>✦</span>
+    <p>Choose your showtime and enjoy the movie experience.</p>
+  </div>
+
+</div>

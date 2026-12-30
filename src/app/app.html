@@ -1,6 +1,14 @@
 
+<!-- CUSTOMER HEADER: HIDDEN ON ADMIN ROUTES -->
+@if (!isAdminRoute) {
 <app-header />
+}
 
-<main class="app-content">
+<!-- APPLICATION CONTENT -->
+<main
+  class="app-content"
+  [class.admin-app-content]="isAdminRoute">
+
   <router-outlet />
+
 </main>

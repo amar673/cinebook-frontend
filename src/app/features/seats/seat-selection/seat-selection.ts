@@ -5,11 +5,7 @@ import {
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
-
-import {
-  ActivatedRoute,
-  Router
-} from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import {
   SeatService,
@@ -75,6 +71,11 @@ export class SeatSelection implements OnInit {
       this.route.snapshot.paramMap.get('showId')
     );
 
+    if (!this.movieId || !this.showId) {
+      this.errorMessage = 'Invalid movie or show selection.';
+      return;
+    }
+
     this.loadMovie();
     this.loadSeats();
   }
@@ -103,10 +104,16 @@ export class SeatSelection implements OnInit {
     this.seatService.getSeatsByShowId(this.showId).subscribe({
       next: (response: ShowSeat[]) => {
         this.seats = response;
+        this.selectedSeats = this.selectedSeats.filter(
+          selected =>
+            response.some(
+              seat =>
+                seat.id === selected.id &&
+                seat.status === 'AVAILABLE'
+            )
+        );
+
         this.loading = false;
-
-        console.log('Seats received:', response);
-
         this.cdr.detectChanges();
       },
       error: (error: any) => {
@@ -138,8 +145,14 @@ export class SeatSelection implements OnInit {
       .map(([label, rowSeats]) => ({
         label,
         seats: rowSeats.sort((a, b) => {
-          const numberA = Number(a.seatNumber.match(/\d+/)?.[0] || 0);
-          const numberB = Number(b.seatNumber.match(/\d+/)?.[0] || 0);
+          const numberA = Number(
+            a.seatNumber.match(/\d+/)?.[0] || 0
+          );
+
+          const numberB = Number(
+            b.seatNumber.match(/\d+/)?.[0] || 0
+          );
+
           return numberA - numberB;
         })
       }))
@@ -147,9 +160,9 @@ export class SeatSelection implements OnInit {
   }
 
   get priceLevels(): number[] {
-    return [...new Set(
-      this.seats.map(seat => seat.price)
-    )].sort((a, b) => b - a);
+    return [
+      ...new Set(this.seats.map(seat => seat.price))
+    ].sort((a, b) => b - a);
   }
 
   getSeatTier(seat: ShowSeat): string {
@@ -214,6 +227,8 @@ export class SeatSelection implements OnInit {
         seat
       ];
     }
+
+    this.bookingError = '';
   }
 
   isSelected(seat: ShowSeat): boolean {
@@ -271,12 +286,8 @@ export class SeatSelection implements OnInit {
       )
     };
 
-    console.log('Booking request:', request);
-
     this.bookingService.createBooking(request).subscribe({
       next: (response: BookingResponse) => {
-        console.log('Booking created:', response);
-
         this.bookingLoading = false;
 
         this.router.navigate(

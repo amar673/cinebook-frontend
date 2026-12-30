@@ -26,6 +26,13 @@ export class Home implements OnInit, OnDestroy {
   bannerMovies: Movie[] = [];
   activeBannerIndex = 0;
 
+activeMobileBookId: number | null = null;
+
+toggleMobileBookButton(movieId: number): void {
+  this.activeMobileBookId =
+    this.activeMobileBookId === movieId ? null : movieId;
+}
+
   private bannerTimer: ReturnType<typeof setInterval> | null = null;
   private bannerPaused = false;
 

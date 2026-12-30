@@ -1,8 +1,7 @@
-
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Movie, MovieService } from '../../../core/services/movie';
+import { Movie, MovieCredit, MovieService } from '../../../core/services/movie';
 
 @Component({
   selector: 'app-movie-details',
@@ -14,7 +13,6 @@ import { Movie, MovieService } from '../../../core/services/movie';
 export class MovieDetails implements OnInit {
 
   movie: Movie | null = null;
-
   loading = false;
   errorMessage = '';
 
@@ -53,11 +51,28 @@ export class MovieDetails implements OnInit {
       },
       error: (error) => {
         console.error('Movie details loading failed:', error);
-        this.errorMessage = 'Unable to load movie details. Please try again.';
+        this.errorMessage =
+          'Unable to load movie details. Please try again.';
         this.loading = false;
         this.cdr.detectChanges();
       }
     });
+  }
+
+  get castMembers(): MovieCredit[] {
+    return (this.movie?.castAndCrew ?? []).filter(
+      person => person.role?.toLowerCase().includes('actor') ||
+                person.role?.toLowerCase().includes('cast')
+    );
+  }
+
+  get crewMembers(): MovieCredit[] {
+    return (this.movie?.castAndCrew ?? []).filter(
+      person => !(
+        person.role?.toLowerCase().includes('actor') ||
+        person.role?.toLowerCase().includes('cast')
+      )
+    );
   }
 
   onPosterError(): void {
@@ -110,15 +125,12 @@ export class MovieDetails implements OnInit {
   }
 
   bookTickets(): void {
-    if (!this.movie) {
+    if (!this.movie?.id) {
+      console.error('Movie ID missing');
       return;
     }
 
-    this.router.navigate([
-      '/movies',
-      this.movie.id,
-      'theatres'
-    ]);
+    this.router.navigateByUrl(`/movies/${this.movie.id}/theatres`);
   }
 
   goBack(): void {

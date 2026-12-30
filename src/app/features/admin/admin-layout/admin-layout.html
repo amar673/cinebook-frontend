@@ -1,3 +1,4 @@
+
 <div class="admin-layout">
 
   <!-- MOBILE OVERLAY -->
@@ -7,16 +8,20 @@
     (click)="sidebarOpen = false">
   </div>
 
-  <!-- SIDEBAR -->
+  <!-- ADMIN SIDEBAR -->
   <aside
     class="admin-sidebar"
     [class.sidebar-open]="sidebarOpen">
 
+    <!-- BRAND -->
     <div class="sidebar-brand">
       <span class="brand-icon">C</span>
-      <span>Cine<span class="brand-highlight">Book</span></span>
+      <span>
+        Cine<span class="brand-highlight">Book</span>
+      </span>
 
       <button
+        type="button"
         class="sidebar-close-btn"
         (click)="sidebarOpen = false"
         aria-label="Close sidebar">
@@ -24,88 +29,156 @@
       </button>
     </div>
 
+    <!-- MAIN MENU -->
     <div class="sidebar-section-label">MAIN MENU</div>
 
     <nav class="sidebar-nav">
 
-      <a routerLink="/admin"
-         [routerLinkActiveOptions]="{ exact: true }"
-         routerLinkActive="active"
-         (click)="sidebarOpen = false"
-         class="sidebar-link">
+      <a
+        routerLink="/admin"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="active"
+        (click)="sidebarOpen = false"
+        class="sidebar-link">
         <span class="nav-icon">▦</span>
         <span>Dashboard</span>
       </a>
 
-      <a routerLink="/admin/movies"
-         routerLinkActive="active"
-         (click)="sidebarOpen = false"
-         class="sidebar-link">
+      <a
+        routerLink="/admin/movies"
+        routerLinkActive="active"
+        (click)="sidebarOpen = false"
+        class="sidebar-link">
         <span class="nav-icon">🎬</span>
         <span>Movies</span>
       </a>
 
-      <a routerLink="/admin/theatres"
-         routerLinkActive="active"
-         (click)="sidebarOpen = false"
-         class="sidebar-link">
+      <a
+        routerLink="/admin/theatres"
+        routerLinkActive="active"
+        (click)="sidebarOpen = false"
+        class="sidebar-link">
         <span class="nav-icon">🏢</span>
         <span>Theatres</span>
       </a>
 
-      <a routerLink="/admin/shows"
-         routerLinkActive="active"
-         (click)="sidebarOpen = false"
-         class="sidebar-link">
+      <a
+        routerLink="/admin/shows"
+        routerLinkActive="active"
+        (click)="sidebarOpen = false"
+        class="sidebar-link">
         <span class="nav-icon">📅</span>
         <span>Shows</span>
       </a>
 
-      <a routerLink="/admin/bookings"
-         routerLinkActive="active"
-         (click)="sidebarOpen = false"
-         class="sidebar-link">
+      <a
+        routerLink="/admin/bookings"
+        routerLinkActive="active"
+        (click)="sidebarOpen = false"
+        class="sidebar-link">
         <span class="nav-icon">🎟</span>
         <span>Bookings</span>
       </a>
 
-      <a routerLink="/admin/ticket-verification"
-         routerLinkActive="active"
-         (click)="sidebarOpen = false"
-         class="sidebar-link">
+      <a
+        routerLink="/admin/ticket-verification"
+        routerLinkActive="active"
+        (click)="sidebarOpen = false"
+        class="sidebar-link">
         <span class="nav-icon">▣</span>
         <span>Ticket Verification</span>
       </a>
 
-      <a routerLink="/admin/users"
-         routerLinkActive="active"
-         (click)="sidebarOpen = false"
-         class="sidebar-link">
+      <a
+        routerLink="/admin/users"
+        routerLinkActive="active"
+        (click)="sidebarOpen = false"
+        class="sidebar-link">
         <span class="nav-icon">👥</span>
         <span>Users</span>
       </a>
 
     </nav>
 
+    <!-- QUICK ACCESS -->
+    <div class="sidebar-section-label quick-access-label">
+      QUICK ACCESS
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <button
+        type="button"
+        class="sidebar-link sidebar-action"
+        (click)="goHome()">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </button>
+
+      <button
+        type="button"
+        class="sidebar-link sidebar-action"
+        (click)="goToBookings()">
+        <span class="nav-icon">🎫</span>
+        <span>My Bookings</span>
+      </button>
+
+    </nav>
+
+    <!-- CITY SELECTION -->
+    <div class="sidebar-city-section">
+
+      <div class="sidebar-section-label">SELECT CITY</div>
+
+      <div class="city-select-wrapper">
+        <span class="city-select-icon">📍</span>
+
+        <select
+          class="admin-city-select"
+          [value]="selectedCity"
+          (change)="changeCity($event)"
+          aria-label="Select city">
+
+          @for (city of cities; track city) {
+          <option [value]="city">{{ city }}</option>
+          }
+
+        </select>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR BOTTOM -->
     <div class="sidebar-bottom">
       <div class="sidebar-bottom-icon">✦</div>
+
       <div>
         <strong>CineBook Admin</strong>
         <p>Management Portal</p>
       </div>
     </div>
 
+    <!-- LOGOUT -->
+    <button
+      type="button"
+      class="sidebar-logout-btn"
+      (click)="logout()">
+      <span class="nav-icon">⇥</span>
+      <span>Logout</span>
+    </button>
+
   </aside>
 
   <!-- MAIN CONTENT -->
   <main class="admin-main">
 
+    <!-- TOPBAR -->
     <header class="admin-topbar">
 
       <div class="topbar-left">
 
-        <!-- THREE-LINE HAMBURGER -->
         <button
+          type="button"
           class="hamburger-btn"
           (click)="toggleSidebar()"
           aria-label="Toggle sidebar">
@@ -116,14 +189,31 @@
 
         </button>
 
-        <div>
-          <span class="topbar-label">CINEBOOK MANAGEMENT</span>
-          <h2>Admin Workspace</h2>
-        </div>
+        <span class="topbar-brand">CINEBOOK ADMIN</span>
 
       </div>
 
+      <!-- ADMIN PROFILE -->
       <div class="admin-profile">
+
+        <!-- DARK / LIGHT THEME -->
+        <button
+          type="button"
+          class="admin-theme-toggle"
+          (click)="toggleAdminTheme()"
+          [attr.aria-label]="isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode'"
+          [attr.title]="isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode'">
+
+          <span class="theme-icon">
+            {{ isDarkTheme ? '☀️' : '🌙' }}
+          </span>
+
+          <span class="theme-label">
+            {{ isDarkTheme ? 'Light Mode' : 'Dark Mode' }}
+          </span>
+
+        </button>
+
         <div class="profile-avatar">A</div>
 
         <div class="profile-info">
@@ -132,12 +222,14 @@
         </div>
 
         <span class="profile-status"></span>
+
       </div>
 
     </header>
 
+    <!-- PAGE CONTENT -->
     <div class="admin-page-content">
-      <router-outlet></router-outlet>
+      <router-outlet />
     </div>
 
   </main>

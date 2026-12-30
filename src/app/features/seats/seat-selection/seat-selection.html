@@ -1,12 +1,13 @@
-
 <div class="seat-page">
 
-  <!-- Movie information -->
   @if (movie) {
   <section class="movie-summary">
     <div class="movie-poster">
-      @if (movie.posterUrl) {
-      <img [src]="movie.posterUrl" [alt]="movie.title + ' poster'">
+      @if (movie.posterUrl && !posterImageFailed) {
+      <img
+        [src]="movie.posterUrl"
+        [alt]="movie.title + ' poster'"
+        (error)="onPosterError()">
       } @else {
       <div class="poster-placeholder">🎬</div>
       }
@@ -36,12 +37,11 @@
   </section>
   }
 
-  <!-- Page heading -->
   <section class="seat-heading">
     <div>
       <span class="section-eyebrow">SELECT YOUR EXPERIENCE</span>
-      <h2>Select Seats</h2>
-      <p>Choose your preferred seats to continue booking.</p>
+      <h2>Select Your Seats</h2>
+      <p>Choose your seats and get ready for the show.</p>
     </div>
 
     <div class="seat-count">
@@ -50,24 +50,26 @@
     </div>
   </section>
 
-  <!-- Loading -->
   @if (loading) {
   <div class="seat-message">
     <div class="loading-spinner"></div>
-    <p>Loading seat layout...</p>
+    <p>Preparing your cinema hall...</p>
   </div>
   }
 
-  <!-- Error -->
   @else if (errorMessage) {
   <div class="seat-message error-message">
     <h3>Unable to load seats</h3>
     <p>{{ errorMessage }}</p>
-    <button class="secondary-button" (click)="loadSeats()">Try Again</button>
+    <button
+      type="button"
+      class="secondary-button"
+      (click)="loadSeats()">
+      Try Again
+    </button>
   </div>
   }
 
-  <!-- Empty -->
   @else if (seats.length === 0) {
   <div class="seat-message">
     <h3>No seats available</h3>
@@ -78,28 +80,34 @@
   @else {
   <div class="seat-layout">
 
-    <!-- Seat map -->
     <section class="seat-map-panel">
 
       <div class="map-topbar">
         <div>
           <span class="section-eyebrow">CINEMA HALL</span>
           <h3>Choose your seats</h3>
+          <p class="map-subtitle">
+            Select available seats from the hall.
+          </p>
         </div>
 
         <div class="zoom-controls">
           <button
             type="button"
             aria-label="Zoom out"
+            [disabled]="zoomLevel <= 0.7"
             (click)="zoomOut()">
             −
           </button>
 
-          <span>{{ (zoomLevel * 100) | number:'1.0-0' }}%</span>
+          <span>
+              {{ (zoomLevel * 100) | number:'1.0-0' }}%
+            </span>
 
           <button
             type="button"
             aria-label="Zoom in"
+            [disabled]="zoomLevel >= 1.4"
             (click)="zoomIn()">
             +
           </button>
@@ -113,19 +121,27 @@
         </div>
       </div>
 
-      <div class="screen-area">
-        <div class="screen-glow"></div>
-        <div class="screen-shape"></div>
-        <span>SCREEN THIS WAY</span>
+      <!-- Cinematic screen -->
+      <div class="cinema-stage">
+        <div class="stage-light"></div>
+
+        <div class="screen-frame">
+          <div class="screen-surface"></div>
+        </div>
+
+        <span class="screen-caption">SCREEN THIS WAY</span>
       </div>
 
+      <!-- Seat map -->
       <div class="seat-map-scroll">
         <div
           class="seat-map-content"
           [style.transform]="'scale(' + zoomLevel + ')'">
 
-          @for (row of seatRows; track row.label) {
-          <div class="seat-row">
+          @for (row of seatRows; track row.label; let rowIndex = $index) {
+          <div
+            class="seat-row"
+            [style.--row-index]="rowIndex">
 
             <span class="row-label">{{ row.label }}</span>
 
@@ -138,8 +154,11 @@
                 [class.selected]="isSelected(seat)"
                 [class.booked]="seat.status === 'BOOKED'"
                 [class.locked]="seat.status === 'LOCKED'"
+                [class.premium-seat]="getSeatTier(seat) === 'premium'"
+                [class.platinum-seat]="getSeatTier(seat) === 'platinum'"
                 [disabled]="seat.status !== 'AVAILABLE' && !isSelected(seat)"
-                [title]="seat.seatNumber + ' · ' + seat.seatType + ' · ₹' + seat.price"
+                [attr.aria-label]="seat.seatNumber + ', ' + seat.status + ', ₹' + seat.price"
+                [title]="seat.seatNumber + ' · ' + getSeatTierLabel(seat) + ' · ₹' + seat.price"
                 (click)="toggleSeat(seat)">
 
                 {{ seat.seatNumber }}
@@ -152,6 +171,28 @@
           }
 
         </div>
+      </div>
+
+      <!-- Seat categories -->
+      <div class="seat-categories">
+        <span class="category-heading">TICKET CATEGORIES</span>
+
+        @for (price of priceLevels; track price; let i = $index) {
+        <div class="category-item">
+              <span
+                class="category-dot"
+                [class.category-premium]="i === 0"
+                [class.category-platinum]="i === 1"
+                [class.category-gold]="i > 1">
+              </span>
+
+          <span>
+                {{ i === 0 ? "Director's Choice" : i === 1 ? 'Platinum' : 'Gold' }}
+              </span>
+
+          <strong>₹{{ price }}</strong>
+        </div>
+        }
       </div>
 
       <!-- Legend -->
@@ -177,9 +218,11 @@
         </div>
       </div>
 
-      <div class="seat-map-note">
-        Select available seats. Sold and locked seats cannot be selected.
-      </div>
+      <p class="seat-map-note">
+        Seat positions follow the cinema's configured layout.
+        Sold and locked seats cannot be selected.
+      </p>
+
     </section>
 
     <!-- Booking summary -->
@@ -201,7 +244,7 @@
       </div>
 
       <div class="summary-stat">
-        <span>Sold seats</span>
+        <span>Unavailable seats</span>
         <strong>{{ bookedSeatsCount }}</strong>
       </div>
 
@@ -260,6 +303,7 @@
       </p>
 
     </aside>
+
   </div>
   }
 </div>

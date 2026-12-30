@@ -1,9 +1,18 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+
+import {
+  Component,
+  OnInit,
+  ChangeDetectorRef
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+import { finalize } from 'rxjs/operators';
+
 import {
   Movie,
+  MovieCredit,
   MovieRequest,
   MovieService
 } from '../../../core/services/movie';
@@ -18,6 +27,7 @@ import {
 export class MovieManagement implements OnInit {
 
   movies: Movie[] = [];
+
   movieForm: MovieRequest = this.getEmptyForm();
 
   isEditing = false;
@@ -37,6 +47,7 @@ export class MovieManagement implements OnInit {
     this.loadMovies();
   }
 
+  // EMPTY MOVIE FORM
   getEmptyForm(): MovieRequest {
     return {
       title: '',
@@ -45,123 +56,311 @@ export class MovieManagement implements OnInit {
       genre: '',
       durationMinutes: 0,
       releaseDate: '',
-      certification: '',
+      certification: 'UA',
       posterUrl: '',
-      bannerImageUrl: ''
+      bannerImageUrl: '',
+      castAndCrew: []
     };
   }
 
+  // LOAD ALL MOVIES
   loadMovies(): void {
-    this.loading = true;
 
-    this.movieService.getAllMovies().subscribe({
-      next: response => {
-        this.movies = response || [];
-        this.loading = false;
-        this.cdr.detectChanges();
-      },
-      error: error => {
-        console.error('Movie loading error:', error);
-        this.errorMessage = 'Unable to load movies.';
-        this.loading = false;
-        this.cdr.detectChanges();
-      }
-    });
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.movieService.getAllMovies()
+      .pipe(
+        finalize(() => {
+          this.loading = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+
+        next: (response) => {
+
+          this.movies = response ?? [];
+
+          this.cdr.detectChanges();
+
+          console.log(
+            'Movies loaded successfully:',
+            this.movies.length
+          );
+
+        },
+
+        error: (error) => {
+
+          console.error('Movies loading failed:', error);
+
+          this.movies = [];
+
+          this.errorMessage =
+            error?.error?.message ||
+            'Unable to load movies. Please try again.';
+
+          this.cdr.detectChanges();
+
+        }
+
+      });
   }
 
+  // OPEN ADD MOVIE FORM
   openAddForm(): void {
+
     this.movieForm = this.getEmptyForm();
+
     this.isEditing = false;
     this.editingMovieId = null;
+
     this.showForm = true;
+
     this.errorMessage = '';
     this.successMessage = '';
+
   }
 
+  // EDIT MOVIE
   editMovie(movie: Movie): void {
+
     this.movieForm = {
-      title: movie.title,
-      description: movie.description,
-      language: movie.language,
-      genre: movie.genre,
-      durationMinutes: movie.durationMinutes,
-      releaseDate: movie.releaseDate,
-      certification: movie.certification,
+
+      title: movie.title ?? '',
+      description: movie.description ?? '',
+      language: movie.language ?? '',
+      genre: movie.genre ?? '',
+      durationMinutes: movie.durationMinutes ?? 0,
+      releaseDate: movie.releaseDate ?? '',
+      certification: movie.certification ?? 'UA',
+
       posterUrl: movie.posterUrl ?? '',
-      bannerImageUrl: movie.bannerImageUrl ?? ''
+      bannerImageUrl: movie.bannerImageUrl ?? '',
+
+      castAndCrew: (movie.castAndCrew ?? []).map(person => ({
+        name: person.name ?? '',
+        role: person.role ?? '',
+        characterName: person.characterName ?? '',
+        photoUrl: person.photoUrl ?? ''
+      }))
+
     };
 
     this.isEditing = true;
     this.editingMovieId = movie.id;
+
     this.showForm = true;
-    this.errorMessage = '';
-    this.successMessage = '';
-  }
 
-  removeBanner(): void {
-    this.movieForm.bannerImageUrl = '';
-    this.successMessage = 'Banner URL cleared. Save the movie to remove its banner.';
-  }
-
-  saveMovie(): void {
     this.errorMessage = '';
     this.successMessage = '';
 
-    this.movieForm.bannerImageUrl =
-      this.movieForm.bannerImageUrl?.trim() || '';
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
 
-    if (this.isEditing && this.editingMovieId !== null) {
-      this.movieService.updateMovie(
-        this.editingMovieId,
-        this.movieForm
-      ).subscribe({
-        next: () => {
-          this.successMessage = 'Movie updated successfully.';
-          this.showForm = false;
-          this.loadMovies();
-        },
-        error: error => {
-          console.error(error);
-          this.errorMessage =
-            'Unable to update movie. Check the entered details.';
-        }
-      });
-    } else {
-      this.movieService.createMovie(this.movieForm).subscribe({
-        next: () => {
-          this.successMessage = 'Movie added successfully.';
-          this.showForm = false;
-          this.loadMovies();
-        },
-        error: error => {
-          console.error(error);
-          this.errorMessage =
-            'Unable to add movie. Check the entered details.';
-        }
-      });
+  }
+
+  // ADD CAST OR CREW MEMBER
+  addCredit(): void {
+
+    if (!this.movieForm.castAndCrew) {
+      this.movieForm.castAndCrew = [];
     }
+
+    this.movieForm.castAndCrew.push({
+
+      name: '',
+      role: 'Actor',
+      characterName: '',
+      photoUrl: ''
+
+    });
+
   }
 
-  deleteMovie(id: number): void {
-    if (!confirm('Are you sure you want to delete this movie?')) {
+  // REMOVE CAST OR CREW MEMBER
+  removeCredit(index: number): void {
+
+    this.movieForm.castAndCrew?.splice(index, 1);
+
+  }
+
+  // SAVE MOVIE
+  saveMovie(): void {
+
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    const payload: MovieRequest = {
+
+      ...this.movieForm,
+
+      castAndCrew: (this.movieForm.castAndCrew ?? []).filter(
+        person =>
+          person.name.trim() &&
+          person.role.trim()
+      )
+
+    };
+
+    // VALIDATION
+    if (!payload.title.trim()) {
+
+      this.errorMessage = 'Movie title is required.';
+      return;
+
+    }
+
+    if (!payload.description.trim()) {
+
+      this.errorMessage = 'Movie description is required.';
+      return;
+
+    }
+
+    if (!payload.language.trim() || !payload.genre.trim()) {
+
+      this.errorMessage = 'Language and genre are required.';
+      return;
+
+    }
+
+    if (
+      !payload.durationMinutes ||
+      payload.durationMinutes <= 0
+    ) {
+
+      this.errorMessage = 'Enter a valid movie duration.';
+      return;
+
+    }
+
+    if (!payload.releaseDate) {
+
+      this.errorMessage = 'Release date is required.';
+      return;
+
+    }
+
+    this.loading = true;
+
+    const request =
+      this.isEditing && this.editingMovieId !== null
+        ? this.movieService.updateMovie(
+            this.editingMovieId,
+            payload
+          )
+        : this.movieService.createMovie(payload);
+
+    request
+      .pipe(
+        finalize(() => {
+          this.loading = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+
+        next: () => {
+
+          this.successMessage = this.isEditing
+            ? 'Movie updated successfully.'
+            : 'Movie added successfully.';
+
+          this.showForm = false;
+
+          this.movieForm = this.getEmptyForm();
+
+          this.isEditing = false;
+          this.editingMovieId = null;
+
+          this.loadMovies();
+
+        },
+
+        error: (error) => {
+
+          console.error('Movie save failed:', error);
+
+          this.errorMessage =
+            error?.error?.message ||
+            'Unable to save movie. Please try again.';
+
+        }
+
+      });
+
+  }
+
+  // DELETE MOVIE
+  deleteMovie(movie: Movie): void {
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${movie.title}"?`
+    );
+
+    if (!confirmed) {
       return;
     }
 
-    this.movieService.deleteMovie(id).subscribe({
-      next: () => {
-        this.successMessage = 'Movie deleted successfully.';
-        this.loadMovies();
-      },
-      error: error => {
-        console.error(error);
-        this.errorMessage = 'Unable to delete movie.';
-      }
-    });
+    this.loading = true;
+
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.movieService.deleteMovie(movie.id)
+      .pipe(
+        finalize(() => {
+          this.loading = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+
+        next: () => {
+
+          this.successMessage = 'Movie deleted successfully.';
+
+          this.loadMovies();
+
+        },
+
+        error: (error) => {
+
+          console.error('Movie deletion failed:', error);
+
+          this.errorMessage =
+            error?.error?.message ||
+            'Unable to delete movie.';
+
+        }
+
+      });
+
   }
 
+  // CANCEL FORM
   cancelForm(): void {
+
     this.showForm = false;
+
     this.movieForm = this.getEmptyForm();
+
+    this.isEditing = false;
+    this.editingMovieId = null;
+
     this.errorMessage = '';
+
   }
+
+  // TRACK CAST AND CREW
+  trackCredit(index: number, credit: MovieCredit): number {
+
+    return index;
+
+  }
+
 }

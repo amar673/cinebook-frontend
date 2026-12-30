@@ -493,3 +493,258 @@ tbody tr:hover {
     flex-direction: column;
   }
 }
+/* =========================================
+   ADMIN USERS — LIGHT THEME
+========================================= */
+
+:host-context(body[data-admin-theme="light"]) .admin-users-page {
+  background: #F5F6FC;
+  color: #252936;
+}
+
+/* HEADER */
+
+:host-context(body[data-admin-theme="light"]) .page-eyebrow {
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .page-header h1 {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .page-header p {
+  color: #687086;
+}
+
+/* REFRESH */
+
+:host-context(body[data-admin-theme="light"]) .refresh-btn {
+  background: #FFFFFF;
+  color: #6245B5;
+  border-color: #DED8F0;
+}
+
+:host-context(body[data-admin-theme="light"]) .refresh-btn:hover:not(:disabled) {
+  background: #F0EBFF;
+}
+
+/* STATISTICS */
+
+:host-context(body[data-admin-theme="light"]) .stat-card {
+  background: #FFFFFF;
+  border-color: #E1E4EF;
+}
+
+:host-context(body[data-admin-theme="light"]) .stat-top > span {
+  color: #687086;
+}
+
+:host-context(body[data-admin-theme="light"]) .stat-icon {
+  background: #F0EBFF;
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .stat-card h2 {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .stat-card p {
+  color: #858B9B;
+}
+
+/* USER DIRECTORY */
+
+:host-context(body[data-admin-theme="light"]) .users-panel {
+  background: #FFFFFF;
+  border-color: #E1E4EF;
+}
+
+:host-context(body[data-admin-theme="light"]) .panel-header {
+  border-bottom-color: #E8EAF2;
+}
+
+:host-context(body[data-admin-theme="light"]) .panel-header h2 {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .panel-header p {
+  color: #73798B;
+}
+
+:host-context(body[data-admin-theme="light"]) .user-count {
+  background: #F0EBFF;
+  color: #6245B5;
+  border-color: #DDD2FF;
+}
+
+/* SEARCH */
+
+:host-context(body[data-admin-theme="light"]) .search-section {
+  border-bottom-color: #E8EAF2;
+}
+
+:host-context(body[data-admin-theme="light"]) .search-input-wrapper {
+  background: #F8F9FD;
+  border-color: #DDE1ED;
+}
+
+:host-context(body[data-admin-theme="light"]) .search-icon {
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .search-input-wrapper input {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .search-input-wrapper input::placeholder {
+  color: #9298A9;
+}
+
+:host-context(body[data-admin-theme="light"]) .clear-btn {
+  background: #F0EBFF;
+  color: #6245B5;
+  border-color: #DDD2FF;
+}
+
+:host-context(body[data-admin-theme="light"]) .clear-btn:hover {
+  background: #E5DCFF;
+}
+
+/* TABLE */
+
+:host-context(body[data-admin-theme="light"]) th {
+  background: #F4F2FA;
+  color: #626A80;
+  border-bottom-color: #E1E4EF;
+}
+
+:host-context(body[data-admin-theme="light"]) td {
+  color: #34394A;
+  border-bottom-color: #EAEAF1;
+}
+
+:host-context(body[data-admin-theme="light"]) tbody tr:hover {
+  background: #F7F5FF;
+}
+
+/* USER DETAILS */
+
+:host-context(body[data-admin-theme="light"]) .user-avatar {
+  background: #F0EBFF;
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .user-name strong {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .user-name span {
+  color: #858B9B;
+}
+
+:host-context(body[data-admin-theme="light"]) .user-id {
+  color: #7656D6;
+}
+
+:host-context(body[data-admin-theme="light"]) .phone-number,
+:host-context(body[data-admin-theme="light"]) .joined-date {
+  color: #626A80;
+}
+
+/* BADGES */
+
+:host-context(body[data-admin-theme="light"]) .role-badge {
+  background: #F0EBFF;
+  color: #6245B5;
+  border-color: #DDD2FF;
+}
+
+:host-context(body[data-admin-theme="light"]) .admin-role {
+  background: #E8DFFF;
+  color: #563A9E;
+}
+
+:host-context(body[data-admin-theme="light"]) .status-badge.active {
+  background: #E5F7EF;
+  color: #168052;
+}
+
+:host-context(body[data-admin-theme="light"]) .status-badge.inactive {
+  background: #FCEAED;
+  color: #C04459;
+}
+
+/* ACTION BUTTONS */
+
+:host-context(body[data-admin-theme="light"]) .deactivate-btn {
+  background: #FCEAED;
+  color: #C04459;
+  border-color: #F2CDD4;
+}
+
+:host-context(body[data-admin-theme="light"]) .deactivate-btn:hover {
+  background: #F8DDE2;
+}
+
+:host-context(body[data-admin-theme="light"]) .activate-btn {
+  background: #E5F7EF;
+  color: #168052;
+  border-color: #C5EAD8;
+}
+
+:host-context(body[data-admin-theme="light"]) .activate-btn:hover {
+  background: #D5F2E4;
+}
+
+:host-context(body[data-admin-theme="light"]) .protected-label {
+  color: #7656D6;
+}
+
+/* MESSAGES */
+
+:host-context(body[data-admin-theme="light"]) .info-message {
+  color: #36518D;
+  background: #EDF3FF;
+}
+
+:host-context(body[data-admin-theme="light"]) .success-message {
+  color: #168052;
+  background: #E5F7EF;
+}
+
+:host-context(body[data-admin-theme="light"]) .error-message {
+  color: #C04459;
+  background: #FCEAED;
+}
+
+/* LOADING */
+
+:host-context(body[data-admin-theme="light"]) .loading-spinner {
+  border-color: #D8DCE8;
+  border-top-color: #7656D6;
+}
+
+/* EMPTY STATE */
+
+:host-context(body[data-admin-theme="light"]) .empty-message {
+  color: #687086;
+}
+
+:host-context(body[data-admin-theme="light"]) .empty-message strong {
+  color: #252936;
+}
+
+:host-context(body[data-admin-theme="light"]) .empty-message p {
+  color: #858B9B;
+}
+
+/* FOOTER */
+
+:host-context(body[data-admin-theme="light"]) .panel-footer {
+  color: #73798B;
+  border-top-color: #E8EAF2;
+}
+
+:host-context(body[data-admin-theme="light"]) .panel-footer span {
+  color: #7656D6;
+}
