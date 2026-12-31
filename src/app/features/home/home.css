@@ -1687,3 +1687,224 @@
   }
 
 }
+
+
+/* =========================================
+   CINEBOOK HERO — POSTER-FIRST RESPONSIVE
+   Compact movie details anchored near the
+   lower edge so the artwork stays dominant.
+========================================= */
+
+.banner-hero {
+  min-height: clamp(440px, 43vw, 590px);
+  align-items: stretch;
+}
+
+.hero-banner-image img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-banner-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 12, 25, 0.78) 0%,
+      rgba(8, 12, 25, 0.48) 34%,
+      rgba(8, 12, 25, 0.08) 76%,
+      rgba(8, 12, 25, 0.02) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8, 12, 25, 0.88) 0%,
+      rgba(8, 12, 25, 0.42) 25%,
+      transparent 68%
+    );
+}
+
+.banner-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 55px clamp(42px, 7vw, 110px) 82px;
+}
+
+.banner-content > .hero-label {
+  margin-bottom: 10px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.banner-movie-info {
+  max-width: min(540px, 58%);
+}
+
+.banner-featured-label {
+  margin-bottom: 7px;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.banner-movie-info h1 {
+  max-width: 520px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(27px, 3.2vw, 42px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.8px;
+  text-wrap: balance;
+}
+
+.banner-movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.banner-movie-meta span {
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.banner-movie-info .hero-description {
+  max-width: 440px;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.banner-content .hero-actions {
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.banner-content .hero-primary-btn,
+.banner-secondary-btn {
+  min-height: 39px;
+  padding: 0 15px;
+  font-size: 11px;
+}
+
+.banner-counter {
+  right: 42px;
+  bottom: 31px;
+}
+
+.banner-indicators {
+  bottom: 29px;
+}
+
+@media (max-width: 760px) {
+  .banner-hero {
+    min-height: 440px;
+  }
+
+  .hero-banner-image img {
+    object-position: center center;
+  }
+
+  .hero-banner-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 12, 25, 0.58) 0%,
+        rgba(8, 12, 25, 0.18) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(8, 12, 25, 0.94) 0%,
+        rgba(8, 12, 25, 0.68) 28%,
+        rgba(8, 12, 25, 0.05) 72%
+      );
+  }
+
+  .banner-content {
+    justify-content: flex-end;
+    padding: 30px 25px 82px;
+  }
+
+  .banner-content > .hero-label {
+    margin-bottom: 8px;
+    font-size: 8px;
+    letter-spacing: 1.25px;
+  }
+
+  .banner-movie-info {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .banner-featured-label {
+    margin-bottom: 5px;
+    font-size: 8px;
+  }
+
+  .banner-movie-info h1 {
+    max-width: 330px;
+    font-size: clamp(23px, 6vw, 30px);
+    line-height: 1.08;
+    letter-spacing: -0.45px;
+  }
+
+  .banner-movie-meta {
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .banner-movie-meta span {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .banner-movie-info .hero-description {
+    max-width: 320px;
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .banner-content .hero-actions {
+    gap: 8px;
+    margin-top: 13px;
+  }
+
+  .banner-content .hero-primary-btn,
+  .banner-secondary-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .banner-indicators {
+    bottom: 27px;
+  }
+
+  .banner-arrow {
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .banner-hero {
+    min-height: 410px;
+  }
+
+  .banner-content {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+
+  .banner-movie-info h1 {
+    font-size: 23px;
+  }
+
+  .banner-movie-info .hero-description {
+    max-width: 280px;
+    font-size: 10px;
+  }
+}
