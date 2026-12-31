@@ -1,0 +1,30 @@
+
+<div class="notification-container" aria-live="polite" aria-atomic="false">
+  @for (item of (notifications$ | async) ?? []; track item.id) {
+  <div
+    class="notification"
+    [class.success]="item.type === 'success'"
+    [class.error]="item.type === 'error'"
+    [class.warning]="item.type === 'warning'"
+    [class.info]="item.type === 'info'"
+    role="status">
+
+      <span class="notification-icon" aria-hidden="true">
+        @if (item.type === 'success') { ✓ }
+        @else if (item.type === 'error') { ✕ }
+        @else if (item.type === 'warning') { ! }
+        @else { i }
+      </span>
+
+    <span class="notification-message">{{ item.message }}</span>
+
+    <button
+      type="button"
+      class="notification-close"
+      aria-label="Dismiss notification"
+      (click)="dismiss(item.id)">
+      ×
+    </button>
+  </div>
+  }
+</div>

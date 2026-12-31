@@ -49,10 +49,11 @@
           id="phoneNumber"
           type="tel"
           name="phoneNumber"
-          placeholder="Enter your phone number"
+          placeholder="Enter your 10-digit mobile number"
           [(ngModel)]="phoneNumber"
           required
           autocomplete="tel"
+          inputmode="tel"
         />
       </div>
 
@@ -72,7 +73,7 @@
       </div>
 
       @if (errorMessage) {
-      <div class="error-message">
+      <div class="error-message" role="alert">
         {{ errorMessage }}
       </div>
       }
