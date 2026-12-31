@@ -59,6 +59,16 @@ export class MovieDetails implements OnInit {
     });
   }
 
+  get isUpcoming(): boolean {
+    if (!this.movie?.releaseDate) return false;
+
+    const releaseDate = new Date(this.movie.releaseDate + 'T00:00:00');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return releaseDate > today;
+  }
+
   get castMembers(): MovieCredit[] {
     return (this.movie?.castAndCrew ?? []).filter(
       person => person.role?.toLowerCase().includes('actor') ||
@@ -125,8 +135,7 @@ export class MovieDetails implements OnInit {
   }
 
   bookTickets(): void {
-    if (!this.movie?.id) {
-      console.error('Movie ID missing');
+    if (!this.movie?.id || this.isUpcoming) {
       return;
     }
 
