@@ -18,7 +18,19 @@ export class MovieDetails implements OnInit {
 
   posterImageFailed = false;
   bannerImageFailed = false;
+get isUpcoming(): boolean {
+  if (!this.movie?.releaseDate) {
+    return false;
+  }
 
+  const releaseDate = this.movie.releaseDate.substring(0, 10);
+
+  const today = new Date();
+  const todayString =
+    `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+  return releaseDate > todayString;
+}
   constructor(
     private route: ActivatedRoute,
     private router: Router,

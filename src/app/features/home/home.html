@@ -379,7 +379,14 @@
 
         <article class="movie-card upcoming-card">
 
-          <div class="poster-container upcoming-poster">
+          <div
+            class="poster-container upcoming-poster"
+            role="link"
+            tabindex="0"
+            [attr.aria-label]="'View details for ' + movie.title"
+            (click)="bookTicket(movie)"
+            (keydown.enter)="bookTicket(movie)"
+            (keydown.space)="$event.preventDefault(); bookTicket(movie)">
 
             <div class="upcoming-artwork">
               <span class="upcoming-brand">CINEBOOK</span>

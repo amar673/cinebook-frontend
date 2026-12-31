@@ -1,186 +1,264 @@
+
 <section class="movie-details-page">
 
   @if (loading) {
-    <div class="details-state">
-      <div class="loader"></div>
-      <p>Loading movie details...</p>
-    </div>
+  <div class="details-state">
+    <div class="loader"></div>
+    <p>Loading movie details...</p>
+  </div>
   }
   @else if (errorMessage) {
-    <div class="details-state error-state">
-      <span class="state-icon">🎬</span>
-      <h2>Movie unavailable</h2>
-      <p>{{ errorMessage }}</p>
-      <button class="primary-button" (click)="retry()">Try Again</button>
-      <button class="secondary-button" (click)="goBack()">Back to Movies</button>
-    </div>
+  <div class="details-state error-state">
+    <span class="state-icon">🎬</span>
+    <h2>Movie unavailable</h2>
+    <p>{{ errorMessage }}</p>
+
+    <button class="primary-button" (click)="retry()">
+      Try Again
+    </button>
+
+    <button class="secondary-button" (click)="goBack()">
+      Back to Movies
+    </button>
+  </div>
   }
   @else if (movie) {
-    @if (!isUpcoming) {
-      <div class="floating-book-container">
-        <button type="button" class="floating-book-button" (click)="bookTickets()">
-          <span>Book Tickets</span>
-          <span>→</span>
-        </button>
-      </div>
+
+  @if (!isUpcoming) {
+  <div class="floating-book-container">
+    <button
+      type="button"
+      class="floating-book-button"
+      (click)="bookTickets()">
+      <span>Book Tickets</span>
+      <span>→</span>
+    </button>
+  </div>
+  }
+
+  <section class="movie-hero">
+
+    @if (movie.bannerImageUrl && !bannerImageFailed) {
+    <img
+      class="hero-background"
+      [src]="movie.bannerImageUrl"
+      [alt]="movie.title + ' banner'"
+      (error)="onBannerError()"
+    />
     }
 
-    <section class="movie-hero">
-      @if (movie.bannerImageUrl && !bannerImageFailed) {
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+      <div class="movie-poster-wrapper">
+        @if (movie.posterUrl && !posterImageFailed) {
         <img
-          class="hero-background"
-          [src]="movie.bannerImageUrl"
-          [alt]="movie.title + ' banner'"
-          (error)="onBannerError()"
+          class="movie-poster"
+          [src]="movie.posterUrl"
+          [alt]="movie.title + ' poster'"
+          (error)="onPosterError()"
         />
-      }
-      <div class="hero-overlay"></div>
+        } @else {
+        <div class="poster-fallback">
+          <span>🎬</span>
+          <p>{{ movie.title }}</p>
+        </div>
+        }
+      </div>
 
-      <div class="hero-content">
-        <div class="movie-poster-wrapper">
-          @if (movie.posterUrl && !posterImageFailed) {
-            <img
-              class="movie-poster"
-              [src]="movie.posterUrl"
-              [alt]="movie.title + ' poster'"
-              (error)="onPosterError()"
-            />
-          } @else {
-            <div class="poster-fallback">
-              <span>🎬</span>
-              <p>{{ movie.title }}</p>
-            </div>
+      <div class="movie-main-info">
+
+        <span class="hero-eyebrow">CINEBOOK</span>
+
+        @if (isUpcoming) {
+        <span class="coming-soon-badge">COMING SOON</span>
+        } @else {
+        <span class="now-showing-badge">NOW SHOWING</span>
+        }
+
+        <h1>{{ movie.title }}</h1>
+
+        <div class="movie-meta">
+          @if (movie.certification) {
+          <span>{{ movie.certification }}</span>
+          }
+          @if (movie.genre) {
+          <span>{{ movie.genre }}</span>
+          }
+          @if (movie.language) {
+          <span>{{ movie.language }}</span>
+          }
+          @if (formattedDuration) {
+          <span>{{ formattedDuration }}</span>
           }
         </div>
 
-        <div class="movie-main-info">
-          <span class="hero-eyebrow">CINEBOOK</span>
-          @if (isUpcoming) {
-            <span class="coming-soon-badge">COMING SOON</span>
-          } @else {
-            <span class="now-showing-badge">NOW SHOWING</span>
-          }
+        <div class="movie-release">
+          <span class="release-icon">📅</span>
+          <span>{{ formattedReleaseDate }}</span>
+        </div>
 
-          <h1>{{ movie.title }}</h1>
+        <div class="hero-actions">
+          <button
+            type="button"
+            class="back-movies-button"
+            (click)="goBack()">
+            ← Movies
+          </button>
+        </div>
 
-          <div class="movie-meta">
-            <span>{{ movie.certification || 'Not Rated' }}</span>
-            <span>{{ movie.genre }}</span>
-            <span>{{ movie.language }}</span>
-            <span>{{ formattedDuration }}</span>
-          </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="movie-release">
-            <span class="release-icon">📅</span>
-            <span>{{ formattedReleaseDate }}</span>
-          </div>
+  <main class="movie-details-content">
 
-          <div class="hero-actions">
-            <button type="button" class="back-movies-button" (click)="goBack()">
-              ← Movies
-            </button>
+    <section class="about-section">
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>About the Movie</h2>
+      </div>
+
+      <p class="movie-description">
+        {{ movie.description || 'Movie description will be announced soon.' }}
+      </p>
+    </section>
+
+    <section class="information-section">
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>Movie Information</h2>
+      </div>
+
+      <div class="information-grid">
+
+        <div class="information-card">
+          <span class="information-icon">🎭</span>
+          <div>
+            <small>Genre</small>
+            <strong>{{ movie.genre || 'Not announced' }}</strong>
           </div>
         </div>
+
+        <div class="information-card">
+          <span class="information-icon">🌐</span>
+          <div>
+            <small>Language</small>
+            <strong>{{ movie.language || 'Not announced' }}</strong>
+          </div>
+        </div>
+
+        <div class="information-card">
+          <span class="information-icon">⏱️</span>
+          <div>
+            <small>Duration</small>
+            <strong>{{ formattedDuration || 'Not announced' }}</strong>
+          </div>
+        </div>
+
+        <div class="information-card">
+          <span class="information-icon">📅</span>
+          <div>
+            <small>Release Date</small>
+            <strong>{{ formattedReleaseDate }}</strong>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <main class="movie-details-content">
-      <section class="about-section">
-        <div class="section-heading">
-          <span class="section-indicator"></span>
-          <h2>About the Movie</h2>
-        </div>
-        <p class="movie-description">
-          {{ movie.description || 'Movie description is currently unavailable.' }}
-        </p>
-      </section>
+    <section class="people-section">
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>Cast</h2>
+      </div>
 
-      <section class="information-section">
-        <div class="section-heading">
-          <span class="section-indicator"></span>
-          <h2>Movie Information</h2>
-        </div>
-        <div class="information-grid">
-          <div class="information-card">
-            <span class="information-icon">🎭</span>
-            <div><small>Genre</small><strong>{{ movie.genre }}</strong></div>
-          </div>
-          <div class="information-card">
-            <span class="information-icon">🌐</span>
-            <div><small>Language</small><strong>{{ movie.language }}</strong></div>
-          </div>
-          <div class="information-card">
-            <span class="information-icon">⏱️</span>
-            <div><small>Duration</small><strong>{{ formattedDuration }}</strong></div>
-          </div>
-          <div class="information-card">
-            <span class="information-icon">📅</span>
-            <div><small>Release Date</small><strong>{{ formattedReleaseDate }}</strong></div>
-          </div>
-        </div>
-      </section>
+      @if (castMembers.length > 0) {
+      <div class="people-grid">
 
-      <section class="people-section">
-        <div class="section-heading">
-          <span class="section-indicator"></span>
-          <h2>Cast</h2>
-        </div>
-        @if (castMembers.length > 0) {
-          <div class="people-grid">
-            @for (person of castMembers; track $index) {
-              <article class="person-card">
-                <div class="person-photo-wrapper">
-                  @if (person.photoUrl) {
-                    <img class="person-photo" [src]="person.photoUrl" [alt]="person.name" loading="lazy" />
-                  } @else {
-                    <div class="person-photo-fallback">{{ person.name.charAt(0).toUpperCase() }}</div>
-                  }
-                </div>
-                <div class="person-information">
-                  <h3>{{ person.name }}</h3>
-                  <span class="person-role">{{ person.role }}</span>
-                  @if (person.characterName) {
-                    <p>As {{ person.characterName }}</p>
-                  }
-                </div>
-              </article>
+        @for (person of castMembers; track $index) {
+        <article class="person-card">
+
+          <div class="person-photo-wrapper">
+            @if (person.photoUrl) {
+            <img
+              class="person-photo"
+              [src]="person.photoUrl"
+              [alt]="person.name"
+              loading="lazy"
+            />
+            } @else {
+            <div class="person-photo-fallback">
+              {{ person.name.charAt(0).toUpperCase() }}
+            </div>
             }
           </div>
-        } @else {
-          <p class="people-empty">Cast details will be announced soon.</p>
-        }
-      </section>
 
-      <section class="people-section">
-        <div class="section-heading">
-          <span class="section-indicator"></span>
-          <h2>Crew</h2>
-        </div>
-        @if (crewMembers.length > 0) {
-          <div class="people-grid">
-            @for (person of crewMembers; track $index) {
-              <article class="person-card">
-                <div class="person-photo-wrapper">
-                  @if (person.photoUrl) {
-                    <img class="person-photo" [src]="person.photoUrl" [alt]="person.name" loading="lazy" />
-                  } @else {
-                    <div class="person-photo-fallback">{{ person.name.charAt(0).toUpperCase() }}</div>
-                  }
-                </div>
-                <div class="person-information">
-                  <h3>{{ person.name }}</h3>
-                  <span class="person-role">{{ person.role }}</span>
-                  @if (person.characterName) {
-                    <p>{{ person.characterName }}</p>
-                  }
-                </div>
-              </article>
+          <div class="person-information">
+            <h3>{{ person.name }}</h3>
+            <span class="person-role">{{ person.role }}</span>
+
+            @if (person.characterName) {
+            <p>As {{ person.characterName }}</p>
             }
           </div>
-        } @else {
-          <p class="people-empty">Crew details will be announced soon.</p>
+
+        </article>
         }
-      </section>
-    </main>
+
+      </div>
+      } @else {
+      <p class="people-empty">
+        Cast details will be announced soon.
+      </p>
+      }
+    </section>
+
+    <section class="people-section">
+      <div class="section-heading">
+        <span class="section-indicator"></span>
+        <h2>Crew</h2>
+      </div>
+
+      @if (crewMembers.length > 0) {
+      <div class="people-grid">
+
+        @for (person of crewMembers; track $index) {
+        <article class="person-card">
+
+          <div class="person-photo-wrapper">
+            @if (person.photoUrl) {
+            <img
+              class="person-photo"
+              [src]="person.photoUrl"
+              [alt]="person.name"
+              loading="lazy"
+            />
+            } @else {
+            <div class="person-photo-fallback">
+              {{ person.name.charAt(0).toUpperCase() }}
+            </div>
+            }
+          </div>
+
+          <div class="person-information">
+            <h3>{{ person.name }}</h3>
+            <span class="person-role">{{ person.role }}</span>
+          </div>
+
+        </article>
+        }
+
+      </div>
+      } @else {
+      <p class="people-empty">
+        Crew details will be announced soon.
+      </p>
+      }
+    </section>
+
+  </main>
   }
+
 </section>

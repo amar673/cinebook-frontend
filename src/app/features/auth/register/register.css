@@ -12,32 +12,34 @@
   background:
     radial-gradient(ellipse at 15% 15%, rgba(118, 86, 214, 0.15), transparent 38%),
     radial-gradient(ellipse at 85% 85%, rgba(167, 139, 250, 0.08), transparent 38%),
-    #0B1020;
+    var(--bg-primary);
+  transition: background 0.25s ease;
 }
 
 .auth-card {
   width: 100%;
   max-width: 440px;
   padding: 28px 34px;
-  border: 1px solid #303858;
+  border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: #171D35;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .brand {
   display: block;
   margin-bottom: 21px;
-  color: #F5F3FF;
+  color: var(--text-primary);
   text-align: center;
-  text-decoration: none;
   font-size: 25px;
   font-weight: 850;
   letter-spacing: 1px;
 }
 
 .brand span {
-  color: #A78BFA;
+  color: var(--accent-light);
 }
 
 .auth-heading {
@@ -45,7 +47,7 @@
 }
 
 .welcome-label {
-  color: #A78BFA;
+  color: var(--accent-light);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -53,7 +55,7 @@
 
 .auth-heading h1 {
   margin: 8px 0 0;
-  color: #F5F3FF;
+  color: var(--text-primary);
   font-size: 24px;
   font-weight: 750;
   letter-spacing: -0.4px;
@@ -61,7 +63,7 @@
 
 .subtitle {
   margin: 8px 0 20px;
-  color: #B8B9D4;
+  color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -73,7 +75,7 @@
 .form-group label {
   display: block;
   margin-bottom: 6px;
-  color: #EAE8FA;
+  color: var(--text-primary);
   font-size: 12px;
   font-weight: 650;
 }
@@ -83,29 +85,29 @@
   width: 100%;
   height: 41px;
   padding: 0 12px;
-  border: 1px solid #363B5B;
+  border: 1px solid var(--border-color);
   border-radius: 7px;
   outline: none;
-  background: #0F152B;
-  color: #F5F3FF;
+  background: var(--input-bg);
+  color: var(--text-primary);
   font-family: inherit;
   font-size: 12px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group input::placeholder {
-  color: #8589A8;
+  color: var(--text-muted);
 }
 
 .form-group input:focus {
-  border-color: #A78BFA;
+  border-color: var(--accent-light);
   box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.11);
 }
 
 .input-hint {
   display: block;
   margin-top: 5px;
-  color: #9295B1;
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.4;
 }
@@ -116,7 +118,7 @@
   border: 1px solid rgba(239, 100, 120, 0.4);
   border-radius: 7px;
   background: rgba(239, 100, 120, 0.09);
-  color: #FFADB9;
+  color: var(--danger);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -129,10 +131,10 @@
   width: 100%;
   min-height: 43px;
   margin-top: 19px;
-  border: 1px solid #7656D6;
+  border: 1px solid var(--accent);
   border-radius: 7px;
-  background: #7656D6;
-  color: #FFFFFF;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-family: inherit;
   font-size: 13px;
   font-weight: 750;
@@ -141,7 +143,7 @@
 }
 
 .register-button:hover:not(:disabled) {
-  background: #8B6FE8;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -159,7 +161,7 @@
   align-items: center;
   gap: 12px;
   margin-top: 22px;
-  color: #8589A8;
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -169,40 +171,38 @@
 .auth-divider::after {
   flex: 1;
   height: 1px;
-  background: #303858;
+  background: var(--border-color);
   content: "";
 }
 
 .switch-text {
   margin: 15px 0 0;
-  color: #B8B9D4;
+  color: var(--text-secondary);
   text-align: center;
   font-size: 12px;
 }
 
 .switch-text a {
   margin-left: 3px;
-  color: #A78BFA;
+  color: var(--accent-light);
   font-weight: 750;
-  text-decoration: none;
 }
 
 .switch-text a:hover {
-  color: #FFFFFF;
+  color: var(--accent-hover);
 }
 
 .back-home {
   display: block;
   margin-top: 20px;
-  color: #8589A8;
+  color: var(--text-muted);
   text-align: center;
   font-size: 11px;
-  text-decoration: none;
   transition: color 0.2s;
 }
 
 .back-home:hover {
-  color: #A78BFA;
+  color: var(--accent-light);
 }
 
 @media (max-width: 480px) {
